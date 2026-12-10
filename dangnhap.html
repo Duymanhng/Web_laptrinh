@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - StudyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="dau_trang">
+        <div class="khung_giua hang_ngang">
+            <a href="index.html" id="logo">StudyHub</a>
+            <nav id="menu_chinh">
+                <a href="index.html">Thảo luận</a>
+                <a href="resources.html">Tài nguyên</a>
+                <a href="dangki.html" class="nut nut_phu">Đăng ký</a>
+                <div class="hang_ngang">
+                    <a href="index.html" class="nut nut_phu">Quay lại</a>
+                </div>
+                <a href="dangnhap.html" class="nut nut_chinh">Đăng nhập</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="noi_dung_chinh" class="khung_giua">
+        <section class="the_khoi khung_nho">
+            <h2>Đăng nhập hệ thống</h2>
+            <form id="form_dn">
+                <div class="nhom_nhap">
+                    <label for="tk_dn">Tên đăng nhập</label>
+                    <input type="text" id="tk_dn" class="o_nhap" required>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="mk_dn">Mật khẩu</label>
+                    <input type="password" id="mk_dn" class="o_nhap" required>
+                </div>
+                <button type="submit" class="nut nut_chinh">Đăng nhập</button>
+            </form>
+            <p style="margin-top: 12px;">Chưa có tài khoản? <a href="dangki.html">Đăng ký ngay</a></p>
+        </section>
+    </main>
+
+    <footer id="chan_trang">
+        <div class="khung_giua hang_ngang">
+            <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
+            
+        </div>
+    </footer>
+
+    <script src="js/dang_nhap.js"></script>
+</body>
+</html>

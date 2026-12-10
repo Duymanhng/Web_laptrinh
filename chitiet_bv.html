@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết bài thảo luận - StudyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Phần đầu trang dùng chung -->
+    <header id="dau_trang">
+        <div class="khung_giua hang_ngang">
+            <a href="index.html" id="logo">StudyHub</a>
+            <nav id="menu_chinh">
+                <a href="index.html">Thảo luận</a>
+                <a href="resources.html">Tài nguyên</a>
+                <a href="profile.html" class="quyen_tv an">Cá nhân</a>
+                <a href="admin.html" class="quyen_mod an">Kiểm duyệt</a>
+
+                <span id="ten_nd" class="quyen_tv an"></span>
+                <a href="dangnhap.html" class="nut nut_phu quyen_khach">Đăng nhập</a>
+                <a href="dangki.html" class="nut nut_chinh quyen_khach">Đăng ký</a>
+                <button type="button" id="btn_dx" class="nut nut_phu quyen_tv an">Đăng xuất</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Nội dung chính trang Chi tiết bài viết -->
+    <main id="noi_dung_chinh" class="khung_giua">
+        <!-- 1. Thanh điều hướng nhanh -->
+        <div class="hang_ngang" style="margin-bottom: 16px;">
+            <a href="index.html" class="nut nut_phu">← Quay lại danh sách</a>
+            <button type="button" id="btn_mo_form_bv" class="nut nut_chinh quyen_tv an">+ Viết bài mới</button>
+        </div>
+
+        <!-- 2. Khối Form Đăng / Sửa bài viết (mặc định ẩn, bấm nút mới mở) -->
+        <section id="khung_form_bv" class="the_khoi an">
+            <h2 id="tieu_de_form_bv">Đăng bài thảo luận mới</h2>
+            <form id="form_bv">
+                <div class="nhom_nhap">
+                    <label for="td_bv">Tiêu đề bài viết</label>
+                    <input type="text" id="td_bv" class="o_nhap" required>
+                </div>
+
+                <div class="nhom_nhap">
+                    <label for="pham_vi_bv">Phạm vi hiển thị</label>
+                    <select id="pham_vi_bv">
+                        <option value="public">Công khai (Public)</option>
+                        <option value="friends">Bạn bè (Friends)</option>
+                        <option value="only_me">Chỉ mình tôi (Only Me)</option>
+                    </select>
+                </div>
+
+                <div class="nhom_nhap">
+                    <label for="nd_bv">Nội dung thảo luận</label>
+                    <textarea id="nd_bv" rows="5" required></textarea>
+                </div>
+
+                <div class="nhom_nhap">
+                    <label for="link_media">Đường dẫn Ảnh hoặc Video (tùy chọn)</label>
+                    <input type="url" id="link_media" class="o_nhap" placeholder="Dán link ảnh (.jpg, .png) hoặc video (.mp4)...">
+                </div>
+
+                <div class="hang_ngang">
+                    <button type="submit" class="nut nut_chinh">Lưu bài viết</button>
+                    <button type="button" id="btn_huy_bv" class="nut nut_phu">Hủy bỏ</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- 3. Khối hiển thị Chi tiết bài viết -->
+        <article id="bai_viet_ct" class="the_khoi">
+            <div class="hang_ngang" style="margin-bottom: 10px;">
+                <div>
+                    <h1 id="bv_tieu_de">Tiêu đề bài viết mẫu</h1>
+                    <p style="color: #6c757d; font-size: 0.9rem;">
+                        Đăng bởi: <strong id="bv_tac_gia">Nguyễn Duy Mạnh</strong> | 
+                        Phạm vi: <span id="bv_pham_vi">Công khai</span>
+                    </p>
+                </div>
+                <!-- Nút Sửa (chủ bài viết) & Nút Gỡ bài (Kiểm duyệt viên) -->
+                <div>
+                    <button type="button" id="btn_sua_bv" class="nut nut_phu an">Sửa bài</button>
+                    <button type="button" id="btn_go_bv" class="nut nut_phu quyen_mod an">Gỡ bài vi phạm</button>
+                </div>
+            </div>
+
+            <p id="bv_noi_dung" style="margin: 16px 0;">Nội dung chi tiết của bài thảo luận sẽ hiển thị tại đây.</p>
+
+            <!-- Khu vực hiển thị Ảnh / Video đính kèm -->
+            <div id="khung_media" class="an" style="margin: 16px 0;">
+                <img id="bv_anh" src="" alt="Ảnh đính kèm" class="an" style="max-width: 100%; border-radius: 6px;">
+                <video id="bv_video" src="" controls class="an" style="max-width: 100%; border-radius: 6px;"></video>
+            </div>
+
+            <!-- Thanh tương tác Like / Dislike -->
+            <div class="hang_ngang" style="border-top: 1px solid #dee2e6; padding-top: 12px; margin-top: 16px;">
+                <div>
+                    <button type="button" id="btn_like" class="nut nut_phu">Thích (<span id="so_like">0</span>)</button>
+                    <button type="button" id="btn_dislike" class="nut nut_phu">Không thích (<span id="so_dislike">0</span>)</button>
+                </div>
+                <span>Bình luận (<span id="so_bl">0</span>)</span>
+            </div>
+        </article>
+
+        <!-- 4. Khối Bình luận nhiều cấp -->
+        <section class="the_khoi">
+            <h3>Bình luận thảo luận</h3>
+
+            <!-- Thông báo cho Khách thăm -->
+            <p class="quyen_khach" style="margin: 12px 0;">
+                Vui lòng <a href="dangnhap.html">đăng nhập</a> để tham gia bình luận và tương tác.
+            </p>
+
+            <!-- Form gửi bình luận gốc (chỉ Thành viên & Kiểm duyệt thấy) -->
+            <form id="form_bl" class="quyen_tv an" style="margin: 12px 0;">
+                <div class="nhom_nhap">
+                    <textarea id="o_nhap_bl" rows="3" placeholder="Nhập bình luận của bạn..." required></textarea>
+                </div>
+                <button type="submit" class="nut nut_chinh">Gửi bình luận</button>
+            </form>
+
+            <!-- Danh sách bình luận & phản hồi con -->
+            <ul id="ds_binh_luan" style="list-style: none; margin-top: 16px;"></ul>
+        </section>
+    </main>
+
+    <!-- Phần chân trang dùng chung -->
+    <footer id="chan_trang">
+        <div class="khung_giua hang_ngang">
+            <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
+
+    </footer>
+
+    <script src="js/navbar.js"></script>
+    <script src="js/chitiet_bv.js"></script>
+</body>
+</html>

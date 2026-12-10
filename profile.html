@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ cá nhân - StudyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Phần đầu trang dùng chung -->
+    <header id="dau_trang">
+        <div class="khung_giua hang_ngang">
+            <a href="index.html" id="logo">StudyHub</a>
+            <nav id="menu_chinh">
+                <a href="index.html">Thảo luận</a>
+                <a href="resources.html">Tài nguyên</a>
+                <a href="profile.html" class="quyen_tv an">Cá nhân</a>
+                <a href="admin.html" class="quyen_mod an">Kiểm duyệt</a>
+
+                <span id="ten_nd" class="quyen_tv an"></span>
+                <a href="dangnhap.html" class="nut nut_phu quyen_khach">Đăng nhập</a>
+                <a href="dangki.html" class="nut nut_chinh quyen_khach">Đăng ký</a>
+                <button type="button" id="btn_dx" class="nut nut_phu quyen_tv an">Đăng xuất</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Nội dung chính trang Cá nhân -->
+    <main id="noi_dung_chinh" class="khung_giua">
+        <!-- 1. Khối Cập nhật thông tin cá nhân -->
+        <section class="the_khoi">
+            <h2>Thông tin cá nhân</h2>
+            <form id="form_ho_so">
+                <div class="nhom_nhap">
+                    <label for="hs_tk">Tên đăng nhập (không thể thay đổi)</label>
+                    <input type="text" id="hs_tk" class="o_nhap" disabled>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="hs_ho_ten">Họ và tên hiển thị</label>
+                    <input type="text" id="hs_ho_ten" class="o_nhap" required>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="hs_gioi_thieu">Giới thiệu bản thân / Chuyên ngành</label>
+                    <input type="text" id="hs_gioi_thieu" class="o_nhap" placeholder="Ví dụ: Sinh viên năm 3 - Sư phạm Tin học">
+                </div>
+                <button type="submit" class="nut nut_chinh">Lưu thay đổi</button>
+            </form>
+        </section>
+
+        <!-- 2. Khối Quản lý Kết bạn -->
+        <section class="the_khoi">
+            <h2>Danh sách thành viên & Kết bạn</h2>
+            <ul id="ds_ket_ban" style="list-style: none; margin-top: 12px;"></ul>
+        </section>
+
+        <!-- 3. Bảng Thống kê hoạt động cá nhân -->
+        <section class="the_khoi">
+            <h2>Thống kê hoạt động cá nhân</h2>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 12px;">
+                <thead>
+                    <tr style="background: #f1f3f5; text-align: left;">
+                        <th style="padding: 10px; border: 1px solid #dee2e6;">Chỉ số hoạt động</th>
+                        <th style="padding: 10px; border: 1px solid #dee2e6;">Số lượng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">Tổng số bài thảo luận đã đăng</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_bai_viet">0</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">Tổng lượt thích nhận được</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_luot_thich">0</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">Tổng số bình luận đã tham gia</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_binh_luan">0</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">Số lượng bạn bè đã kết nối</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_ban_be">0</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Phần chân trang dùng chung -->
+    <footer id="chan_trang">
+        <div class="khung_giua hang_ngang">
+            <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
+            
+        </div>
+    </footer>
+
+    <script src="js/navbar.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

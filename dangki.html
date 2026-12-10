@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - StudyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="dau_trang">
+        <div class="khung_giua hang_ngang">
+            <a href="index.html" id="logo">StudyHub</a>
+            <nav id="menu_chinh">
+                <a href="index.html">Thảo luận</a>
+                <a href="resources.html">Tài nguyên</a>
+                <a href="dangnhap.html" class="nut nut_phu">Đăng nhập</a>
+                <div class="hang_ngang">
+                    <a href="index.html" class="nut nut_phu">Quay lại</a>
+                </div>
+                <a href="dangki.html" class="nut nut_chinh">Đăng ký</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="noi_dung_chinh" class="khung_giua">
+        <section class="the_khoi khung_nho">
+            <h2>Đăng ký thành viên mới</h2>
+            <form id="form_dk">
+                <div class="nhom_nhap">
+                    <label for="ho_ten_dk">Họ và tên</label>
+                    <input type="text" id="ho_ten_dk" class="o_nhap" required>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="tk_dk">Tên đăng nhập (Gồm 4-20 ký tự, không dấu cách)</label>
+                    <input type="text" id="tk_dk" class="o_nhap" required>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="mk_dk">Mật khẩu (Cần tối thiểu 6 ký tự)</label>
+                    <input type="password" id="mk_dk" class="o_nhap" required>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="nhap_lai_mk">Nhập lại mật khẩu</label>
+                    <input type="password" id="nhap_lai_mk" class="o_nhap" required>
+                </div>
+                <button type="submit" class="nut nut_chinh">Tạo tài khoản</button>
+            </form>
+            <p style="margin-top: 12px;">Đã có tài khoản? <a href="dangnhap.html">Đăng nhập tại đây</a></p>
+        </section>
+    </main>
+
+    <footer id="chan_trang">
+        <div class="khung_giua hang_ngang">
+            <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
+            
+        </div>
+    </footer>
+
+    <script src="js/dang_ky.js"></script>
+</body>
+</html>

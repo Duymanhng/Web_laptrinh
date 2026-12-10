@@ -1,0 +1,293 @@
+let ds_bv = JSON.parse(localStorage.getItem('ds_bv')) || [
+    {
+        id: 'bv1',
+        ma_tg: 'u1',
+        ten_tg: 'Nguyễn Duy Mạnh',
+        tieu_de: 'Chia sẻ tài liệu ôn tập môn Lập trình mạng',
+        noi_dung: 'Mình tổng hợp một số kiến thức cơ bản về giao thức HTTP, Socket và cách xử lý dữ liệu phía Client bằng JavaScript thuần để mọi người cùng thảo luận.',
+        pham_vi: 'public',
+        link_media: '',
+        thich: [],
+        khong_thich: [],
+        binh_luan: []
+    }
+];
+localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+
+const tham_so_url = new URLSearchParams(window.location.search);
+let id_bv_ht = tham_so_url.get('id') || (ds_bv[0] ? ds_bv[0].id : '');
+const nhan_pham_vi = { public: 'Công khai', friends: 'Bạn bè', only_me: 'Chỉ mình tôi' };
+let che_do_sua = false;
+
+function lay_ten_tg(ma_tg, ten_mac_dinh) {
+    const ds_nd = JSON.parse(localStorage.getItem('ds_nd')) || [];
+    const nd = ds_nd.find(u => u.id === ma_tg);
+    return nd ? nd.ho_ten : ten_mac_dinh;
+}
+
+function hien_thi_bai_viet() {
+    const bv = ds_bv.find(item => item.id === id_bv_ht) || ds_bv[0];
+    if (!bv) {
+        document.getElementById('bv_tieu_de').textContent = 'Chưa có bài viết nào';
+        document.getElementById('bv_tac_gia').textContent = 'Hệ thống';
+        document.getElementById('bv_pham_vi').textContent = 'Công khai';
+        document.getElementById('bv_noi_dung').textContent = 'Hãy bấm "+ Viết bài mới" để tạo bài thảo luận đầu tiên.';
+        document.getElementById('so_like').textContent = '0';
+        document.getElementById('so_dislike').textContent = '0';
+        document.getElementById('so_bl').textContent = '0';
+        document.getElementById('btn_sua_bv').classList.add('an');
+        document.getElementById('btn_go_bv').classList.add('an');
+        document.getElementById('ds_binh_luan').innerHTML = '';
+        return;
+    }
+    id_bv_ht = bv.id;
+
+    document.getElementById('bv_tieu_de').textContent = bv.tieu_de;
+    document.getElementById('bv_tac_gia').textContent = lay_ten_tg(bv.ma_tg, bv.ten_tg);
+    document.getElementById('bv_pham_vi').textContent = nhan_pham_vi[bv.pham_vi] || 'Công khai';
+    document.getElementById('bv_noi_dung').textContent = bv.noi_dung;
+    document.getElementById('so_like').textContent = bv.thich.length;
+    document.getElementById('so_dislike').textContent = bv.khong_thich.length;
+
+    const btn_like = document.getElementById('btn_like');
+    const btn_dislike = document.getElementById('btn_dislike');
+    const da_thich = nd_hien_tai && bv.thich.includes(nd_hien_tai.id);
+    const da_khong_thich = nd_hien_tai && bv.khong_thich.includes(nd_hien_tai.id);
+    btn_like.className = 'nut ' + (da_thich ? 'nut_chinh' : 'nut_phu');
+    btn_dislike.className = 'nut ' + (da_khong_thich ? 'nut_chon_do' : 'nut_phu');
+
+    const khung_media = document.getElementById('khung_media');
+    const anh = document.getElementById('bv_anh');
+    const video = document.getElementById('bv_video');
+    khung_media.classList.add('an');
+    anh.classList.add('an');
+    video.classList.add('an');
+
+    if (bv.link_media) {
+        khung_media.classList.remove('an');
+        if (bv.link_media.match(/\.(mp4|webm|ogg)$/i)) {
+            video.src = bv.link_media;
+            video.classList.remove('an');
+        } else {
+            anh.src = bv.link_media;
+            anh.classList.remove('an');
+        }
+    }
+
+    const btn_sua = document.getElementById('btn_sua_bv');
+    if (nd_hien_tai && nd_hien_tai.id === bv.ma_tg) {
+        btn_sua.classList.remove('an');
+    } else {
+        btn_sua.classList.add('an');
+    }
+
+    hien_thi_binh_luan(bv);
+}
+
+function xu_ly_tuong_tac(loai) {
+    if (!nd_hien_tai) {
+        alert('Vui lòng đăng nhập để tương tác!');
+        return;
+    }
+    const bv = ds_bv.find(item => item.id === id_bv_ht);
+    if (!bv) return;
+
+    const mang_chinh = loai === 'thich' ? bv.thich : bv.khong_thich;
+    const mang_phu = loai === 'thich' ? bv.khong_thich : bv.thich;
+    const vt_phu = mang_phu.indexOf(nd_hien_tai.id);
+    const vt_chinh = mang_chinh.indexOf(nd_hien_tai.id);
+
+    if (vt_phu > -1) mang_phu.splice(vt_phu, 1);
+    if (vt_chinh > -1) mang_chinh.splice(vt_chinh, 1);
+    else mang_chinh.push(nd_hien_tai.id);
+
+    localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+    hien_thi_bai_viet();
+}
+
+document.getElementById('btn_like').onclick = () => xu_ly_tuong_tac('thich');
+document.getElementById('btn_dislike').onclick = () => xu_ly_tuong_tac('khong_thich');
+
+document.getElementById('btn_mo_form_bv').onclick = function () {
+    che_do_sua = false;
+    document.getElementById('tieu_de_form_bv').textContent = 'Đăng bài thảo luận mới';
+    document.getElementById('form_bv').reset();
+    document.getElementById('khung_form_bv').classList.remove('an');
+};
+
+document.getElementById('btn_sua_bv').onclick = function () {
+    const bv = ds_bv.find(item => item.id === id_bv_ht);
+    if (!bv) return;
+    che_do_sua = true;
+    document.getElementById('tieu_de_form_bv').textContent = 'Chỉnh sửa bài viết';
+    document.getElementById('td_bv').value = bv.tieu_de;
+    document.getElementById('pham_vi_bv').value = bv.pham_vi;
+    document.getElementById('nd_bv').value = bv.noi_dung;
+    document.getElementById('link_media').value = bv.link_media || '';
+    document.getElementById('khung_form_bv').classList.remove('an');
+};
+
+document.getElementById('btn_huy_bv').onclick = function () {
+    document.getElementById('khung_form_bv').classList.add('an');
+};
+
+document.getElementById('form_bv').onsubmit = function (e) {
+    e.preventDefault();
+    if (!nd_hien_tai) return;
+
+    const tieu_de = document.getElementById('td_bv').value.trim();
+    const pham_vi = document.getElementById('pham_vi_bv').value;
+    const noi_dung = document.getElementById('nd_bv').value.trim();
+    const link_media = document.getElementById('link_media').value.trim();
+
+    if (che_do_sua) {
+        const bv = ds_bv.find(item => item.id === id_bv_ht);
+        bv.tieu_de = tieu_de;
+        bv.pham_vi = pham_vi;
+        bv.noi_dung = noi_dung;
+        bv.link_media = link_media;
+    } else {
+        const bv_moi = {
+            id: 'bv' + Date.now(),
+            ma_tg: nd_hien_tai.id,
+            ten_tg: nd_hien_tai.ho_ten,
+            tieu_de: tieu_de,
+            noi_dung: noi_dung,
+            pham_vi: pham_vi,
+            link_media: link_media,
+            thich: [],
+            khong_thich: [],
+            binh_luan: []
+        };
+        ds_bv.unshift(bv_moi);
+        id_bv_ht = bv_moi.id;
+    }
+
+    localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+    document.getElementById('khung_form_bv').classList.add('an');
+    hien_thi_bai_viet();
+};
+
+document.getElementById('btn_go_bv').onclick = function () {
+    if (!nd_hien_tai || nd_hien_tai.vai_tro !== 'mod') return;
+    if (!confirm('Bạn có chắc chắn muốn gỡ bài viết vi phạm này không?')) return;
+
+    ds_bv = ds_bv.filter(item => item.id !== id_bv_ht);
+    localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+    alert('Đã gỡ bài viết vi phạm!');
+    window.location.href = 'index.html';
+};
+
+function hien_thi_binh_luan(bv) {
+    const khung_ds = document.getElementById('ds_binh_luan');
+    const ds_bl = bv.binh_luan || [];
+    let tong_bl = ds_bl.length;
+    ds_bl.forEach(bl => tong_bl += (bl.phan_hoi ? bl.phan_hoi.length : 0));
+    document.getElementById('so_bl').textContent = tong_bl;
+
+    if (ds_bl.length === 0) {
+        khung_ds.innerHTML = '<li style="color: #6c757d;">Chưa có bình luận nào. Hãy là người đầu tiên thảo luận!</li>';
+        return;
+    }
+
+    khung_ds.innerHTML = ds_bl.map(bl => {
+        const co_quyen_xoa = nd_hien_tai && (nd_hien_tai.id === bl.ma_tg || nd_hien_tai.vai_tro === 'mod');
+        const ds_con = (bl.phan_hoi || []).map(ph => {
+            const xoa_con = nd_hien_tai && (nd_hien_tai.id === ph.ma_tg || nd_hien_tai.vai_tro === 'mod');
+            return `
+                <li style="padding: 8px 0;">
+                    <strong>${lay_ten_tg(ph.ma_tg, ph.ten_tg)}:</strong> <span>${ph.noi_dung}</span>
+                    ${xoa_con ? `<button type="button" onclick="xoa_phan_hoi('${bl.id}', '${ph.id}')" style="margin-left: 8px; color: #dc3545; border: none; background: none; cursor: pointer;">Xóa</button>` : ''}
+                </li>
+            `;
+        }).join('');
+
+        return `
+            <li class="muc_bl">
+                <div>
+                    <strong>${lay_ten_tg(bl.ma_tg, bl.ten_tg)}:</strong> <span>${bl.noi_dung}</span>
+                </div>
+                <div style="margin-top: 6px; font-size: 0.9rem;">
+                    ${nd_hien_tai ? `<button type="button" onclick="mo_o_tra_loi('${bl.id}')" style="color: var(--mau_chinh); border: none; background: none; cursor: pointer; margin-right: 10px;">Trả lời</button>` : ''}
+                    ${co_quyen_xoa ? `<button type="button" onclick="xoa_binh_luan('${bl.id}')" style="color: #dc3545; border: none; background: none; cursor: pointer;">Xóa</button>` : ''}
+                </div>
+
+                <div id="khung_tl_${bl.id}" class="an" style="margin-top: 8px;">
+                    <input type="text" id="nhap_tl_${bl.id}" class="o_nhap" placeholder="Viết phản hồi..." style="margin-bottom: 6px;">
+                    <button type="button" class="nut nut_chinh" onclick="gui_phan_hoi('${bl.id}')">Gửi</button>
+                </div>
+
+                ${ds_con ? `<ul class="ds_phan_hoi" style="list-style: none;">${ds_con}</ul>` : ''}
+            </li>
+        `;
+    }).join('');
+}
+
+document.getElementById('form_bl').onsubmit = function (e) {
+    e.preventDefault();
+    if (!nd_hien_tai) return;
+
+    const o_nhap = document.getElementById('o_nhap_bl');
+    const noi_dung = o_nhap.value.trim();
+    if (!noi_dung) return;
+
+    const bv = ds_bv.find(item => item.id === id_bv_ht);
+    if (!bv.binh_luan) bv.binh_luan = [];
+
+    bv.binh_luan.push({
+        id: 'bl' + Date.now(),
+        ma_tg: nd_hien_tai.id,
+        ten_tg: nd_hien_tai.ho_ten,
+        noi_dung: noi_dung,
+        phan_hoi: []
+    });
+
+    localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+    o_nhap.value = '';
+    hien_thi_bai_viet();
+};
+
+function mo_o_tra_loi(id_bl) {
+    const khung = document.getElementById('khung_tl_' + id_bl);
+    khung.classList.toggle('an');
+}
+
+function gui_phan_hoi(id_bl) {
+    if (!nd_hien_tai) return;
+    const o_nhap = document.getElementById('nhap_tl_' + id_bl);
+    const noi_dung = o_nhap.value.trim();
+    if (!noi_dung) return;
+
+    const bv = ds_bv.find(item => item.id === id_bv_ht);
+    const bl_cha = bv.binh_luan.find(item => item.id === id_bl);
+    if (!bl_cha.phan_hoi) bl_cha.phan_hoi = [];
+
+    bl_cha.phan_hoi.push({
+        id: 'ph' + Date.now(),
+        ma_tg: nd_hien_tai.id,
+        ten_tg: nd_hien_tai.ho_ten,
+        noi_dung: noi_dung
+    });
+
+    localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+    hien_thi_bai_viet();
+}
+
+function xoa_binh_luan(id_bl) {
+    if (!confirm('Bạn có chắc chắn muốn xóa bình luận này không?')) return;
+    const bv = ds_bv.find(item => item.id === id_bv_ht);
+    bv.binh_luan = bv.binh_luan.filter(item => item.id !== id_bl);
+    localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+    hien_thi_bai_viet();
+}
+
+function xoa_phan_hoi(id_bl, id_ph) {
+    if (!confirm('Bạn có chắc chắn muốn xóa phản hồi này không?')) return;
+    const bv = ds_bv.find(item => item.id === id_bv_ht);
+    const bl_cha = bv.binh_luan.find(item => item.id === id_bl);
+    bl_cha.phan_hoi = bl_cha.phan_hoi.filter(item => item.id !== id_ph);
+    localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+    hien_thi_bai_viet();
+}
+
+hien_thi_bai_viet();
