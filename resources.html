@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kho Tài nguyên học tập - StudyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Phần đầu trang & Thanh điều hướng dùng chung -->
+    <header id="dau_trang">
+        <div class="khung_giua hang_ngang">
+            <a href="index.html" id="logo">StudyHub</a>
+            
+            <nav id="menu_chinh">
+                <a href="index.html">Thảo luận</a>
+                <a href="resources.html">Tài nguyên</a>
+                <a href="profile.html" class="quyen_tv an">Cá nhân</a>
+                <a href="admin.html" class="quyen_mod an">Kiểm duyệt</a>
+
+                <!-- Nhóm nút tài khoản (Khách thăm) -->
+                <a href="dangnhap.html" class="nut nut_chinh quyen_khach">Đăng nhập</a>
+                <a href="dangki.html" class="nut nut_chinh quyen_khach">Đăng ký</a>
+                <!-- Nhóm nút tài khoản (Đã đăng nhập) -->
+                <span id="ten_nd" class="quyen_tv an"></span>
+                <button type="button" id="btn_dx" class="nut nut_phu quyen_tv an">Đăng xuất</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Nội dung chính trang Tài nguyên -->
+    <main id="noi_dung_chinh" class="khung_giua">
+        <!-- Khối tiêu đề & nút mở form chia sẻ -->
+        <section class="the_khoi hang_ngang">
+            <div>
+                <h1>Kho Tài nguyên học tập</h1>
+                <p>Tìm kiếm, lọc theo môn học, lưu và chia sẻ tài liệu học tập.</p>
+            </div>
+            <div>
+                <button type="button" id="btn_mo_form_tn" class="nut nut_chinh quyen_tv an">+ Chia sẻ tài liệu mới</button>
+                <a href="dangnhap.html" class="nut nut_chinh quyen_khach">Đăng nhập để chia sẻ tài liệu</a>
+            </div>
+        </section>
+
+        <!-- Form chia sẻ tài liệu mới (ẩn mặc định, chỉ thành viên mới mở được) -->
+        <section id="khung_form_tn" class="the_khoi an">
+            <h2 style="margin-bottom: 12px;">Chia sẻ tài liệu học tập mới</h2>
+            <form id="form_tn">
+                <div class="nhom_nhap">
+                    <label for="tn_tieu_de">Tiêu đề tài liệu</label>
+                    <input type="text" id="tn_tieu_de" class="o_nhap" required placeholder="VD: Slide HTML5 & Form cơ bản">
+                </div>
+                <div class="nhom_nhap">
+                    <label for="tn_mon_hoc">Môn học / Chủ đề</label>
+                    <select id="tn_mon_hoc" required>
+                        <option value="Lập trình mạng">Lập trình mạng</option>
+                        <option value="HTML & CSS">HTML &amp; CSS</option>
+                        <option value="JavaScript & DOM">JavaScript &amp; DOM</option>
+                        <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+                    </select>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="tn_link">Đường dẫn tải / xem tài liệu (URL)</label>
+                    <input type="url" id="tn_link" class="o_nhap" required placeholder="https://...">
+                </div>
+                <div class="nhom_nhap">
+                    <label for="tn_mo_ta">Mô tả ngắn</label>
+                    <textarea id="tn_mo_ta" rows="3" required placeholder="Tóm tắt nội dung tài liệu..."></textarea>
+                </div>
+                <div class="hang_ngang">
+                    <button type="submit" class="nut nut_chinh">Đăng tài liệu</button>
+                    <button type="button" id="btn_huy_tn" class="nut nut_phu">Hủy bỏ</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Bộ lọc tìm kiếm, môn học & sắp xếp -->
+        <section class="the_khoi">
+            <div class="hang_ngang">
+                <div style="flex: 2; min-width: 200px;">
+                    <label for="tim_kiem_tn" style="display:block; font-weight:600; margin-bottom:4px;">Tìm kiếm tài liệu</label>
+                    <input type="text" id="tim_kiem_tn" class="o_nhap" placeholder="Nhập tên tài liệu hoặc mô tả...">
+                </div>
+                <div style="flex: 1; min-width: 170px;">
+                    <label for="loc_mon_hoc" style="display:block; font-weight:600; margin-bottom:4px;">Lọc theo môn học</label>
+                    <select id="loc_mon_hoc">
+                        <option value="all">Tất cả môn học</option>
+                        <option value="Lập trình mạng">Lập trình mạng</option>
+                        <option value="HTML & CSS">HTML &amp; CSS</option>
+                        <option value="JavaScript & DOM">JavaScript &amp; DOM</option>
+                        <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+                    </select>
+                </div>
+                <div style="flex: 1; min-width: 160px;">
+                    <label for="sap_xep_tn" style="display:block; font-weight:600; margin-bottom:4px;">Sắp xếp</label>
+                    <select id="sap_xep_tn">
+                        <option value="moi_nhat">Mới nhất</option>
+                        <option value="ten_az">Tên A → Z</option>
+                        <option value="luu_nhieu">Lưu nhiều nhất</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Danh sách tài nguyên -->
+        <section id="ds_tai_nguyen_khung">
+            <!-- Render bằng js/resources.js -->
+        </section>
+    </main>
+
+    <!-- Phần chân trang dùng chung -->
+    <footer id="chan_trang">
+        <div class="khung_giua hang_ngang">
+            <p>Hệ thống Chia sẻ Học liệu &amp; Thảo luận</p>
+        </div>
+    </footer>
+
+    <script src="js/navbar.js"></script>
+    <script src="js/resources.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Kiểm duyệt hệ thống - StudyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Phần đầu trang & Thanh điều hướng dùng chung -->
+    <header id="dau_trang">
+        <div class="khung_giua hang_ngang">
+            <a href="index.html" id="logo">StudyHub</a>
+            
+            <nav id="menu_chinh">
+                <a href="index.html">Thảo luận</a>
+                <a href="resources.html">Tài nguyên</a>
+                <a href="profile.html" class="quyen_tv an">Cá nhân</a>
+                <a href="admin.html" class="quyen_mod an">Kiểm duyệt</a>
+
+                <!-- Nhóm nút tài khoản (Khách thăm) -->
+                <a href="dangnhap.html" class="nut nut_chinh quyen_khach">Đăng nhập</a>
+                <a href="dangki.html" class="nut nut_chinh quyen_khach">Đăng ký</a>
+                <!-- Nhóm nút tài khoản (Đã đăng nhập) -->
+                <span id="ten_nd" class="quyen_tv an"></span>
+                <button type="button" id="btn_dx" class="nut nut_phu quyen_tv an">Đăng xuất</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Nội dung chính trang Kiểm duyệt -->
+    <main id="noi_dung_chinh" class="khung_giua">
+        <section class="the_khoi">
+            <h1>Trang Kiểm duyệt &amp; Quản lý hệ thống</h1>
+            <p>Theo dõi thống kê tổng quan, kiểm duyệt bài thảo luận, tài nguyên, báo cáo và thành viên.</p>
+        </section>
+
+        <!-- 1. Bảng thống kê tổng quan -->
+        <section class="the_khoi">
+            <h2>Thống kê tổng quan hệ thống</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hạng mục</th>
+                        <th>Số lượng</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Tổng số thành viên (<code>ds_nd</code>)</td>
+                        <td><strong id="tk_tong_nd">0</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Tổng số bài thảo luận (<code>ds_bv</code>)</td>
+                        <td><strong id="tk_tong_bv">0</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Tổng số tài nguyên (<code>ds_tai_nguyen</code>)</td>
+                        <td><strong id="tk_tong_tn">0</strong></td>
+                    </tr>
+                    <tr>
+                        <td>Số báo cáo vi phạm chờ xử lý (<code>ds_bao_cao</code>)</td>
+                        <td><strong id="tk_tong_bc">0</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 2. Quản lý báo cáo vi phạm -->
+        <section class="the_khoi">
+            <h2>Xử lý báo cáo vi phạm</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Loại</th>
+                        <th>Nội dung bị báo cáo</th>
+                        <th>Người báo cáo</th>
+                        <th>Lý do</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="bang_bao_cao"></tbody>
+            </table>
+        </section>
+
+        <!-- 3. Quản lý bài thảo luận -->
+        <section class="the_khoi">
+            <h2>Quản lý bài thảo luận</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tiêu đề bài viết</th>
+                        <th>Tác giả</th>
+                        <th>Phạm vi</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="bang_bai_viet"></tbody>
+            </table>
+        </section>
+
+        <!-- 4. Quản lý tài nguyên -->
+        <section class="the_khoi">
+            <h2>Quản lý kho tài nguyên</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tiêu đề tài liệu</th>
+                        <th>Môn học</th>
+                        <th>Người chia sẻ</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="bang_tai_nguyen"></tbody>
+            </table>
+        </section>
+
+        <!-- 5. Quản lý thành viên -->
+        <section class="the_khoi">
+            <h2>Quản lý tài khoản thành viên</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Họ và tên</th>
+                        <th>Tên đăng nhập</th>
+                        <th>Vai trò</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="bang_thanh_vien"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- Phần chân trang dùng chung -->
+    <footer id="chan_trang">
+        <div class="khung_giua hang_ngang">
+            <p>Hệ thống Chia sẻ Học liệu &amp; Thảo luận</p>
+        </div>
+    </footer>
+
+    <script src="js/navbar.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -28,14 +28,42 @@
         </div>
     </header>
 
-    <!-- Phần nội dung chính của từng trang -->
+    <!-- Phần nội dung chính -->
     <main id="noi_dung_chinh" class="khung_giua">
-        <section class="the_khoi">
-            <h1><strong>Cộng đồng Chia sẻ Học liệu & Thảo luận StudyHub</strong></h1>
-            <p>Hãy đăng nhập để có thêm nhiều tiện ích hơn!</p>
-            <div style="margin-top: 12px;">
-                <a href="chitiet_bv.html" class="nut nut_chinh">Xem trang Chi tiết bài viết & Thảo luận</a>
+        <!-- Khối giới thiệu & nút viết bài mới -->
+        <section class="the_khoi hang_ngang">
+            <div>
+                <h1><strong>Cộng đồng Chia sẻ Học liệu & Thảo luận StudyHub</strong></h1>
+                <p>Đặt câu hỏi, trao đổi bài tập và chia sẻ tài liệu học tập cùng mọi người.</p>
             </div>
+            <div>
+                <a href="chitiet_bv.html" class="nut nut_chinh quyen_tv an">+ Viết bài thảo luận mới</a>
+                <a href="dangnhap.html" class="nut nut_chinh quyen_khach">Đăng nhập để tham gia</a>
+            </div>
+        </section>
+
+        <!-- Khối tìm kiếm & lọc theo phạm vi -->
+        <section class="the_khoi">
+            <div class="hang_ngang">
+                <div style="flex: 2; min-width: 220px;">
+                    <label for="tim_kiem_bv" style="display:block; font-weight:600; margin-bottom:4px;">Tìm kiếm bài thảo luận</label>
+                    <input type="text" id="tim_kiem_bv" class="o_nhap" placeholder="Nhập tiêu đề bài viết cần tìm...">
+                </div>
+                <div style="flex: 1; min-width: 180px;">
+                    <label for="loc_pham_vi" style="display:block; font-weight:600; margin-bottom:4px;">Phạm vi hiển thị</label>
+                    <select id="loc_pham_vi">
+                        <option value="all">Tất cả bài có thể xem</option>
+                        <option value="public">Công khai (Public)</option>
+                        <option value="friends">Bạn bè (Friends)</option>
+                        <option value="only_me" class="quyen_tv an">Chỉ mình tôi (Only Me)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Danh sách các bài thảo luận -->
+        <section id="ds_bai_viet">
+            <!-- Render bằng js/index.js -->
         </section>
     </main>
 
@@ -43,10 +71,10 @@
     <footer id="chan_trang">
         <div class="khung_giua hang_ngang">
             <p>Hệ thống Chia sẻ Học liệu &amp; Thảo luận</p>
-            
         </div>
     </footer>
 
     <script src="js/navbar.js"></script>
+    <script src="js/index.js"></script>
 </body>
 </html>
