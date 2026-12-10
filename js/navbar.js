@@ -20,3 +20,20 @@ if (btn_dx) {
         window.location.href = 'dangnhap.html';
     };
 }
+
+// nut menu
+const btn_3gach = document.getElementById('btn_menu_3gach');
+const bang_menu = document.getElementById('bang_menu_taikhoan');
+
+if (btn_3gach && bang_menu) {
+    btn_3gach.onclick = function (e) {
+        e.stopPropagation();
+        bang_menu.classList.toggle('an');
+    };
+
+    document.addEventListener('click', function (e) {
+        if (!bang_menu.contains(e.target) && e.target !== btn_3gach) {
+            bang_menu.classList.add('an');
+        }
+    });
+}

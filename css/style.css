@@ -1,11 +1,6 @@
-/* 1. Thiết lập chung & Biến màu */
-:root {
-    --mau_chinh: #2e7d32;
-    --mau_dam: #1b5e20;
-    --nen_trang: #f4f6f8;
-    --vien: #dee2e6;
-}
-
+/* =========================================================
+   1. THIẾT LẬP CHUNG & BỐ CỤC DÙNG CHUNG TOÀN TRANG
+   ========================================================= */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -13,8 +8,8 @@
 }
 
 body {
-    font-family: system-ui, sans-serif;
-    background: var(--nen_trang);
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f4f6f8;
     color: #212529;
     line-height: 1.5;
     display: flex;
@@ -22,9 +17,10 @@ body {
     min-height: 100vh;
 }
 
-.an { display: none !important; }
+.an {
+    display: none !important;
+}
 
-/* 2. Bố cục khung & Căn hàng */
 .khung_giua {
     width: 100%;
     max-width: 1100px;
@@ -40,10 +36,33 @@ body {
     gap: 12px;
 }
 
-/* 3. Gộp Header, Footer & Thẻ khối trắng */
-#dau_trang, #chan_trang, .the_khoi {
-    background: #ffffff;
-    border: 1px solid var(--vien);
+#noi_dung_chinh {
+    flex: 1;
+    padding: 24px 16px;
+}
+
+/* Thẻ khối trắng dùng chung cho mọi trang */
+.the_khoi {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.the_khoi:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================================
+   2. HEADER, FOOTER & MENU TÀI KHOẢN 3 GẠCH NGANG (DÙNG CHUNG)
+   ========================================================= */
+#dau_trang, #chan_trang {
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
 }
 
 #dau_trang {
@@ -54,33 +73,102 @@ body {
 }
 
 #logo {
-    font-size: 1.3rem;
+    font-size: 1.35rem;
     font-weight: 700;
-    color: var(--mau_chinh);
+    color: #2e7d32;
     text-decoration: none;
 }
 
 #menu_chinh {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
 }
 
-#menu_chinh a {
+#menu_chinh > a {
     text-decoration: none;
     color: #212529;
     font-weight: 500;
+    transition: color 0.2s ease;
 }
 
-#noi_dung_chinh {
-    flex: 1;
-    padding: 24px 16px;
+#menu_chinh > a:hover {
+    color: #2e7d32;
 }
 
-.the_khoi {
+/* Khung menu 3 gạch ngang thả xuống */
+.hop_menu_taikhoan {
+    position: relative;
+    display: inline-block;
+}
+
+.nut_3gach {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-size: 1.15rem;
+    cursor: pointer;
+    color: #212529;
+    line-height: 1;
+}
+
+.nut_3gach:hover {
+    background-color: #e9ecef;
+}
+
+.bang_tha_xuong {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 210px;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
     border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    padding: 6px 0;
+    z-index: 1000;
+}
+
+.muc_ten_nd {
+    padding: 8px 16px;
+    font-weight: bold;
+    color: #2e7d32;
+    font-size: 0.95rem;
+}
+
+.muc_menu {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 9px 16px;
+    color: #212529;
+    text-decoration: none;
+    background: none;
+    border: none;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.muc_menu:hover {
+    background-color: #f1f3f5;
+    color: #2e7d32;
+}
+
+.duong_chia {
+    border: 0;
+    border-top: 1px solid #e9ecef;
+    margin: 5px 0;
+}
+
+.muc_dang_xuat {
+    color: #dc3545;
+    font-weight: 500;
+}
+
+.muc_dang_xuat:hover {
+    background-color: #fff5f5;
+    color: #b02a37;
 }
 
 #chan_trang {
@@ -89,52 +177,163 @@ body {
     font-size: 0.9rem;
 }
 
-/* 4. Gộp Form, Ô nhập & Bảng */
-.nhom_nhap { margin-bottom: 14px; }
-.nhom_nhap label { display: block; margin-bottom: 4px; font-weight: 600; }
+/* =========================================================
+   3. FORM NHẬP LIỆU, NÚT BẤM & BẢNG DỮ LIỆU (DÙNG CHUNG)
+   ========================================================= */
+.nhom_nhap {
+    margin-bottom: 14px;
+}
+
+.nhom_nhap label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
 
 .o_nhap, select, textarea {
     width: 100%;
-    padding: 9px 12px;
-    border: 1px solid var(--vien);
+    padding: 10px 12px;
+    border: 1px solid #dee2e6;
     border-radius: 6px;
+    font-family: inherit;
     font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
-th, td { padding: 10px; border: 1px solid var(--vien); text-align: left; }
-th { background: var(--nen_trang); }
+.o_nhap:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+}
 
-/* 5. Gộp Nút bấm */
 .nut {
-    padding: 8px 14px;
+    padding: 8px 15px;
     border-radius: 6px;
     border: 1px solid transparent;
     cursor: pointer;
     font-weight: 600;
+    font-size: 0.92rem;
     text-decoration: none;
     display: inline-block;
+    transition: all 0.2s ease;
 }
 
-.nut_chinh { background: var(--mau_chinh); color: #fff !important; }
-.nut_chinh:hover { background: var(--mau_dam); }
-.nut_phu { background: #fff; border-color: var(--vien); color: #212529; }
-.nut_chon_do { background: #dc3545; color: #fff !important; border-color: #dc3545; }
+.nut_chinh {
+    background-color: #2e7d32;
+    color: #ffffff !important;
+}
 
-/* 6. Responsive cho điện thoại */
+.nut_chinh:hover {
+    background-color: #1b5e20;
+}
+
+.nut_phu {
+    background-color: #ffffff;
+    border-color: #dee2e6;
+    color: #212529;
+}
+
+.nut_phu:hover {
+    border-color: #2e7d32;
+    color: #2e7d32;
+    background-color: #f1f8f2;
+}
+
+.nut_chon_do {
+    background-color: #dc3545;
+    color: #ffffff !important;
+    border-color: #dc3545;
+}
+
+.nut_chon_do:hover {
+    background-color: #b02a37;
+}
+
+/* =========================================================
+   4. TRANG ĐĂNG NHẬP & ĐĂNG KÝ (dangnhap.html, dangki.html)
+   ========================================================= */
+.khung_nho {
+    max-width: 450px;
+    margin: 12px auto 20px;
+}
+
+/* =========================================================
+   5. TRANG CHI TIẾT BÀI VIẾT & THẢO LUẬN (chitiet_bv.html)
+   ========================================================= */
+.the_khoi h1 {
+    font-size: 1.6rem;
+    color: #111827;
+    line-height: 1.35;
+    margin-bottom: 6px;
+}
+
+.the_khoi h2 {
+    font-size: 1.2rem;
+    color: #2e7d32;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e8f5e9;
+}
+
+.muc_bl {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+}
+
+.muc_bl strong {
+    color: #1b5e20;
+}
+
+.ds_phan_hoi {
+    margin-left: 24px;
+    padding: 8px 14px;
+    border-left: 3px solid #2e7d32;
+    background-color: #ffffff;
+    border-radius: 0 6px 6px 0;
+    margin-top: 8px;
+}
+
+/* =========================================================
+   6. TRANG HỒ SƠ CÁ NHÂN (profile.html) & KIỂM DUYỆT (admin.html)
+   ========================================================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    padding: 10px 12px;
+    border: 1px solid #dee2e6;
+    text-align: left;
+}
+
+th {
+    background-color: #f4f6f8;
+    font-weight: 600;
+}
+
+tr:hover td {
+    background-color: #f8f9fa;
+}
+
+/* =========================================================
+   7. RESPONSIVE CHO MÀN HÌNH ĐIỆN THOẠI
+   ========================================================= */
 @media (max-width: 768px) {
     #dau_trang {
         position: static;
     }
+
     .hang_ngang, #menu_chinh {
         flex-direction: column;
         text-align: center;
     }
+
+    .ds_phan_hoi {
+        margin-left: 12px;
+    }
 }
-.khung_nho {
-    max-width: 450px;
-    margin: 0 auto 16px;
-}
-/* Khung bình luận & phản hồi con */
-.muc_bl { padding: 12px 0; border-bottom: 1px solid var(--vien); }
-.ds_phan_hoi { margin-left: 28px; padding-left: 12px; border-left: 2px solid var(--vien); margin-top: 8px; }

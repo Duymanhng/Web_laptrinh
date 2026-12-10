@@ -10,14 +10,33 @@
     <header id="dau_trang">
         <div class="khung_giua hang_ngang">
             <a href="index.html" id="logo">StudyHub</a>
+            
             <nav id="menu_chinh">
                 <a href="index.html">Thảo luận</a>
                 <a href="resources.html">Tài nguyên</a>
-                <a href="dangnhap.html" class="nut nut_phu">Đăng nhập</a>
-                <div class="hang_ngang">
-                    <a href="index.html" class="nut nut_phu">Quay lại</a>
+                <a href="admin.html" class="quyen_mod an">Kiểm duyệt</a>
+
+                <!-- Cụm nút 3 gạch ngang mở menu tài khoản -->
+                <div class="hop_menu_taikhoan">
+                    <button type="button" id="btn_menu_3gach" class="nut_3gach" title="Tài khoản">
+                        ☰
+                    </button>
+
+                    <div id="bang_menu_taikhoan" class="bang_tha_xuong an">
+                        <!-- Hiển thị tên người dùng nếu đã đăng nhập -->
+                        <div id="ten_nd" class="muc_ten_nd quyen_tv an"></div>
+                        <hr class="duong_chia quyen_tv an">
+
+                        <!-- Các mục điều hướng -->
+                        <a href="profile.html" class="muc_menu quyen_tv an">Hồ sơ cá nhân</a>
+                        <a href="dangnhap.html" class="muc_menu quyen_khach">Đăng nhập</a>
+                        <a href="dangki.html" class="muc_menu quyen_khach">Đăng ký</a>
+
+                        <!-- Đường kẻ phân cách và nút Đăng xuất ở dưới cùng -->
+                        <hr class="duong_chia quyen_tv an">
+                        <button type="button" id="btn_dx" class="muc_menu muc_dang_xuat quyen_tv an">Đăng xuất</button>
+                    </div>
                 </div>
-                <a href="dangki.html" class="nut nut_chinh">Đăng ký</a>
             </nav>
         </div>
     </header>
@@ -28,15 +47,15 @@
             <form id="form_dk">
                 <div class="nhom_nhap">
                     <label for="ho_ten_dk">Họ và tên</label>
-                    <input type="text" id="ho_ten_dk" class="o_nhap" required>
+                    <input type="text" id="ho_ten_dk" class="o_nhap" placeholder="Nguyễn Duy Mạnh" required>
                 </div>
                 <div class="nhom_nhap">
-                    <label for="tk_dk">Tên đăng nhập (Gồm 4-20 ký tự, không dấu cách)</label>
-                    <input type="text" id="tk_dk" class="o_nhap" required>
+                    <label for="tk_dk">Tên đăng nhập</label>
+                    <input type="text" id="tk_dk" class="o_nhap" placeholder="4-20 ký tự, viết liền không dấu" required>
                 </div>
                 <div class="nhom_nhap">
-                    <label for="mk_dk">Mật khẩu (Cần tối thiểu 6 ký tự)</label>
-                    <input type="password" id="mk_dk" class="o_nhap" required>
+                    <label for="mk_dk">Mật khẩu</label>
+                    <input type="password" id="mk_dk" class="o_nhap" placeholder="tối thiểu 6 ký tự" required>
                 </div>
                 <div class="nhom_nhap">
                     <label for="nhap_lai_mk">Nhập lại mật khẩu</label>
@@ -44,7 +63,10 @@
                 </div>
                 <button type="submit" class="nut nut_chinh">Tạo tài khoản</button>
             </form>
-            <p style="margin-top: 12px;">Đã có tài khoản? <a href="dangnhap.html">Đăng nhập tại đây</a></p>
+            <p >
+                Đã có tài khoản?  
+                <a href="dangnhap.html" style="color: #2e7d32; font-weight: 600; text-decoration: none;">Đăng nhập tại đây</a>
+            </p>
         </section>
     </main>
 
