@@ -6,6 +6,7 @@ if (!ds_tai_nguyen || ds_tai_nguyen.length === 0) {
             id: 'tn1',
             tieu_de: 'Giáo trình HTML5 & CSS3 Cơ bản đến Responsive',
             mon_hoc: 'HTML & CSS',
+            pham_vi: 'cong_khai',
             mo_ta: 'Tổng hợp thẻ HTML ngữ nghĩa, Form, bảng và cách chia bố cục Flexbox, Grid responsive cho màn hình điện thoại.',
             link: 'https://developer.mozilla.org/vi/docs/Learn_web_development',
             ma_tg: 'u1',
@@ -16,6 +17,7 @@ if (!ds_tai_nguyen || ds_tai_nguyen.length === 0) {
             id: 'tn2',
             tieu_de: 'Hướng dẫn thao tác DOM, Event và LocalStorage bằng JS thuần',
             mon_hoc: 'JavaScript & DOM',
+            pham_vi: 'cong_khai',
             mo_ta: 'Tài liệu thực hành xử lý sự kiện Form, lưu trữ JSON vào localStorage và hiển thị dữ liệu động lên trang web.',
             link: 'https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage',
             ma_tg: 'u1',
@@ -26,6 +28,7 @@ if (!ds_tai_nguyen || ds_tai_nguyen.length === 0) {
             id: 'tn3',
             tieu_de: 'Slide tổng quan Giao thức HTTP & Kiến trúc Web Client-Server',
             mon_hoc: 'Lập trình mạng',
+            pham_vi: 'cong_khai',
             mo_ta: 'Tài liệu ôn tập lý thuyết mô hình Request/Response, phương thức GET/POST và các mã trạng thái HTTP.',
             link: 'https://developer.mozilla.org/en-US/docs/Web/HTTP',
             ma_tg: 'u2',
@@ -39,22 +42,83 @@ if (!ds_tai_nguyen || ds_tai_nguyen.length === 0) {
 function tranh_xss_tn(chuoi) {
     if (!chuoi) return '';
     return String(chuoi)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
 }
 
-// 2. Hiển thị danh sách tài nguyên theo bộ lọc tìm kiếm, môn học và sắp xếp
+// Hàm kiểm tra quyền được phép xem tài liệu của người dùng hiện tại
+function co_quyen_xem_tn(tn) {
+    const quyen = tn.pham_vi || 'cong_khai';
+    if (quyen === 'cong_khai') return true;
+    if (!nd_hien_tai) return false;
+
+    // Tác giả hoặc Quản trị viên (admin) luôn xem được
+    if (nd_hien_tai.id === tn.ma_tg || nd_hien_tai.vai_tro === 'admin') return true;
+
+    // Nếu là "Chỉ bạn bè", kiểm tra xem người xem hiện tại có trong danh sách bạn bè của tác giả (hoặc ngược lại) không
+    if (quyen === 'ban_be') {
+        const ds_nd = JSON.parse(localStorage.getItem('ds_nd')) || [];
+        const tac_gia = ds_nd.find(u => u.id === tn.ma_tg);
+        const nguoi_xem = ds_nd.find(u => u.id === nd_hien_tai.id);
+
+        const la_ban_cua_tg = tac_gia && Array.isArray(tac_gia.ban_be) && tac_gia.ban_be.includes(nd_hien_tai.id);
+        const tg_la_ban_toi = nguoi_xem && Array.isArray(nguoi_xem.ban_be) && nguoi_xem.ban_be.includes(tn.ma_tg);
+        return Boolean(la_ban_cua_tg || tg_la_ban_toi);
+    }
+
+    // Trường hợp 'rieng_tu' của người khác
+    return false;
+}
+
+// Tự động cập nhật danh sách môn học vào bộ lọc và ô gợi ý (gồm 4 môn mặc định + môn người dùng tự nhập)
+function cap_nhat_bo_loc_mon() {
+    const o_loc_mon = document.getElementById('loc_mon_hoc');
+    const datalist_mon = document.getElementById('goi_y_mon_hoc');
+    if (!o_loc_mon) return;
+
+    const gia_tri_dang_chon = o_loc_mon.value;
+    const ds_mac_dinh = ['Lập trình mạng', 'HTML & CSS', 'JavaScript & DOM', 'Cơ sở dữ liệu'];
+    const tap_mon = new Set(ds_mac_dinh);
+
+    ds_tai_nguyen.forEach(tn => {
+        if (co_quyen_xem_tn(tn) && tn.mon_hoc && tn.mon_hoc.trim()) {
+            tap_mon.add(tn.mon_hoc.trim());
+        }
+    });
+
+    o_loc_mon.innerHTML = '<option value="all">Tất cả môn học</option>' +
+        Array.from(tap_mon).map(mon => `<option value="${tranh_xss_tn(mon)}">${tranh_xss_tn(mon)}</option>`).join('');
+
+    if (Array.from(tap_mon).includes(gia_tri_dang_chon)) {
+        o_loc_mon.value = gia_tri_dang_chon;
+    }
+
+    if (datalist_mon) {
+        datalist_mon.innerHTML = Array.from(tap_mon).map(mon => `<option value="${tranh_xss_tn(mon)}">`).join('');
+    }
+}
+
+// 2. Hiển thị danh sách tài nguyên theo phân quyền, tìm kiếm, môn học, phạm vi và sắp xếp
 function hien_thi_tai_nguyen() {
     ds_tai_nguyen = JSON.parse(localStorage.getItem('ds_tai_nguyen')) || [];
+    cap_nhat_bo_loc_mon();
+
     const tu_khoa = document.getElementById('tim_kiem_tn').value.trim().toLowerCase();
     const mon_chon = document.getElementById('loc_mon_hoc').value;
+    const o_loc_pv = document.getElementById('loc_pham_vi');
+    const pham_vi_chon = o_loc_pv ? o_loc_pv.value : 'all';
     const sap_xep = document.getElementById('sap_xep_tn').value;
     const khung = document.getElementById('ds_tai_nguyen_khung');
 
     let ds_loc = ds_tai_nguyen.filter(tn => {
-        if (mon_chon !== 'all' && tn.mon_hoc !== mon_chon) return false;
+        // Kiểm tra phân quyền trước tiên
+        if (!co_quyen_xem_tn(tn)) return false;
+
+        const quyen_tn = tn.pham_vi || 'cong_khai';
+        if (pham_vi_chon !== 'all' && quyen_tn !== pham_vi_chon) return false;
+        if (mon_chon !== 'all' && tn.mon_hoc.trim() !== mon_chon) return false;
         if (tu_khoa) {
             const khop_td = tn.tieu_de.toLowerCase().includes(tu_khoa);
             const khop_mt = tn.mo_ta.toLowerCase().includes(tu_khoa);
@@ -70,7 +134,7 @@ function hien_thi_tai_nguyen() {
     }
 
     if (ds_loc.length === 0) {
-        khung.innerHTML = '<div class="the_khoi"><p>Không có tài liệu nào khớp với điều kiện tìm kiếm.</p></div>';
+        khung.innerHTML = '<div class="the_khoi"><p>Không có tài liệu nào khớp với điều kiện tìm kiếm hoặc quyền truy cập của bạn.</p></div>';
         return;
     }
 
@@ -78,14 +142,30 @@ function hien_thi_tai_nguyen() {
         const ds_luu = tn.luu_boi || [];
         const da_luu = nd_hien_tai && ds_luu.includes(nd_hien_tai.id);
         const la_tac_gia = nd_hien_tai && nd_hien_tai.id === tn.ma_tg;
+        const quyen_tn = tn.pham_vi || 'cong_khai';
+
+        let nhan_pham_vi = 'Công khai';
+        let mau_nhan = '#2e7d32';
+        if (quyen_tn === 'ban_be') {
+            nhan_pham_vi = 'Chỉ bạn bè';
+            mau_nhan = '#0d6efd';
+        } else if (quyen_tn === 'rieng_tu') {
+            nhan_pham_vi = 'Riêng tư';
+            mau_nhan = '#6c757d';
+        }
 
         return `
             <article class="the_khoi">
                 <div class="hang_ngang" style="margin-bottom: 8px;">
                     <h2 style="font-size: 1.15rem;">${tranh_xss_tn(tn.tieu_de)}</h2>
-                    <span style="font-size: 0.85rem; color: var(--mau_chinh); font-weight: 600; border: 1px solid var(--vien); padding: 2px 8px; border-radius: 4px;">
-                        ${tranh_xss_tn(tn.mon_hoc)}
-                    </span>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <span style="font-size: 0.85rem; color: ${mau_nhan}; font-weight: 600; border: 1px solid ${mau_nhan}; padding: 2px 8px; border-radius: 4px;">
+                            ${nhan_pham_vi}
+                        </span>
+                        <span style="font-size: 0.85rem; color: var(--mau_chinh); font-weight: 600; border: 1px solid var(--vien); padding: 2px 8px; border-radius: 4px;">
+                            ${tranh_xss_tn(tn.mon_hoc)}
+                        </span>
+                    </div>
                 </div>
 
                 <p style="font-size: 0.9rem; color: #6c757d; margin-bottom: 8px;">
@@ -140,10 +220,12 @@ document.getElementById('form_tn').onsubmit = function (e) {
         return;
     }
 
+    const o_pham_vi = document.getElementById('tn_pham_vi');
     const tn_moi = {
         id: 'tn' + Date.now(),
         tieu_de: document.getElementById('tn_tieu_de').value.trim(),
-        mon_hoc: document.getElementById('tn_mon_hoc').value,
+        mon_hoc: document.getElementById('tn_mon_hoc').value.trim(),
+        pham_vi: o_pham_vi ? o_pham_vi.value : 'cong_khai',
         mo_ta: document.getElementById('tn_mo_ta').value.trim(),
         link: document.getElementById('tn_link').value.trim(),
         ma_tg: nd_hien_tai.id,
@@ -205,6 +287,8 @@ function bao_cao_tai_nguyen(id_tn) {
 
 document.getElementById('tim_kiem_tn').oninput = hien_thi_tai_nguyen;
 document.getElementById('loc_mon_hoc').onchange = hien_thi_tai_nguyen;
+const el_loc_pv = document.getElementById('loc_pham_vi');
+if (el_loc_pv) el_loc_pv.onchange = hien_thi_tai_nguyen;
 document.getElementById('sap_xep_tn').onchange = hien_thi_tai_nguyen;
 
 hien_thi_tai_nguyen();

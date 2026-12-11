@@ -65,12 +65,21 @@
                     <input type="text" id="tn_tieu_de" class="o_nhap" required placeholder="VD: Slide HTML5 & Form cơ bản">
                 </div>
                 <div class="nhom_nhap">
-                    <label for="tn_mon_hoc">Môn học / Chủ đề</label>
-                    <select id="tn_mon_hoc" required>
-                        <option value="Lập trình mạng">Lập trình mạng</option>
-                        <option value="HTML & CSS">HTML &amp; CSS</option>
-                        <option value="JavaScript & DOM">JavaScript &amp; DOM</option>
-                        <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+                    <label for="tn_mon_hoc">Môn học / Chủ đề (chọn gợi ý hoặc nhập mới)</label>
+                    <input type="text" id="tn_mon_hoc" class="o_nhap" list="goi_y_mon_hoc" required placeholder="Chọn môn học có sẵn hoặc gõ chủ đề mới...">
+                    <datalist id="goi_y_mon_hoc">
+                        <option value="Lập trình mạng">
+                        <option value="HTML & CSS">
+                        <option value="JavaScript & DOM">
+                        <option value="Cơ sở dữ liệu">
+                    </datalist>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="tn_pham_vi">Phạm vi chia sẻ</label>
+                    <select id="tn_pham_vi">
+                        <option value="cong_khai">Công khai (Tất cả mọi người)</option>
+                        <option value="ban_be">Chỉ bạn bè</option>
+                        <option value="rieng_tu">Riêng tư (Chỉ mình tôi)</option>
                     </select>
                 </div>
                 <div class="nhom_nhap">
@@ -88,24 +97,33 @@
             </form>
         </section>
 
-        <!-- Bộ lọc tìm kiếm, môn học & sắp xếp -->
+        <!-- Bộ lọc tìm kiếm, môn học, phạm vi & sắp xếp -->
         <section class="the_khoi">
             <div class="hang_ngang">
                 <div style="flex: 2; min-width: 200px;">
                     <label for="tim_kiem_tn" style="display:block; font-weight:600; margin-bottom:4px;">Tìm kiếm tài liệu</label>
                     <input type="text" id="tim_kiem_tn" class="o_nhap" placeholder="Nhập tên tài liệu hoặc mô tả...">
                 </div>
-                <div style="flex: 1; min-width: 170px;">
+                <div style="flex: 1; min-width: 160px;">
                     <label for="loc_mon_hoc" style="display:block; font-weight:600; margin-bottom:4px;">Lọc theo môn học</label>
                     <select id="loc_mon_hoc">
                         <option value="all">Tất cả môn học</option>
                         <option value="Lập trình mạng">Lập trình mạng</option>
-                        <option value="HTML & CSS">HTML &amp; CSS</option>
-                        <option value="JavaScript & DOM">JavaScript &amp; DOM</option>
+                        <option value="HTML & CSS">HTML & CSS</option>
+                        <option value="JavaScript & DOM">JavaScript & DOM</option>
                         <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
                     </select>
                 </div>
-                <div style="flex: 1; min-width: 160px;">
+                <div style="flex: 1; min-width: 150px;">
+                    <label for="loc_pham_vi" style="display:block; font-weight:600; margin-bottom:4px;">Phạm vi</label>
+                    <select id="loc_pham_vi">
+                        <option value="all">Tất cả phạm vi</option>
+                        <option value="cong_khai">Công khai</option>
+                        <option value="ban_be">Chỉ bạn bè</option>
+                        <option value="rieng_tu">Riêng tư</option>
+                    </select>
+                </div>
+                <div style="flex: 1; min-width: 150px;">
                     <label for="sap_xep_tn" style="display:block; font-weight:600; margin-bottom:4px;">Sắp xếp</label>
                     <select id="sap_xep_tn">
                         <option value="moi_nhat">Mới nhất</option>
@@ -125,7 +143,7 @@
     <!-- Phần chân trang dùng chung -->
     <footer id="chan_trang">
         <div class="khung_giua hang_ngang">
-            <p>Hệ thống Chia sẻ Học liệu &amp; Thảo luận</p>
+            <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
         </div>
     </footer>
 
