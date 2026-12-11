@@ -44,7 +44,16 @@
 
     <!-- Nội dung chính trang Cá nhân -->
     <main id="noi_dung_chinh" class="khung_giua">
-        <!-- 1. Khối Cập nhật thông tin cá nhân -->
+        <!-- 1. Khối Thông báo hoạt động -->
+        <section class="the_khoi">
+            <div class="hang_ngang">
+                <h2>Thông báo của bạn (<span id="so_thong_bao">0</span>)</h2>
+                <button type="button" id="btn_xoa_thong_bao" class="nut nut_phu">Xóa tất cả thông báo</button>
+            </div>
+            <ul id="ds_thong_bao" style="list-style: none; margin-top: 12px;"></ul>
+        </section>
+
+        <!-- 2. Khối Cập nhật thông tin cá nhân -->
         <section class="the_khoi">
             <h2>Thông tin cá nhân</h2>
             <form id="form_ho_so">
@@ -64,13 +73,21 @@
             </form>
         </section>
 
-        <!-- 2. Khối Quản lý Kết bạn -->
+        <!-- 3. Khối Quản lý Kết bạn 2 chiều -->
         <section class="the_khoi">
-            <h2>Danh sách thành viên & Kết bạn</h2>
+            <h2>Lời mời kết bạn đang chờ (<span id="so_loi_moi">0</span>)</h2>
+            <ul id="ds_loi_moi_kb" style="list-style: none; margin-top: 10px; margin-bottom: 18px;"></ul>
+
+            <hr style="border: 0; border-top: 1px solid #dee2e6; margin: 16px 0;">
+
+            <div class="hang_ngang" style="margin-bottom: 10px;">
+                <h2>Danh sách thành viên & Kết bạn</h2>
+                <input type="text" id="tim_kiem_ban" class="o_nhap" style="max-width: 260px;" placeholder="Tìm theo tên hoặc tài khoản...">
+            </div>
             <ul id="ds_ket_ban" style="list-style: none; margin-top: 12px;"></ul>
         </section>
 
-        <!-- 3. Bảng Thống kê hoạt động cá nhân -->
+        <!-- 4. Bảng & Biểu đồ Thống kê hoạt động cá nhân -->
         <section class="the_khoi">
             <h2>Thống kê hoạt động cá nhân</h2>
             <table style="width: 100%; border-collapse: collapse; margin-top: 12px;">
@@ -94,11 +111,24 @@
                         <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_binh_luan">0</strong></td>
                     </tr>
                     <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">Tài nguyên đã chia sẻ</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_tai_nguyen">0</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;">Tài nguyên đã lưu</td>
+                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_da_luu">0</strong></td>
+                    </tr>
+                    <tr>
                         <td style="padding: 10px; border: 1px solid #dee2e6;">Số lượng bạn bè đã kết nối</td>
                         <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_ban_be">0</strong></td>
                     </tr>
                 </tbody>
             </table>
+
+            <div style="margin-top: 20px;">
+                <h3 style="font-size: 1rem; margin-bottom: 10px; color: #495057;">Biểu đồ trực quan hoạt động cá nhân</h3>
+                <canvas id="bieu_do_hoat_dong" width="700" height="260" style="width: 100%; max-height: 260px; border: 1px solid #dee2e6; border-radius: 6px; background: #ffffff;"></canvas>
+            </div>
         </section>
     </main>
 
@@ -106,7 +136,6 @@
     <footer id="chan_trang">
         <div class="khung_giua hang_ngang">
             <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
-            
         </div>
     </footer>
 
