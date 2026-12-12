@@ -57,7 +57,7 @@ if (!ds_bv || ds_bv.length === 0) {
             ma_tg: 'u1',
             ten_tg: 'Nguyễn Duy Mạnh',
             tieu_de: '[Bạn bè] Lịch họp nhóm rà soát giao diện & localStorage',
-            noi_dung: 'Bài viết này để ở chế độ Bạn bè (friends). Chỉ những tài khoản đã kết bạn với tác giả mới có thể xem được trên bảng tin.',
+            noi_dung: 'Bài viết này để ở chế độ Bạn bè. Chỉ những tài khoản đã kết bạn với tác giả mới có thể xem được trên bảng tin.',
             pham_vi: 'friends',
             link_media: '',
             thich: [],

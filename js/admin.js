@@ -158,7 +158,7 @@ if (!nd_hien_tai || nd_hien_tai.vai_tro !== 'mod') {
                 <tr>
                     <td>${tranh_xss_admin(nd.ho_ten)}</td>
                     <td>${tranh_xss_admin(nd.tk || nd.username || '')}</td>
-                    <td>${nd.vai_tro === 'mod' ? 'Kiểm duyệt (mod)' : 'Thành viên (user)'}</td>
+                    <td>${nd.vai_tro === 'mod' ? 'Kiểm duyệt viên' : 'Thành viên'}</td>
                     <td>
                         ${la_chinh_minh
                             ? '<span style="color:#6c757d;">Đang đăng nhập</span>'
