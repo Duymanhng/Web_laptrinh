@@ -4,7 +4,11 @@ function lay_ten_dn(u) {
 }
 
 function tranh_xss_hs(s) {
-    return String(s || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+    return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 }
 
 if (!nd_hien_tai) {
@@ -143,7 +147,259 @@ if (!nd_hien_tai) {
     };
     document.getElementById('tim_kiem_ban').oninput = hien_thi_ket_ban;
 
-    // 4. Thống kê & Biểu đồ cột
+    // 4. Thống kê & Biểu đồ trực quan (Canvas HiDPI hỗ trợ Biểu đồ cột / Tròn + Hover Tooltip)
+    let kieu_bieu_do = 'cot';
+    let du_lieu_bieu_do = [];
+    let vi_tri_hover = -1;
+    let vung_tuong_tac = [];
+
+    const bang_mau_bd = [
+        { chinh: '#2e7d32', nhat: '#66bb6a' },
+        { chinh: '#0ca678', nhat: '#38d9a9' },
+        { chinh: '#1971c2', nhat: '#4dabf7' },
+        { chinh: '#e67700', nhat: '#ffa94d' },
+        { chinh: '#7048e8', nhat: '#9775fa' },
+        { chinh: '#0b7285', nhat: '#22b8cf' }
+    ];
+
+    function ve_hinh_chu_nhat_bo_tren(ctx, x, y, w, h, r) {
+        if (h <= 0) return;
+        const bk = Math.min(r, w / 2, h);
+        ctx.beginPath();
+        ctx.moveTo(x, y + h);
+        ctx.lineTo(x, y + bk);
+        ctx.quadraticCurveTo(x, y, x + bk, y);
+        ctx.lineTo(x + w - bk, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + bk);
+        ctx.lineTo(x + w, y + h);
+        ctx.closePath();
+    }
+
+    function ve_tooltip(ctx, cw, ch, tx, ty, dong1, dong2) {
+        ctx.save();
+        ctx.font = '600 12px "Segoe UI", sans-serif';
+        const w1 = ctx.measureText(dong1).width;
+        ctx.font = '400 11.5px "Segoe UI", sans-serif';
+        const w2 = ctx.measureText(dong2).width;
+        const bw = Math.max(w1, w2) + 22;
+        const bh = 46;
+        let bx = tx - bw / 2;
+        let by = ty - bh - 12;
+        if (bx < 8) bx = 8;
+        if (bx + bw > cw - 8) bx = cw - bw - 8;
+        if (by < 8) by = ty + 14;
+
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.16)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 3;
+        ctx.fillStyle = '#212529';
+        ctx.beginPath();
+        if (ctx.roundRect) {
+            ctx.roundRect(bx, by, bw, bh, 7);
+        } else {
+            ctx.rect(bx, by, bw, bh);
+        }
+        ctx.fill();
+        ctx.restore();
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '600 12px "Segoe UI", sans-serif';
+        ctx.fillText(dong1, bx + 11, by + 18);
+        ctx.fillStyle = '#ced4da';
+        ctx.font = '400 11.5px "Segoe UI", sans-serif';
+        ctx.fillText(dong2, bx + 11, by + 35);
+    }
+
+    function ve_bieu_do() {
+        const c = document.getElementById('bieu_do_hoat_dong');
+        if (!c || du_lieu_bieu_do.length === 0) return;
+
+        const dpr = window.devicePixelRatio || 1;
+        const rect = c.getBoundingClientRect();
+        const cw = Math.max(rect.width || 680, 300);
+        const ch = Math.max(rect.height || 310, 240);
+        c.width = Math.round(cw * dpr);
+        c.height = Math.round(ch * dpr);
+
+        const ctx = c.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, cw, ch);
+        vung_tuong_tac = [];
+
+        const tong = du_lieu_bieu_do.reduce((s, d) => s + d.gia_tri, 0);
+
+        if (kieu_bieu_do === 'cot') {
+            const padL = 44, padR = 20, padT = 30, padB = 46;
+            const plotW = cw - padL - padR;
+            const plotH = ch - padT - padB;
+            const maxRaw = Math.max(...du_lieu_bieu_do.map(d => d.gia_tri), 1);
+            const soVach = 4;
+            const buocGiaTri = Math.max(1, Math.ceil(maxRaw / soVach));
+            const maxAxis = buocGiaTri * soVach;
+
+            // Lưới ngang + Nhãn trục Y
+            ctx.font = '11.5px "Segoe UI", sans-serif';
+            ctx.textAlign = 'right';
+            ctx.textBaseline = 'middle';
+            for (let k = 0; k <= soVach; k++) {
+                const valTick = k * buocGiaTri;
+                const yTick = padT + plotH - (valTick / maxAxis) * plotH;
+                ctx.save();
+                ctx.strokeStyle = k === 0 ? '#adb5bd' : '#e9ecef';
+                ctx.lineWidth = k === 0 ? 1.2 : 1;
+                if (k > 0) ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(padL, yTick);
+                ctx.lineTo(cw - padR, yTick);
+                ctx.stroke();
+                ctx.restore();
+
+                ctx.fillStyle = '#6c757d';
+                ctx.fillText(String(valTick), padL - 8, yTick);
+            }
+
+            const slotW = plotW / du_lieu_bieu_do.length;
+            const barW = Math.min(54, Math.max(22, slotW * 0.54));
+
+            du_lieu_bieu_do.forEach((item, i) => {
+                const x = padL + i * slotW + (slotW - barW) / 2;
+                const barH = item.gia_tri > 0 ? Math.max(6, (item.gia_tri / maxAxis) * plotH) : 0;
+                const y = padT + plotH - barH;
+                const isHover = i === vi_tri_hover;
+
+                // Nền rãnh mờ giúp dễ so sánh tỷ lệ
+                ctx.fillStyle = isHover ? '#edf2f7' : '#f4f6f8';
+                ve_hinh_chu_nhat_bo_tren(ctx, x, padT, barW, plotH, 7);
+                ctx.fill();
+
+                if (barH > 0) {
+                    ctx.save();
+                    if (isHover) {
+                        ctx.shadowColor = item.mau.chinh + '55';
+                        ctx.shadowBlur = 12;
+                        ctx.shadowOffsetY = 2;
+                    }
+                    const grad = ctx.createLinearGradient(x, y, x, padT + plotH);
+                    grad.addColorStop(0, item.mau.nhat);
+                    grad.addColorStop(1, item.mau.chinh);
+                    ctx.fillStyle = grad;
+                    ve_hinh_chu_nhat_bo_tren(ctx, x, y, barW, barH, 7);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                // Giá trị trên đỉnh cột
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                ctx.font = isHover ? '700 13.5px "Segoe UI", sans-serif' : '700 12.5px "Segoe UI", sans-serif';
+                ctx.fillStyle = isHover ? item.mau.chinh : '#212529';
+                ctx.fillText(String(item.gia_tri), x + barW / 2, y - 6);
+
+                // Nhãn dưới trục X
+                ctx.textBaseline = 'top';
+                ctx.font = isHover ? '700 11.5px "Segoe UI", sans-serif' : '600 11.5px "Segoe UI", sans-serif';
+                ctx.fillStyle = isHover ? '#1b5e20' : '#495057';
+                ctx.fillText(cw < 480 ? item.nhan_ngan : item.nhan, x + barW / 2, padT + plotH + 10);
+
+                vung_tuong_tac.push({ kieu: 'cot', idx: i, x: x - 6, y: padT, w: barW + 12, h: plotH + 28, tx: x + barW / 2, ty: y });
+            });
+
+            if (vi_tri_hover >= 0 && vung_tuong_tac[vi_tri_hover]) {
+                const d = du_lieu_bieu_do[vi_tri_hover];
+                const pct = tong > 0 ? Math.round((d.gia_tri / tong) * 100) : 0;
+                const hit = vung_tuong_tac[vi_tri_hover];
+                ve_tooltip(ctx, cw, ch, hit.tx, hit.ty, `${d.nhan}: ${d.gia_tri}`, `Chiếm ${pct}% tổng hoạt động`);
+            }
+        } else {
+            // Biểu đồ tròn (Donut) trực quan tỷ trọng đóng góp
+            const cx = cw / 2;
+            const cy = ch / 2;
+            const rNgoai = Math.min(cw, ch) * 0.37;
+            const rTrong = rNgoai * 0.56;
+
+            if (tong === 0) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, rNgoai, 0, Math.PI * 2);
+                ctx.arc(cx, cy, rTrong, 0, Math.PI * 2, true);
+                ctx.fillStyle = '#e9ecef';
+                ctx.fill();
+
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#6c757d';
+                ctx.font = '600 14px "Segoe UI", sans-serif';
+                ctx.fillText('Chưa có hoạt động nào', cx, cy);
+                return;
+            }
+
+            let gocBd = -Math.PI / 2;
+            du_lieu_bieu_do.forEach((item, i) => {
+                if (item.gia_tri <= 0) return;
+                const gocQuet = (item.gia_tri / tong) * Math.PI * 2;
+                const gocGiua = gocBd + gocQuet / 2;
+                const isHover = i === vi_tri_hover;
+                const dich = isHover ? 7 : 0;
+                const dx = Math.cos(gocGiua) * dich;
+                const dy = Math.sin(gocGiua) * dich;
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx + dx, cy + dy, rNgoai, gocBd, gocBd + gocQuet);
+                ctx.arc(cx + dx, cy + dy, rTrong, gocBd + gocQuet, gocBd, true);
+                ctx.closePath();
+                ctx.fillStyle = item.mau.chinh;
+                if (isHover) {
+                    ctx.shadowColor = 'rgba(0,0,0,0.22)';
+                    ctx.shadowBlur = 10;
+                }
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 2.5;
+                ctx.stroke();
+                ctx.restore();
+
+                if (gocQuet >= 0.35) {
+                    const rNhan = (rNgoai + rTrong) / 2;
+                    const nx = cx + dx + Math.cos(gocGiua) * rNhan;
+                    const ny = cy + dy + Math.sin(gocGiua) * rNhan;
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '700 11.5px "Segoe UI", sans-serif';
+                    ctx.fillText(Math.round((item.gia_tri / tong) * 100) + '%', nx, ny);
+                }
+
+                vung_tuong_tac.push({
+                    kieu: 'tron',
+                    idx: i,
+                    cx, cy, rTrong, rNgoai: rNgoai + 10,
+                    gocBd, gocKt: gocBd + gocQuet,
+                    tx: cx + Math.cos(gocGiua) * (rNgoai + 6),
+                    ty: cy + Math.sin(gocGiua) * (rNgoai + 6)
+                });
+                gocBd += gocQuet;
+            });
+
+            // Chỉ số tổng ở tâm biểu đồ Donut
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#1b5e20';
+            ctx.font = '700 22px "Segoe UI", sans-serif';
+            ctx.fillText(String(tong), cx, cy - 8);
+            ctx.fillStyle = '#6c757d';
+            ctx.font = '600 11.5px "Segoe UI", sans-serif';
+            ctx.fillText('Tổng hoạt động', cx, cy + 12);
+
+            const hitTron = vung_tuong_tac.find(h => h.idx === vi_tri_hover);
+            if (hitTron) {
+                const d = du_lieu_bieu_do[hitTron.idx];
+                const pct = Math.round((d.gia_tri / tong) * 100);
+                ve_tooltip(ctx, cw, ch, hitTron.tx, hitTron.ty, `${d.nhan}: ${d.gia_tri}`, `Chiếm ${pct}% tổng hoạt động`);
+            }
+        }
+    }
+
     function hien_thi_thong_ke() {
         const ds_bv = JSON.parse(localStorage.getItem('ds_bv')) || [];
         const ds_tn = JSON.parse(localStorage.getItem('ds_tai_nguyen')) || [];
@@ -168,22 +424,92 @@ if (!nd_hien_tai) {
         document.getElementById('tk_da_luu').textContent = so_luu;
         document.getElementById('tk_ban_be').textContent = so_ban;
 
-        const c = document.getElementById('bieu_do_hoat_dong');
-        if (!c) return;
-        const ctx = c.getContext('2d'), vals = [so_bv, tong_thich, so_bl, so_tn, so_luu, so_ban];
-        const labels = ['Bài viết', 'Lượt thích', 'Bình luận', 'TN chia sẻ', 'TN đã lưu', 'Bạn bè'];
-        const max = Math.max(...vals, 5), step = (c.width - 60) / vals.length;
-        ctx.clearRect(0, 0, c.width, c.height);
-        vals.forEach((v, i) => {
-            const h = (v / max) * (c.height - 65), x = 40 + i * step + 15, y = c.height - 35 - h;
-            ctx.fillStyle = '#2e7d32';
-            ctx.fillRect(x, y, step - 30, h);
-            ctx.fillStyle = '#212529';
-            ctx.font = '12px sans-serif';
-            ctx.fillText(v, x + (step - 30) / 2 - 4, y - 5);
-            ctx.fillText(labels[i], x, c.height - 15);
+        du_lieu_bieu_do = [
+            { nhan: 'Bài viết', nhan_ngan: 'Bài viết', gia_tri: so_bv, mau: bang_mau_bd[0] },
+            { nhan: 'Lượt thích', nhan_ngan: 'Thích', gia_tri: tong_thich, mau: bang_mau_bd[1] },
+            { nhan: 'Bình luận', nhan_ngan: 'B.luận', gia_tri: so_bl, mau: bang_mau_bd[2] },
+            { nhan: 'TN chia sẻ', nhan_ngan: 'Chia sẻ', gia_tri: so_tn, mau: bang_mau_bd[3] },
+            { nhan: 'TN đã lưu', nhan_ngan: 'Đã lưu', gia_tri: so_luu, mau: bang_mau_bd[4] },
+            { nhan: 'Bạn bè', nhan_ngan: 'Bạn bè', gia_tri: so_ban, mau: bang_mau_bd[5] }
+        ];
+
+        const tong_hd = du_lieu_bieu_do.reduce((s, d) => s + d.gia_tri, 0);
+        const o_tom_tat = document.getElementById('tom_tat_bieu_do');
+        if (o_tom_tat) {
+            o_tom_tat.textContent = `Tổng tương tác & đóng góp: ${tong_hd} (di chuột vào biểu đồ để xem chi tiết)`;
+        }
+
+        const o_chu_thich = document.getElementById('chu_thich_bieu_do');
+        if (o_chu_thich) {
+            o_chu_thich.innerHTML = du_lieu_bieu_do.map(d =>
+                `<span class="muc_chu_thich"><span class="cham_mau" style="background:${d.mau.chinh};"></span>${d.nhan}: <strong>${d.gia_tri}</strong></span>`
+            ).join('');
+        }
+
+        ve_bieu_do();
+    }
+
+    const canvas_bd = document.getElementById('bieu_do_hoat_dong');
+    if (canvas_bd) {
+        canvas_bd.addEventListener('mousemove', function (e) {
+            const rect = canvas_bd.getBoundingClientRect();
+            const mx = e.clientX - rect.left;
+            const my = e.clientY - rect.top;
+            let tim_thay = -1;
+
+            if (kieu_bieu_do === 'cot') {
+                const hit = vung_tuong_tac.find(v => mx >= v.x && mx <= v.x + v.w && my >= v.y && my <= v.y + v.h);
+                if (hit) tim_thay = hit.idx;
+            } else {
+                const first = vung_tuong_tac[0];
+                if (first) {
+                    const dx = mx - first.cx;
+                    const dy = my - first.cy;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist >= first.rTrong && dist <= first.rNgoai) {
+                        let angle = Math.atan2(dy, dx);
+                        if (angle < -Math.PI / 2) angle += Math.PI * 2;
+                        const hit = vung_tuong_tac.find(v => angle >= v.gocBd && angle <= v.gocKt);
+                        if (hit) tim_thay = hit.idx;
+                    }
+                }
+            }
+            if (tim_thay !== vi_tri_hover) {
+                vi_tri_hover = tim_thay;
+                canvas_bd.style.cursor = tim_thay >= 0 ? 'pointer' : 'default';
+                ve_bieu_do();
+            }
+        });
+
+        canvas_bd.addEventListener('mouseleave', function () {
+            if (vi_tri_hover !== -1) {
+                vi_tri_hover = -1;
+                canvas_bd.style.cursor = 'default';
+                ve_bieu_do();
+            }
         });
     }
+
+    const btn_bd_cot = document.getElementById('btn_bd_cot');
+    const btn_bd_tron = document.getElementById('btn_bd_tron');
+    if (btn_bd_cot && btn_bd_tron) {
+        btn_bd_cot.onclick = function () {
+            kieu_bieu_do = 'cot';
+            vi_tri_hover = -1;
+            btn_bd_cot.classList.add('dang_chon');
+            btn_bd_tron.classList.remove('dang_chon');
+            ve_bieu_do();
+        };
+        btn_bd_tron.onclick = function () {
+            kieu_bieu_do = 'tron';
+            vi_tri_hover = -1;
+            btn_bd_tron.classList.add('dang_chon');
+            btn_bd_cot.classList.remove('dang_chon');
+            ve_bieu_do();
+        };
+    }
+
+    window.addEventListener('resize', ve_bieu_do);
 
     hien_thi_thong_bao();
     hien_thi_ket_ban();

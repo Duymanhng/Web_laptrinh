@@ -125,9 +125,21 @@
                 </tbody>
             </table>
 
-            <div style="margin-top: 20px;">
-                <h3 style="font-size: 1rem; margin-bottom: 10px; color: #495057;">Biểu đồ trực quan hoạt động cá nhân</h3>
-                <canvas id="bieu_do_hoat_dong" width="700" height="260" style="width: 100%; max-height: 260px; border: 1px solid #dee2e6; border-radius: 6px; background: #ffffff;"></canvas>
+            <div class="khung_bieu_do">
+                <div class="dau_bieu_do">
+                    <div>
+                        <h3 style="font-size: 1.02rem; color: #1b5e20; margin-bottom: 2px;">Biểu đồ trực quan hoạt động cá nhân</h3>
+                        <p id="tom_tat_bieu_do" style="font-size: 0.85rem; color: #6c757d;">Tổng tương tác &amp; đóng góp: 0</p>
+                    </div>
+                    <div class="nhom_nut_bieu_do">
+                        <button type="button" id="btn_bd_cot" class="nut_bieu_do dang_chon">Biểu đồ cột</button>
+                        <button type="button" id="btn_bd_tron" class="nut_bieu_do">Biểu đồ tròn</button>
+                    </div>
+                </div>
+                <div class="khung_canvas">
+                    <canvas id="bieu_do_hoat_dong"></canvas>
+                </div>
+                <div id="chu_thich_bieu_do" class="chu_thich_bieu_do"></div>
             </div>
         </section>
     </main>

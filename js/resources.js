@@ -42,10 +42,10 @@ if (!ds_tai_nguyen || ds_tai_nguyen.length === 0) {
 function tranh_xss_tn(chuoi) {
     if (!chuoi) return '';
     return String(chuoi)
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 }
 
 // Hàm kiểm tra quyền được phép xem tài liệu của người dùng hiện tại
@@ -54,8 +54,8 @@ function co_quyen_xem_tn(tn) {
     if (quyen === 'cong_khai') return true;
     if (!nd_hien_tai) return false;
 
-    // Tác giả hoặc Quản trị viên (admin) luôn xem được
-    if (nd_hien_tai.id === tn.ma_tg || nd_hien_tai.vai_tro === 'admin') return true;
+    // Tác giả hoặc Quản trị viên (mod/admin) luôn xem được
+    if (nd_hien_tai.id === tn.ma_tg || nd_hien_tai.vai_tro === 'mod' || nd_hien_tai.vai_tro === 'admin') return true;
 
     // Nếu là "Chỉ bạn bè", kiểm tra xem người xem hiện tại có trong danh sách bạn bè của tác giả (hoặc ngược lại) không
     if (quyen === 'ban_be') {

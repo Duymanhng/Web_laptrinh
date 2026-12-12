@@ -25,6 +25,27 @@ function lay_ten_tg(ma_tg, ten_mac_dinh) {
     return nd ? nd.ho_ten : ten_mac_dinh;
 }
 
+function tranh_xss_ct(chuoi) {
+    return String(chuoi || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+}
+
+function gui_tb_tuong_tac(id_nhan, noi_dung) {
+    if (!nd_hien_tai || !id_nhan || id_nhan === nd_hien_tai.id) return;
+    const ds_nd = JSON.parse(localStorage.getItem('ds_nd')) || [];
+    const nguoi_nhan = ds_nd.find(u => u.id === id_nhan);
+    if (!nguoi_nhan) return;
+    nguoi_nhan.thong_bao = nguoi_nhan.thong_bao || [];
+    nguoi_nhan.thong_bao.unshift({
+        noi_dung: noi_dung,
+        thoi_gian: new Date().toLocaleString('vi-VN')
+    });
+    localStorage.setItem('ds_nd', JSON.stringify(ds_nd));
+}
+
 function hien_thi_bai_viet() {
     const bv = ds_bv.find(item => item.id === id_bv_ht) || ds_bv[0];
     if (!bv) {
@@ -98,10 +119,18 @@ function xu_ly_tuong_tac(loai) {
     const vt_chinh = mang_chinh.indexOf(nd_hien_tai.id);
 
     if (vt_phu > -1) mang_phu.splice(vt_phu, 1);
-    if (vt_chinh > -1) mang_chinh.splice(vt_chinh, 1);
-    else mang_chinh.push(nd_hien_tai.id);
+    let vua_thich = false;
+    if (vt_chinh > -1) {
+        mang_chinh.splice(vt_chinh, 1);
+    } else {
+        mang_chinh.push(nd_hien_tai.id);
+        if (loai === 'thich') vua_thich = true;
+    }
 
     localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+    if (vua_thich) {
+        gui_tb_tuong_tac(bv.ma_tg, `${nd_hien_tai.ho_ten} đã thích bài viết "${bv.tieu_de}".`);
+    }
     hien_thi_bai_viet();
 }
 
@@ -196,7 +225,7 @@ function hien_thi_binh_luan(bv) {
             const xoa_con = nd_hien_tai && (nd_hien_tai.id === ph.ma_tg || nd_hien_tai.vai_tro === 'mod');
             return `
                 <li style="padding: 8px 0;">
-                    <strong>${lay_ten_tg(ph.ma_tg, ph.ten_tg)}:</strong> <span>${ph.noi_dung}</span>
+                    <strong>${tranh_xss_ct(lay_ten_tg(ph.ma_tg, ph.ten_tg))}:</strong> <span>${tranh_xss_ct(ph.noi_dung)}</span>
                     ${xoa_con ? `<button type="button" onclick="xoa_phan_hoi('${bl.id}', '${ph.id}')" style="margin-left: 8px; color: #dc3545; border: none; background: none; cursor: pointer;">Xóa</button>` : ''}
                 </li>
             `;
@@ -205,7 +234,7 @@ function hien_thi_binh_luan(bv) {
         return `
             <li class="muc_bl">
                 <div>
-                    <strong>${lay_ten_tg(bl.ma_tg, bl.ten_tg)}:</strong> <span>${bl.noi_dung}</span>
+                    <strong>${tranh_xss_ct(lay_ten_tg(bl.ma_tg, bl.ten_tg))}:</strong> <span>${tranh_xss_ct(bl.noi_dung)}</span>
                 </div>
                 <div style="margin-top: 6px; font-size: 0.9rem;">
                     ${nd_hien_tai ? `<button type="button" onclick="mo_o_tra_loi('${bl.id}')" style="color: var(--mau_chinh); border: none; background: none; cursor: pointer; margin-right: 10px;">Trả lời</button>` : ''}
@@ -243,6 +272,7 @@ document.getElementById('form_bl').onsubmit = function (e) {
     });
 
     localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+    gui_tb_tuong_tac(bv.ma_tg, `${nd_hien_tai.ho_ten} đã bình luận về bài viết "${bv.tieu_de}".`);
     o_nhap.value = '';
     hien_thi_bai_viet();
 };
@@ -270,6 +300,10 @@ function gui_phan_hoi(id_bl) {
     });
 
     localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+    gui_tb_tuong_tac(bl_cha.ma_tg, `${nd_hien_tai.ho_ten} đã phản hồi bình luận của bạn trong bài "${bv.tieu_de}".`);
+    if (bv.ma_tg !== bl_cha.ma_tg) {
+        gui_tb_tuong_tac(bv.ma_tg, `${nd_hien_tai.ho_ten} đã phản hồi một bình luận trong bài "${bv.tieu_de}".`);
+    }
     hien_thi_bai_viet();
 }
 
