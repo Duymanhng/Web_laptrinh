@@ -15,6 +15,7 @@
             <nav id="menu_chinh">
                 <a href="index.html">Thảo luận</a>
                 <a href="resources.html">Tài nguyên</a>
+                <a href="dashboard.html">Thống kê</a>
                 <a href="admin.html" class="quyen_mod an">Kiểm duyệt</a>
 
                 <!-- Cụm nút 3 gạch ngang mở menu tài khoản -->
@@ -85,62 +86,6 @@
                 <input type="text" id="tim_kiem_ban" class="o_nhap" style="max-width: 260px;" placeholder="Tìm theo tên hoặc tài khoản...">
             </div>
             <ul id="ds_ket_ban" style="list-style: none; margin-top: 12px;"></ul>
-        </section>
-
-        <!-- 4. Bảng & Biểu đồ Thống kê hoạt động cá nhân -->
-        <section class="the_khoi">
-            <h2>Thống kê hoạt động cá nhân</h2>
-            <table style="width: 100%; border-collapse: collapse; margin-top: 12px;">
-                <thead>
-                    <tr style="background: #f1f3f5; text-align: left;">
-                        <th style="padding: 10px; border: 1px solid #dee2e6;">Chỉ số hoạt động</th>
-                        <th style="padding: 10px; border: 1px solid #dee2e6;">Số lượng</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #dee2e6;">Tổng số bài thảo luận đã đăng</td>
-                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_bai_viet">0</strong></td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #dee2e6;">Tổng lượt thích nhận được</td>
-                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_luot_thich">0</strong></td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #dee2e6;">Tổng số bình luận đã tham gia</td>
-                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_binh_luan">0</strong></td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #dee2e6;">Tài nguyên đã chia sẻ</td>
-                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_tai_nguyen">0</strong></td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #dee2e6;">Tài nguyên đã lưu</td>
-                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_da_luu">0</strong></td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 10px; border: 1px solid #dee2e6;">Số lượng bạn bè đã kết nối</td>
-                        <td style="padding: 10px; border: 1px solid #dee2e6;"><strong id="tk_ban_be">0</strong></td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <div class="khung_bieu_do">
-                <div class="dau_bieu_do">
-                    <div>
-                        <h3 style="font-size: 1.02rem; color: #1b5e20; margin-bottom: 2px;">Biểu đồ trực quan hoạt động cá nhân</h3>
-                        <p id="tom_tat_bieu_do" style="font-size: 0.85rem; color: #6c757d;">Tổng tương tác &amp; đóng góp: 0</p>
-                    </div>
-                    <div class="nhom_nut_bieu_do">
-                        <button type="button" id="btn_bd_cot" class="nut_bieu_do dang_chon">Biểu đồ cột</button>
-                        <button type="button" id="btn_bd_tron" class="nut_bieu_do">Biểu đồ tròn</button>
-                    </div>
-                </div>
-                <div class="khung_canvas">
-                    <canvas id="bieu_do_hoat_dong"></canvas>
-                </div>
-                <div id="chu_thich_bieu_do" class="chu_thich_bieu_do"></div>
-            </div>
         </section>
     </main>
 
