@@ -82,11 +82,26 @@ function dem_binh_luan(bv) {
     return tong;
 }
 
+// Tính điểm đánh giá (Thích - Không thích) và tổng lượt tương tác của bài viết
+function tinh_diem_bv(bv) {
+    const so_like = Array.isArray(bv.thich) ? bv.thich.length : 0;
+    const so_dislike = Array.isArray(bv.khong_thich) ? bv.khong_thich.length : 0;
+    return so_like - so_dislike;
+}
+
+function tinh_tuong_tac_bv(bv) {
+    const so_like = Array.isArray(bv.thich) ? bv.thich.length : 0;
+    const so_dislike = Array.isArray(bv.khong_thich) ? bv.khong_thich.length : 0;
+    return so_like + so_dislike + dem_binh_luan(bv);
+}
+
 // 3. Hiển thị danh sách bài thảo luận ra màn hình
 function hien_thi_ds_bai_viet() {
     ds_bv = JSON.parse(localStorage.getItem('ds_bv')) || [];
     const tu_khoa = document.getElementById('tim_kiem_bv').value.trim().toLowerCase();
     const pham_vi_chon = document.getElementById('loc_pham_vi').value;
+    const o_sap_xep = document.getElementById('sap_xep_bv');
+    const kieu_sap_xep = o_sap_xep ? o_sap_xep.value : 'moi_nhat';
     const khung_ds = document.getElementById('ds_bai_viet');
 
     const ds_loc = ds_bv.filter(bv => {
@@ -95,6 +110,22 @@ function hien_thi_ds_bai_viet() {
         if (tu_khoa && !bv.tieu_de.toLowerCase().includes(tu_khoa)) return false;
         return true;
     });
+
+    if (kieu_sap_xep === 'diem_cao') {
+        ds_loc.sort((a, b) => {
+            const hieu_diem = tinh_diem_bv(b) - tinh_diem_bv(a);
+            if (hieu_diem !== 0) return hieu_diem;
+            const hieu_like = (b.thich ? b.thich.length : 0) - (a.thich ? a.thich.length : 0);
+            if (hieu_like !== 0) return hieu_like;
+            return dem_binh_luan(b) - dem_binh_luan(a);
+        });
+    } else if (kieu_sap_xep === 'tuong_tac') {
+        ds_loc.sort((a, b) => {
+            const hieu_tt = tinh_tuong_tac_bv(b) - tinh_tuong_tac_bv(a);
+            if (hieu_tt !== 0) return hieu_tt;
+            return tinh_diem_bv(b) - tinh_diem_bv(a);
+        });
+    }
 
     if (ds_loc.length === 0) {
         khung_ds.innerHTML = '<div class="the_khoi"><p>Không tìm thấy bài thảo luận nào phù hợp.</p></div>';
@@ -106,6 +137,8 @@ function hien_thi_ds_bai_viet() {
         const so_like = bv.thich ? bv.thich.length : 0;
         const so_dislike = bv.khong_thich ? bv.khong_thich.length : 0;
         const so_bl = dem_binh_luan(bv);
+        const diem = so_like - so_dislike;
+        const tong_tt = so_like + so_dislike + so_bl;
 
         return `
             <article class="the_khoi">
@@ -128,7 +161,9 @@ function hien_thi_ds_bai_viet() {
 
                 <div class="hang_ngang" style="border-top: 1px solid var(--vien); padding-top: 10px;">
                     <span style="font-size: 0.9rem; color: #495057;">
-                        Thích: <strong>${so_like}</strong> | Không thích: <strong>${so_dislike}</strong> | Bình luận: <strong>${so_bl}</strong>
+                        Điểm: <strong style="color: ${diem >= 0 ? '#2e7d32' : '#dc3545'};">${diem}</strong> |
+                        Tương tác: <strong>${tong_tt}</strong>
+                        <span style="color: #6c757d;">(Thích: ${so_like} · Không thích: ${so_dislike} · Bình luận: ${so_bl})</span>
                     </span>
                     <div style="display: flex; gap: 8px;">
                         ${nd_hien_tai ? `<button type="button" class="nut nut_phu" onclick="bao_cao_bai_viet('${bv.id}')">Báo cáo</button>` : ''}
@@ -173,5 +208,7 @@ function bao_cao_bai_viet(id_bv) {
 
 document.getElementById('tim_kiem_bv').oninput = hien_thi_ds_bai_viet;
 document.getElementById('loc_pham_vi').onchange = hien_thi_ds_bai_viet;
+const o_sap_xep_sk = document.getElementById('sap_xep_bv');
+if (o_sap_xep_sk) o_sap_xep_sk.onchange = hien_thi_ds_bai_viet;
 
 hien_thi_ds_bai_viet();

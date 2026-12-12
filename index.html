@@ -56,20 +56,28 @@
             </div>
         </section>
 
-        <!-- Khối tìm kiếm & lọc theo phạm vi -->
+        <!-- Khối tìm kiếm, lọc theo phạm vi & sắp xếp thảo luận -->
         <section class="the_khoi">
-            <div class="hang_ngang">
+            <div class="hang_ngang" style="flex-wrap: wrap;">
                 <div style="flex: 2; min-width: 220px;">
                     <label for="tim_kiem_bv" style="display:block; font-weight:600; margin-bottom:4px;">Tìm kiếm bài thảo luận</label>
                     <input type="text" id="tim_kiem_bv" class="o_nhap" placeholder="Nhập tiêu đề bài viết cần tìm...">
                 </div>
-                <div style="flex: 1; min-width: 180px;">
+                <div style="flex: 1; min-width: 170px;">
                     <label for="loc_pham_vi" style="display:block; font-weight:600; margin-bottom:4px;">Phạm vi hiển thị</label>
                     <select id="loc_pham_vi">
                         <option value="all">Tất cả bài có thể xem</option>
                         <option value="public">Công khai (Public)</option>
                         <option value="friends">Bạn bè (Friends)</option>
                         <option value="only_me" class="quyen_tv an">Chỉ mình tôi (Only Me)</option>
+                    </select>
+                </div>
+                <div style="flex: 1; min-width: 190px;">
+                    <label for="sap_xep_bv" style="display:block; font-weight:600; margin-bottom:4px;">Sắp xếp thảo luận</label>
+                    <select id="sap_xep_bv">
+                        <option value="moi_nhat">Mới nhất</option>
+                        <option value="diem_cao">Điểm cao nhất</option>
+                        <option value="tuong_tac">Tương tác nhiều nhất</option>
                     </select>
                 </div>
             </div>
