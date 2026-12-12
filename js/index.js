@@ -36,21 +36,41 @@ const nhan_pham_vi = {
     only_me: 'Chỉ mình tôi'
 };
 
-// Hàm chống chèn mã HTML (XSS) đơn giản khi hiển thị dữ liệu người dùng nhập
 function tranh_xss(chuoi) {
     if (!chuoi) return '';
     return String(chuoi)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
 }
 
-// 2. Kiểm tra quyền xem bài viết theo phạm vi (Công khai / Bạn bè / Chỉ mình tôi)
+// Ô thông báo nổi thay cho alert() mặc định
+function hien_thong_bao_idx(noi_dung, la_loi) {
+    const cu = document.getElementById('nen_tb_idx');
+    if (cu) cu.remove();
+
+    const nen = document.createElement('div');
+    nen.id = 'nen_tb_idx';
+    nen.className = 'nen_thong_bao_noi';
+    nen.innerHTML = `
+        <div class="hop_thong_bao_noi ${la_loi ? 'loi' : ''}">
+            <button type="button" id="dong_tb_idx" class="nut_dong_tb" title="Đóng">×</button>
+            <p>${tranh_xss(noi_dung)}</p>
+        </div>
+    `;
+    document.body.appendChild(nen);
+
+    const dong = () => nen.remove();
+    document.getElementById('dong_tb_idx').onclick = dong;
+    nen.onclick = e => { if (e.target === nen) dong(); };
+}
+
+// 2. Kiểm tra quyền xem bài viết theo phạm vi
 function co_quyen_xem(bv) {
     if (bv.pham_vi === 'public') return true;
-    if (!nd_hien_tai) return false; // Khách thăm chỉ xem được bài Công khai
-    if (bv.ma_tg === nd_hien_tai.id) return true; // Tác giả luôn xem được bài của mình
+    if (!nd_hien_tai) return false;
+    if (bv.ma_tg === nd_hien_tai.id) return true;
 
     if (bv.pham_vi === 'friends') {
         const ds_nd = JSON.parse(localStorage.getItem('ds_nd')) || [];
@@ -62,37 +82,26 @@ function co_quyen_xem(bv) {
         return ban_cua_tg || ban_cua_nx;
     }
 
-    return false; // Trường hợp only_me của người khác
+    return false;
 }
 
-// Lấy tên tác giả mới nhất từ ds_nd (nếu tác giả vừa đổi tên ở profile)
 function lay_ten_tac_gia(ma_tg, ten_mac_dinh) {
     const ds_nd = JSON.parse(localStorage.getItem('ds_nd')) || [];
     const nd = ds_nd.find(u => u.id === ma_tg);
     return nd ? nd.ho_ten : ten_mac_dinh;
 }
 
-// Đếm tổng bình luận (gồm cả phản hồi con)
 function dem_binh_luan(bv) {
     const ds_bl = bv.binh_luan || [];
-    let tong = ds_bl.length;
-    ds_bl.forEach(bl => {
-        tong += (bl.phan_hoi ? bl.phan_hoi.length : 0);
-    });
-    return tong;
+    return ds_bl.reduce((tong, bl) => tong + 1 + (bl.phan_hoi ? bl.phan_hoi.length : 0), 0);
 }
 
-// Tính điểm đánh giá (Thích - Không thích) và tổng lượt tương tác của bài viết
 function tinh_diem_bv(bv) {
-    const so_like = Array.isArray(bv.thich) ? bv.thich.length : 0;
-    const so_dislike = Array.isArray(bv.khong_thich) ? bv.khong_thich.length : 0;
-    return so_like - so_dislike;
+    return (bv.thich || []).length - (bv.khong_thich || []).length;
 }
 
 function tinh_tuong_tac_bv(bv) {
-    const so_like = Array.isArray(bv.thich) ? bv.thich.length : 0;
-    const so_dislike = Array.isArray(bv.khong_thich) ? bv.khong_thich.length : 0;
-    return so_like + so_dislike + dem_binh_luan(bv);
+    return (bv.thich || []).length + (bv.khong_thich || []).length + dem_binh_luan(bv);
 }
 
 // 3. Hiển thị danh sách bài thảo luận ra màn hình
@@ -112,19 +121,16 @@ function hien_thi_ds_bai_viet() {
     });
 
     if (kieu_sap_xep === 'diem_cao') {
-        ds_loc.sort((a, b) => {
-            const hieu_diem = tinh_diem_bv(b) - tinh_diem_bv(a);
-            if (hieu_diem !== 0) return hieu_diem;
-            const hieu_like = (b.thich ? b.thich.length : 0) - (a.thich ? a.thich.length : 0);
-            if (hieu_like !== 0) return hieu_like;
-            return dem_binh_luan(b) - dem_binh_luan(a);
-        });
+        ds_loc.sort((a, b) =>
+            (tinh_diem_bv(b) - tinh_diem_bv(a)) ||
+            ((b.thich || []).length - (a.thich || []).length) ||
+            (dem_binh_luan(b) - dem_binh_luan(a))
+        );
     } else if (kieu_sap_xep === 'tuong_tac') {
-        ds_loc.sort((a, b) => {
-            const hieu_tt = tinh_tuong_tac_bv(b) - tinh_tuong_tac_bv(a);
-            if (hieu_tt !== 0) return hieu_tt;
-            return tinh_diem_bv(b) - tinh_diem_bv(a);
-        });
+        ds_loc.sort((a, b) =>
+            (tinh_tuong_tac_bv(b) - tinh_tuong_tac_bv(a)) ||
+            (tinh_diem_bv(b) - tinh_diem_bv(a))
+        );
     }
 
     if (ds_loc.length === 0) {
@@ -134,8 +140,8 @@ function hien_thi_ds_bai_viet() {
 
     khung_ds.innerHTML = ds_loc.map(bv => {
         const ten_tg = lay_ten_tac_gia(bv.ma_tg, bv.ten_tg);
-        const so_like = bv.thich ? bv.thich.length : 0;
-        const so_dislike = bv.khong_thich ? bv.khong_thich.length : 0;
+        const so_like = (bv.thich || []).length;
+        const so_dislike = (bv.khong_thich || []).length;
         const so_bl = dem_binh_luan(bv);
         const diem = so_like - so_dislike;
         const tong_tt = so_like + so_dislike + so_bl;
@@ -144,11 +150,11 @@ function hien_thi_ds_bai_viet() {
             <article class="the_khoi">
                 <div class="hang_ngang" style="margin-bottom: 8px;">
                     <h2 style="font-size: 1.2rem;">
-                        <a href="#" onclick="xem_chi_tiet('${bv.id}'); return false;" style="color: var(--mau_chinh); text-decoration: none;">
+                        <a href="#" onclick="xem_chi_tiet('${bv.id}'); return false;" style="color: #228be6; text-decoration: none;">
                             ${tranh_xss(bv.tieu_de)}
                         </a>
                     </h2>
-                    <span style="font-size: 0.85rem; color: #6c757d; border: 1px solid var(--vien); padding: 2px 8px; border-radius: 4px;">
+                    <span style="font-size: 0.85rem; color: #6c757d; border: 1px solid #dee2e6; padding: 2px 8px; border-radius: 4px;">
                         ${nhan_pham_vi[bv.pham_vi] || 'Công khai'}
                     </span>
                 </div>
@@ -159,9 +165,9 @@ function hien_thi_ds_bai_viet() {
 
                 <p style="margin-bottom: 14px;">${tranh_xss(bv.noi_dung)}</p>
 
-                <div class="hang_ngang" style="border-top: 1px solid var(--vien); padding-top: 10px;">
+                <div class="hang_ngang" style="border-top: 1px solid #dee2e6; padding-top: 10px;">
                     <span style="font-size: 0.9rem; color: #495057;">
-                        Điểm: <strong style="color: ${diem >= 0 ? '#2e7d32' : '#dc3545'};">${diem}</strong> |
+                        Điểm: <strong style="color: ${diem >= 0 ? '#228be6' : '#dc3545'};">${diem}</strong> |
                         Tương tác: <strong>${tong_tt}</strong>
                         <span style="color: #6c757d;">(Thích: ${so_like} · Không thích: ${so_dislike} · Bình luận: ${so_bl})</span>
                     </span>
@@ -181,29 +187,25 @@ function xem_chi_tiet(id_bv) {
     window.location.href = 'chitiet_bv.html?id=' + encodeURIComponent(id_bv);
 }
 
-// 5. Gửi báo cáo bài viết vi phạm (lưu vào ds_bao_cao cho Kiểm duyệt viên xử lý)
+// 5. Gửi báo cáo bài viết vi phạm qua khung nhập nổi
 function bao_cao_bai_viet(id_bv) {
-    if (!nd_hien_tai) {
-        alert('Vui lòng đăng nhập để báo cáo nội dung!');
-        return;
-    }
+    if (!nd_hien_tai) return hien_thong_bao_idx('Vui lòng đăng nhập để báo cáo nội dung!', true);
     const bv = ds_bv.find(item => item.id === id_bv);
     if (!bv) return;
 
-    const ly_do = prompt('Nhập lý do báo cáo bài viết "' + bv.tieu_de + '":', 'Nội dung không phù hợp / Spam');
-    if (ly_do === null || !ly_do.trim()) return;
-
-    const ds_bao_cao = JSON.parse(localStorage.getItem('ds_bao_cao')) || [];
-    ds_bao_cao.unshift({
-        id: 'bc' + Date.now(),
-        loai: 'bai_viet',
-        id_doi_tuong: bv.id,
-        tieu_de_doi_tuong: bv.tieu_de,
-        nguoi_bao_cao: nd_hien_tai.ho_ten,
-        ly_do: ly_do.trim()
+    mo_khung_bao_cao(ly_do => {
+        const ds_bao_cao = JSON.parse(localStorage.getItem('ds_bao_cao')) || [];
+        ds_bao_cao.unshift({
+            id: 'bc' + Date.now(),
+            loai: 'bai_viet',
+            id_doi_tuong: bv.id,
+            tieu_de_doi_tuong: bv.tieu_de,
+            nguoi_bao_cao: nd_hien_tai.ho_ten,
+            ly_do
+        });
+        localStorage.setItem('ds_bao_cao', JSON.stringify(ds_bao_cao));
+        hien_thong_bao_idx('Đã gửi báo cáo tới Kiểm duyệt viên!');
     });
-    localStorage.setItem('ds_bao_cao', JSON.stringify(ds_bao_cao));
-    alert('Đã gửi báo cáo tới Kiểm duyệt viên!');
 }
 
 document.getElementById('tim_kiem_bv').oninput = hien_thi_ds_bai_viet;

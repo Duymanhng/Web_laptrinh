@@ -1,6 +1,4 @@
-/* =========================================================
-   1. THIẾT LẬP CHUNG & BỐ CỤC DÙNG CHUNG TOÀN TRANG
-   ========================================================= */
+/* 1. THIẾT LẬP CHUNG & BỐ CỤC */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -9,7 +7,7 @@
 
 body {
     font-family: system-ui, -apple-system, sans-serif;
-    background-color: #f4f6f8;
+    background: #f4f6f8;
     color: #212529;
     line-height: 1.5;
     display: flex;
@@ -41,15 +39,14 @@ body {
     padding: 24px 16px;
 }
 
-/* Thẻ khối trắng dùng chung cho mọi trang */
 .the_khoi {
-    background-color: #ffffff;
+    background: #ffffff;
     border: 1px solid #dee2e6;
     border-radius: 10px;
     padding: 22px 24px;
     margin-bottom: 20px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .the_khoi:hover {
@@ -57,15 +54,26 @@ body {
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
 }
 
-/* =========================================================
-   2. HEADER, FOOTER & MENU TÀI KHOẢN 3 GẠCH NGANG (DÙNG CHUNG)
-   ========================================================= */
-#dau_trang, #chan_trang {
-    background-color: #ffffff;
-    border: 1px solid #dee2e6;
+.the_khoi h1 {
+    font-size: 1.6rem;
+    color: #111827;
+    line-height: 1.35;
+    margin-bottom: 6px;
 }
 
+.the_khoi h2 {
+    font-size: 1.2rem;
+    color: #1971c2;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e7f5ff;
+}
+
+/* 2. HEADER, FOOTER & MENU 3 GẠCH */
 #dau_trang {
+    background: #1971c2;
+    border-bottom: 3px solid #1864ab;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     padding: 14px 0;
     position: sticky;
     top: 0;
@@ -75,7 +83,7 @@ body {
 #logo {
     font-size: 1.35rem;
     font-weight: 700;
-    color: #2e7d32;
+    color: #ffffff;
     text-decoration: none;
 }
 
@@ -87,34 +95,34 @@ body {
 
 #menu_chinh > a {
     text-decoration: none;
-    color: #212529;
+    color: #ffffff;
     font-weight: 500;
-    transition: color 0.2s ease;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: background 0.2s;
 }
 
 #menu_chinh > a:hover {
-    color: #2e7d32;
+    background: rgba(255, 255, 255, 0.18);
 }
 
-/* Khung menu 3 gạch ngang thả xuống */
 .hop_menu_taikhoan {
     position: relative;
-    display: inline-block;
 }
 
 .nut_3gach {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 6px;
     padding: 6px 11px;
     font-size: 1.15rem;
     cursor: pointer;
-    color: #212529;
+    color: #ffffff;
     line-height: 1;
 }
 
 .nut_3gach:hover {
-    background-color: #e9ecef;
+    background: rgba(255, 255, 255, 0.28);
 }
 
 .bang_tha_xuong {
@@ -122,7 +130,7 @@ body {
     right: 0;
     top: calc(100% + 8px);
     min-width: 210px;
-    background-color: #ffffff;
+    background: #ffffff;
     border: 1px solid #dee2e6;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
@@ -132,8 +140,8 @@ body {
 
 .muc_ten_nd {
     padding: 8px 16px;
-    font-weight: bold;
-    color: #2e7d32;
+    font-weight: 700;
+    color: #1971c2;
     font-size: 0.95rem;
 }
 
@@ -151,8 +159,8 @@ body {
 }
 
 .muc_menu:hover {
-    background-color: #f1f3f5;
-    color: #2e7d32;
+    background: #f1f3f5;
+    color: #1971c2;
 }
 
 .duong_chia {
@@ -167,19 +175,25 @@ body {
 }
 
 .muc_dang_xuat:hover {
-    background-color: #fff5f5;
+    background: #fff5f5;
     color: #b02a37;
 }
 
 #chan_trang {
+    background: #1971c2;
+    border-top: 3px solid #1864ab;
     padding: 16px 0;
-    color: #6c757d;
+    color: #ffffff;
     font-size: 0.9rem;
+    font-weight: 500;
 }
 
-/* =========================================================
-   3. FORM NHẬP LIỆU, NÚT BẤM & BẢNG DỮ LIỆU (DÙNG CHUNG)
-   ========================================================= */
+/* 3. FORM, NÚT BẤM & BẢNG DỮ LIỆU */
+.khung_nho {
+    max-width: 450px;
+    margin: 12px auto 20px;
+}
+
 .nhom_nhap {
     margin-bottom: 14px;
 }
@@ -195,15 +209,15 @@ body {
     padding: 10px 12px;
     border: 1px solid #dee2e6;
     border-radius: 6px;
-    font-family: inherit;
+    font: inherit;
     font-size: 0.95rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .o_nhap:focus, select:focus, textarea:focus {
     outline: none;
-    border-color: #2e7d32;
-    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+    border-color: #1971c2;
+    box-shadow: 0 0 0 3px rgba(25, 113, 194, 0.18);
 }
 
 .nut {
@@ -215,90 +229,40 @@ body {
     font-size: 0.92rem;
     text-decoration: none;
     display: inline-block;
-    transition: all 0.2s ease;
+    transition: 0.2s;
 }
 
 .nut_chinh {
-    background-color: #2e7d32;
+    background: #1971c2;
     color: #ffffff !important;
 }
 
 .nut_chinh:hover {
-    background-color: #1b5e20;
+    background: #1864ab;
 }
 
 .nut_phu {
-    background-color: #ffffff;
+    background: #ffffff;
     border-color: #dee2e6;
     color: #212529;
 }
 
 .nut_phu:hover {
-    border-color: #2e7d32;
-    color: #2e7d32;
-    background-color: #f1f8f2;
+    border-color: #1971c2;
+    color: #1971c2;
+    background: #e7f5ff;
 }
 
 .nut_chon_do {
-    background-color: #dc3545;
+    background: #dc3545;
     color: #ffffff !important;
     border-color: #dc3545;
 }
 
 .nut_chon_do:hover {
-    background-color: #b02a37;
+    background: #b02a37;
 }
 
-/* =========================================================
-   4. TRANG ĐĂNG NHẬP & ĐĂNG KÝ (dangnhap.html, dangki.html)
-   ========================================================= */
-.khung_nho {
-    max-width: 450px;
-    margin: 12px auto 20px;
-}
-
-/* =========================================================
-   5. TRANG CHI TIẾT BÀI VIẾT & THẢO LUẬN (chitiet_bv.html)
-   ========================================================= */
-.the_khoi h1 {
-    font-size: 1.6rem;
-    color: #111827;
-    line-height: 1.35;
-    margin-bottom: 6px;
-}
-
-.the_khoi h2 {
-    font-size: 1.2rem;
-    color: #2e7d32;
-    margin-bottom: 14px;
-    padding-bottom: 8px;
-    border-bottom: 2px solid #e8f5e9;
-}
-
-.muc_bl {
-    background-color: #f8f9fa;
-    border: 1px solid #e9ecef;
-    border-radius: 8px;
-    padding: 12px 16px;
-    margin-bottom: 12px;
-}
-
-.muc_bl strong {
-    color: #1b5e20;
-}
-
-.ds_phan_hoi {
-    margin-left: 24px;
-    padding: 8px 14px;
-    border-left: 3px solid #2e7d32;
-    background-color: #ffffff;
-    border-radius: 0 6px 6px 0;
-    margin-top: 8px;
-}
-
-/* =========================================================
-   6. TRANG HỒ SƠ CÁ NHÂN (profile.html) & KIỂM DUYỆT (admin.html)
-   ========================================================= */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -312,115 +276,39 @@ th, td {
 }
 
 th {
-    background-color: #f4f6f8;
+    background: #f4f6f8;
     font-weight: 600;
 }
 
 tr:hover td {
-    background-color: #f8f9fa;
+    background: #f8f9fa;
 }
 
-.khung_bieu_do {
-    margin-top: 22px;
-    padding: 18px;
-    border: 1px solid #dee2e6;
-    border-radius: 10px;
-    background: linear-gradient(180deg, #ffffff 0%, #f8faf9 100%);
+/* 4. BÌNH LUẬN & PHẢN HỒI */
+.muc_bl {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
 }
 
-.dau_bieu_do {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 14px;
+.muc_bl strong {
+    color: #1864ab;
 }
 
-.nhom_nut_bieu_do {
-    display: flex;
-    gap: 6px;
+.ds_phan_hoi {
+    margin: 8px 0 0 24px;
+    padding: 8px 14px;
+    border-left: 3px solid #1971c2;
+    background: #ffffff;
+    border-radius: 0 6px 6px 0;
 }
 
-.nut_bieu_do {
-    padding: 6px 12px;
-    border: 1px solid #dee2e6;
-    border-radius: 6px;
-    background-color: #ffffff;
-    color: #495057;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.nut_bieu_do.dang_chon {
-    background-color: #2e7d32;
-    border-color: #2e7d32;
-    color: #ffffff;
-}
-
-.khung_canvas {
-    position: relative;
-    width: 100%;
-    height: 310px;
-}
-
-#bieu_do_hoat_dong {
-    width: 100%;
-    height: 100%;
-    display: block;
-}
-
-.chu_thich_bieu_do {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 18px;
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid #e9ecef;
-    justify-content: center;
-}
-
-.muc_chu_thich {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.86rem;
-    color: #495057;
-}
-
-.cham_mau {
-    width: 11px;
-    height: 11px;
-    border-radius: 3px;
-    display: inline-block;
-}
-
-/* =========================================================
-   7. RESPONSIVE CHO MÀN HÌNH ĐIỆN THOẠI
-   ========================================================= */
-@media (max-width: 768px) {
-    #dau_trang {
-        position: static;
-    }
-
-    .hang_ngang, #menu_chinh {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .ds_phan_hoi {
-        margin-left: 12px;
-    }
-}
-/* Ô thông báo nổi giữa màn hình */
+/* 5. Ô THÔNG BÁO NỔI GIỮA MÀN HÌNH */
 .nen_thong_bao_noi {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     background: rgba(0, 0, 0, 0.45);
     display: flex;
     align-items: center;
@@ -435,11 +323,8 @@ tr:hover td {
     max-width: 400px;
     padding: 26px 36px 24px 24px;
     border-radius: 10px;
-    border-top: 4px solid #2e7d32;
+    border-top: 4px solid #1971c2;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    font-size: 1rem;
-    color: #212529;
-    line-height: 1.5;
 }
 
 .hop_thong_bao_noi.loi {
@@ -460,4 +345,60 @@ tr:hover td {
 
 .nut_dong_tb:hover {
     color: #212529;
+}
+
+/* 6. RESPONSIVE ĐIỆN THOẠI */
+@media (max-width: 768px) {
+    #dau_trang {
+        position: static;
+    }
+
+    .hang_ngang, #menu_chinh {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .ds_phan_hoi {
+        margin-left: 12px;
+    }
+}
+/* Khung nhập lý do báo cáo nổi */
+.hop_bao_cao_noi {
+    position: relative;
+    background: #ffffff;
+    width: 92%;
+    max-width: 430px;
+    padding: 22px 24px;
+    border-radius: 10px;
+    border-top: 4px solid #dc3545;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+}
+
+.hop_bao_cao_noi h3 {
+    font-size: 1.15rem;
+    color: #c92a2a;
+    margin-bottom: 10px;
+}
+
+.nhom_goi_y_bc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.the_goi_y_bc {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 16px;
+    padding: 4px 10px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    color: #495057;
+}
+
+.the_goi_y_bc:hover {
+    border-color: #228be6;
+    color: #228be6;
+    background: #e7f5ff;
 }

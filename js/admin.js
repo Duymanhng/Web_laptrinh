@@ -1,15 +1,66 @@
 // 1. Chặn truy cập ngay đầu file: chỉ tài khoản vai_tro === 'mod' mới được vào
 if (!nd_hien_tai || nd_hien_tai.vai_tro !== 'mod') {
-    alert('Bạn không có quyền truy cập trang Kiểm duyệt!');
     window.location.href = 'index.html';
 } else {
     function tranh_xss_admin(chuoi) {
         if (!chuoi) return '';
         return String(chuoi)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
+            .replace(/&/g, '&')
+            .replace(/</g, '<')
+            .replace(/>/g, '>')
+            .replace(/"/g, '"');
+    }
+
+    // Ô thông báo nổi thay cho alert() mặc định
+    function hien_thong_bao_admin(noi_dung) {
+        const cu = document.getElementById('nen_tb_admin');
+        if (cu) cu.remove();
+
+        const nen = document.createElement('div');
+        nen.id = 'nen_tb_admin';
+        nen.className = 'nen_thong_bao_noi';
+        nen.innerHTML = `
+            <div class="hop_thong_bao_noi">
+                <button type="button" id="dong_tb_ad" class="nut_dong_tb" title="Đóng">×</button>
+                <p>${tranh_xss_admin(noi_dung)}</p>
+            </div>
+        `;
+        document.body.appendChild(nen);
+
+        const dong = () => nen.remove();
+        document.getElementById('dong_tb_ad').onclick = dong;
+        nen.onclick = e => { if (e.target === nen) dong(); };
+    }
+
+    // Khung xác nhận nổi thay cho confirm() mặc định
+    function mo_khung_xac_nhan_admin(tieu_de, noi_dung, ham_dong_y) {
+        const cu = document.getElementById('nen_xn_admin');
+        if (cu) cu.remove();
+
+        const nen = document.createElement('div');
+        nen.id = 'nen_xn_admin';
+        nen.className = 'nen_thong_bao_noi';
+        nen.innerHTML = `
+            <div class="hop_bao_cao_noi">
+                <button type="button" id="dong_xn_ad_x" class="nut_dong_tb" title="Đóng">×</button>
+                <h3>${tranh_xss_admin(tieu_de)}</h3>
+                <p style="font-size: 0.95rem; color: #212529; margin-bottom: 16px;">${tranh_xss_admin(noi_dung)}</p>
+                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                    <button type="button" id="huy_xn_ad_btn" class="nut nut_phu">Hủy</button>
+                    <button type="button" id="dong_y_xn_ad_btn" class="nut nut_chon_do">Đồng ý</button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(nen);
+
+        const dong = () => nen.remove();
+        document.getElementById('dong_xn_ad_x').onclick = dong;
+        document.getElementById('huy_xn_ad_btn').onclick = dong;
+        nen.onclick = e => { if (e.target === nen) dong(); };
+        document.getElementById('dong_y_xn_ad_btn').onclick = () => {
+            dong();
+            if (typeof ham_dong_y === 'function') ham_dong_y();
+        };
     }
 
     const nhan_pv = {
@@ -88,7 +139,7 @@ if (!nd_hien_tai || nd_hien_tai.vai_tro !== 'mod') {
             `).join('');
         }
 
-        // 6. Hiển thị bảng thành viên (không cho phép xóa chính tài khoản mod đang đăng nhập)
+        // 6. Hiển thị bảng thành viên
         const bang_tv = document.getElementById('bang_thanh_vien');
         bang_tv.innerHTML = ds_nd.map(nd => {
             const la_chinh_minh = nd.id === nd_hien_tai.id;
@@ -110,35 +161,54 @@ if (!nd_hien_tai || nd_hien_tai.vai_tro !== 'mod') {
 
     // Các hàm thao tác của Kiểm duyệt viên
     window.mod_xoa_bai_viet = function (id_bv) {
-        if (!confirm('Xác nhận xóa bài thảo luận vi phạm này?')) return;
-        const ds_bv = (JSON.parse(localStorage.getItem('ds_bv')) || []).filter(bv => bv.id !== id_bv);
-        localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
-        const ds_bao_cao = (JSON.parse(localStorage.getItem('ds_bao_cao')) || []).filter(bc => bc.id_doi_tuong !== id_bv);
-        localStorage.setItem('ds_bao_cao', JSON.stringify(ds_bao_cao));
-        tai_du_lieu_kiem_duyet();
+        mo_khung_xac_nhan_admin(
+            'Xác nhận xóa bài thảo luận',
+            'Bạn có chắc chắn muốn xóa bài thảo luận vi phạm này khỏi hệ thống không?',
+            () => {
+                const ds_bv = (JSON.parse(localStorage.getItem('ds_bv')) || []).filter(bv => bv.id !== id_bv);
+                localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+                const ds_bao_cao = (JSON.parse(localStorage.getItem('ds_bao_cao')) || []).filter(bc => bc.id_doi_tuong !== id_bv);
+                localStorage.setItem('ds_bao_cao', JSON.stringify(ds_bao_cao));
+                tai_du_lieu_kiem_duyet();
+                hien_thong_bao_admin('Đã xóa bài thảo luận!');
+            }
+        );
     };
 
     window.mod_xoa_tai_nguyen = function (id_tn) {
-        if (!confirm('Xác nhận xóa tài nguyên này?')) return;
-        const ds_tai_nguyen = (JSON.parse(localStorage.getItem('ds_tai_nguyen')) || []).filter(tn => tn.id !== id_tn);
-        localStorage.setItem('ds_tai_nguyen', JSON.stringify(ds_tai_nguyen));
-        const ds_bao_cao = (JSON.parse(localStorage.getItem('ds_bao_cao')) || []).filter(bc => bc.id_doi_tuong !== id_tn);
-        localStorage.setItem('ds_bao_cao', JSON.stringify(ds_bao_cao));
-        tai_du_lieu_kiem_duyet();
+        mo_khung_xac_nhan_admin(
+            'Xác nhận xóa tài nguyên',
+            'Bạn có chắc chắn muốn xóa tài nguyên này khỏi kho học liệu không?',
+            () => {
+                const ds_tai_nguyen = (JSON.parse(localStorage.getItem('ds_tai_nguyen')) || []).filter(tn => tn.id !== id_tn);
+                localStorage.setItem('ds_tai_nguyen', JSON.stringify(ds_tai_nguyen));
+                const ds_bao_cao = (JSON.parse(localStorage.getItem('ds_bao_cao')) || []).filter(bc => bc.id_doi_tuong !== id_tn);
+                localStorage.setItem('ds_bao_cao', JSON.stringify(ds_bao_cao));
+                tai_du_lieu_kiem_duyet();
+                hien_thong_bao_admin('Đã xóa tài nguyên!');
+            }
+        );
     };
 
     window.mod_xoa_thanh_vien = function (id_nd) {
         if (id_nd === nd_hien_tai.id) return;
-        if (!confirm('Xác nhận xóa tài khoản thành viên này?')) return;
-        const ds_nd = (JSON.parse(localStorage.getItem('ds_nd')) || []).filter(u => u.id !== id_nd);
-        localStorage.setItem('ds_nd', JSON.stringify(ds_nd));
-        tai_du_lieu_kiem_duyet();
+        mo_khung_xac_nhan_admin(
+            'Xác nhận xóa tài khoản',
+            'Bạn có chắc chắn muốn xóa tài khoản thành viên này không?',
+            () => {
+                const ds_nd = (JSON.parse(localStorage.getItem('ds_nd')) || []).filter(u => u.id !== id_nd);
+                localStorage.setItem('ds_nd', JSON.stringify(ds_nd));
+                tai_du_lieu_kiem_duyet();
+                hien_thong_bao_admin('Đã xóa tài khoản thành viên!');
+            }
+        );
     };
 
     window.bo_qua_bao_cao = function (id_bc) {
         const ds_bao_cao = (JSON.parse(localStorage.getItem('ds_bao_cao')) || []).filter(bc => bc.id !== id_bc);
         localStorage.setItem('ds_bao_cao', JSON.stringify(ds_bao_cao));
         tai_du_lieu_kiem_duyet();
+        hien_thong_bao_admin('Đã bỏ qua báo cáo!');
     };
 
     window.xoa_noi_dung_bao_cao = function (id_bc) {
@@ -146,18 +216,24 @@ if (!nd_hien_tai || nd_hien_tai.vai_tro !== 'mod') {
         const bc = ds_bao_cao.find(item => item.id === id_bc);
         if (!bc) return;
 
-        if (!confirm('Xác nhận xóa nội dung bị báo cáo này khỏi hệ thống?')) return;
-        if (bc.loai === 'bai_viet') {
-            const ds_bv = (JSON.parse(localStorage.getItem('ds_bv')) || []).filter(bv => bv.id !== bc.id_doi_tuong);
-            localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
-        } else {
-            const ds_tn = (JSON.parse(localStorage.getItem('ds_tai_nguyen')) || []).filter(tn => tn.id !== bc.id_doi_tuong);
-            localStorage.setItem('ds_tai_nguyen', JSON.stringify(ds_tn));
-        }
+        mo_khung_xac_nhan_admin(
+            'Xác nhận xóa nội dung vi phạm',
+            'Bạn có chắc chắn muốn xóa vĩnh viễn nội dung bị báo cáo này khỏi hệ thống không?',
+            () => {
+                if (bc.loai === 'bai_viet') {
+                    const ds_bv = (JSON.parse(localStorage.getItem('ds_bv')) || []).filter(bv => bv.id !== bc.id_doi_tuong);
+                    localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+                } else {
+                    const ds_tn = (JSON.parse(localStorage.getItem('ds_tai_nguyen')) || []).filter(tn => tn.id !== bc.id_doi_tuong);
+                    localStorage.setItem('ds_tai_nguyen', JSON.stringify(ds_tn));
+                }
 
-        const ds_con_lai = ds_bao_cao.filter(item => item.id_doi_tuong !== bc.id_doi_tuong);
-        localStorage.setItem('ds_bao_cao', JSON.stringify(ds_con_lai));
-        tai_du_lieu_kiem_duyet();
+                const ds_con_lai = ds_bao_cao.filter(item => item.id_doi_tuong !== bc.id_doi_tuong);
+                localStorage.setItem('ds_bao_cao', JSON.stringify(ds_con_lai));
+                tai_du_lieu_kiem_duyet();
+                hien_thong_bao_admin('Đã xóa nội dung bị báo cáo khỏi hệ thống!');
+            }
+        );
     };
 
     tai_du_lieu_kiem_duyet();

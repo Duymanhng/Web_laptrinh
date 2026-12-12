@@ -42,10 +42,10 @@ if (!ds_tai_nguyen || ds_tai_nguyen.length === 0) {
 function tranh_xss_tn(chuoi) {
     if (!chuoi) return '';
     return String(chuoi)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
 }
 
 // Hàm kiểm tra quyền được phép xem tài liệu của người dùng hiện tại
@@ -54,10 +54,8 @@ function co_quyen_xem_tn(tn) {
     if (quyen === 'cong_khai') return true;
     if (!nd_hien_tai) return false;
 
-    // Tác giả hoặc Quản trị viên (mod/admin) luôn xem được
     if (nd_hien_tai.id === tn.ma_tg || nd_hien_tai.vai_tro === 'mod' || nd_hien_tai.vai_tro === 'admin') return true;
 
-    // Nếu là "Chỉ bạn bè", kiểm tra xem người xem hiện tại có trong danh sách bạn bè của tác giả (hoặc ngược lại) không
     if (quyen === 'ban_be') {
         const ds_nd = JSON.parse(localStorage.getItem('ds_nd')) || [];
         const tac_gia = ds_nd.find(u => u.id === tn.ma_tg);
@@ -68,11 +66,10 @@ function co_quyen_xem_tn(tn) {
         return Boolean(la_ban_cua_tg || tg_la_ban_toi);
     }
 
-    // Trường hợp 'rieng_tu' của người khác
     return false;
 }
 
-// Tự động cập nhật danh sách môn học vào bộ lọc và ô gợi ý (gồm 4 môn mặc định + môn người dùng tự nhập)
+// Tự động cập nhật danh sách môn học vào bộ lọc và ô gợi ý
 function cap_nhat_bo_loc_mon() {
     const o_loc_mon = document.getElementById('loc_mon_hoc');
     const datalist_mon = document.getElementById('goi_y_mon_hoc');
@@ -100,7 +97,7 @@ function cap_nhat_bo_loc_mon() {
     }
 }
 
-// 2. Hiển thị danh sách tài nguyên theo phân quyền, tìm kiếm, môn học, phạm vi và sắp xếp
+// 2. Hiển thị danh sách tài nguyên
 function hien_thi_tai_nguyen() {
     ds_tai_nguyen = JSON.parse(localStorage.getItem('ds_tai_nguyen')) || [];
     cap_nhat_bo_loc_mon();
@@ -113,7 +110,6 @@ function hien_thi_tai_nguyen() {
     const khung = document.getElementById('ds_tai_nguyen_khung');
 
     let ds_loc = ds_tai_nguyen.filter(tn => {
-        // Kiểm tra phân quyền trước tiên
         if (!co_quyen_xem_tn(tn)) return false;
 
         const quyen_tn = tn.pham_vi || 'cong_khai';
@@ -145,10 +141,10 @@ function hien_thi_tai_nguyen() {
         const quyen_tn = tn.pham_vi || 'cong_khai';
 
         let nhan_pham_vi = 'Công khai';
-        let mau_nhan = '#2e7d32';
+        let mau_nhan = '#228be6';
         if (quyen_tn === 'ban_be') {
             nhan_pham_vi = 'Chỉ bạn bè';
-            mau_nhan = '#0d6efd';
+            mau_nhan = '#0ca678';
         } else if (quyen_tn === 'rieng_tu') {
             nhan_pham_vi = 'Riêng tư';
             mau_nhan = '#6c757d';
@@ -162,7 +158,7 @@ function hien_thi_tai_nguyen() {
                         <span style="font-size: 0.85rem; color: ${mau_nhan}; font-weight: 600; border: 1px solid ${mau_nhan}; padding: 2px 8px; border-radius: 4px;">
                             ${nhan_pham_vi}
                         </span>
-                        <span style="font-size: 0.85rem; color: var(--mau_chinh); font-weight: 600; border: 1px solid var(--vien); padding: 2px 8px; border-radius: 4px;">
+                        <span style="font-size: 0.85rem; color: #228be6; font-weight: 600; border: 1px solid #dee2e6; padding: 2px 8px; border-radius: 4px;">
                             ${tranh_xss_tn(tn.mon_hoc)}
                         </span>
                     </div>
@@ -174,7 +170,7 @@ function hien_thi_tai_nguyen() {
 
                 <p style="margin-bottom: 12px;">${tranh_xss_tn(tn.mo_ta)}</p>
 
-                <div class="hang_ngang" style="border-top: 1px solid var(--vien); padding-top: 10px;">
+                <div class="hang_ngang" style="border-top: 1px solid #dee2e6; padding-top: 10px;">
                     <a href="${tranh_xss_tn(tn.link)}" target="_blank" rel="noopener noreferrer" class="nut nut_chinh">
                         Mở / Tải tài liệu
                     </a>
@@ -195,7 +191,7 @@ function hien_thi_tai_nguyen() {
     }).join('');
 }
 
-// 3. Mở / Đóng và Lưu form chia sẻ tài liệu mới (chỉ Thành viên)
+// 3. Mở / Đóng và Lưu form chia sẻ tài liệu mới
 const btn_mo_form_tn = document.getElementById('btn_mo_form_tn');
 const khung_form_tn = document.getElementById('khung_form_tn');
 
@@ -255,34 +251,34 @@ function luu_tai_nguyen(id_tn) {
     hien_thi_tai_nguyen();
 }
 
-// 5. Xóa tài liệu của chính mình
+// 5. Xóa tài liệu của chính mình qua khung xác nhận nổi chung
 function xoa_tai_nguyen(id_tn) {
-    if (!confirm('Bạn có chắc muốn xóa tài liệu này không?')) return;
-    ds_tai_nguyen = ds_tai_nguyen.filter(item => !(item.id === id_tn && item.ma_tg === nd_hien_tai.id));
-    localStorage.setItem('ds_tai_nguyen', JSON.stringify(ds_tai_nguyen));
-    hien_thi_tai_nguyen();
+    mo_khung_xac_nhan('Xác nhận xóa tài liệu', 'Bạn có chắc muốn xóa tài liệu này không?', function () {
+        ds_tai_nguyen = ds_tai_nguyen.filter(item => !(item.id === id_tn && item.ma_tg === nd_hien_tai.id));
+        localStorage.setItem('ds_tai_nguyen', JSON.stringify(ds_tai_nguyen));
+        hien_thi_tai_nguyen();
+    });
 }
 
-// 6. Báo cáo tài liệu không phù hợp
+// 6. Báo cáo tài liệu không phù hợp qua khung nhập lý do nổi
 function bao_cao_tai_nguyen(id_tn) {
     if (!nd_hien_tai) return;
     const tn = ds_tai_nguyen.find(item => item.id === id_tn);
     if (!tn) return;
 
-    const ly_do = prompt('Nhập lý do báo cáo tài liệu "' + tn.tieu_de + '":', 'Link hỏng hoặc nội dung không phù hợp');
-    if (ly_do === null || !ly_do.trim()) return;
-
-    const ds_bao_cao = JSON.parse(localStorage.getItem('ds_bao_cao')) || [];
-    ds_bao_cao.unshift({
-        id: 'bc' + Date.now(),
-        loai: 'tai_nguyen',
-        id_doi_tuong: tn.id,
-        tieu_de_doi_tuong: tn.tieu_de,
-        nguoi_bao_cao: nd_hien_tai.ho_ten,
-        ly_do: ly_do.trim()
+    mo_khung_bao_cao(function (ly_do) {
+        const ds_bao_cao = JSON.parse(localStorage.getItem('ds_bao_cao')) || [];
+        ds_bao_cao.unshift({
+            id: 'bc' + Date.now(),
+            loai: 'tai_nguyen',
+            id_doi_tuong: tn.id,
+            tieu_de_doi_tuong: tn.tieu_de,
+            nguoi_bao_cao: nd_hien_tai.ho_ten,
+            ly_do: ly_do
+        });
+        localStorage.setItem('ds_bao_cao', JSON.stringify(ds_bao_cao));
+        alert('Đã gửi báo cáo tới Kiểm duyệt viên!');
     });
-    localStorage.setItem('ds_bao_cao', JSON.stringify(ds_bao_cao));
-    alert('Đã gửi báo cáo tới Kiểm duyệt viên!');
 }
 
 document.getElementById('tim_kiem_tn').oninput = hien_thi_tai_nguyen;

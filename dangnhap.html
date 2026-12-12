@@ -14,6 +14,7 @@
             <nav id="menu_chinh">
                 <a href="index.html">Thảo luận</a>
                 <a href="resources.html">Tài nguyên</a>
+                <a href="dashboard.html">Thống kê</a>
                 <a href="admin.html" class="quyen_mod an">Kiểm duyệt</a>
 
                 <!-- Cụm nút 3 gạch ngang mở menu tài khoản -->
@@ -23,16 +24,13 @@
                     </button>
 
                     <div id="bang_menu_taikhoan" class="bang_tha_xuong an">
-                        <!-- Hiển thị tên người dùng nếu đã đăng nhập -->
                         <div id="ten_nd" class="muc_ten_nd quyen_tv an"></div>
                         <hr class="duong_chia quyen_tv an">
 
-                        <!-- Các mục điều hướng -->
                         <a href="profile.html" class="muc_menu quyen_tv an">Hồ sơ cá nhân</a>
                         <a href="dangnhap.html" class="muc_menu quyen_khach">Đăng nhập</a>
                         <a href="dangki.html" class="muc_menu quyen_khach">Đăng ký</a>
 
-                        <!-- Đường kẻ phân cách và nút Đăng xuất ở dưới cùng -->
                         <hr class="duong_chia quyen_tv an">
                         <button type="button" id="btn_dx" class="muc_menu muc_dang_xuat quyen_tv an">Đăng xuất</button>
                     </div>
@@ -53,11 +51,11 @@
                     <label for="mk_dn">Mật khẩu</label>
                     <input type="password" id="mk_dn" class="o_nhap" required>
                 </div>
-                <button type="submit" class="nut nut_chinh">Đăng nhập</button>
+                <button type="submit" class="nut nut_chinh" style="width: 100%;">Đăng nhập</button>
             </form>
-            <p >
+            <p style="margin-top: 14px; text-align: center;">
                 Chưa có tài khoản? 
-                <a href="dangki.html" style="color: #2e7d32; font-weight: 600; text-decoration: none;">Đăng ký ngay</a>
+                <a href="dangki.html" style="color: #228be6; font-weight: 600; text-decoration: none;">Đăng ký ngay</a>
             </p>
         </section>
     </main>
@@ -65,10 +63,10 @@
     <footer id="chan_trang">
         <div class="khung_giua hang_ngang">
             <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
-            
         </div>
     </footer>
 
-    <script src="js/dang_nhap.js"></script>
+    <script src="js/navbar.js"></script>
+    <script src="js/dangnhap.js"></script>
 </body>
 </html>

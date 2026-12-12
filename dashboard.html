@@ -25,16 +25,13 @@
                     </button>
 
                     <div id="bang_menu_taikhoan" class="bang_tha_xuong an">
-                        <!-- Hiển thị tên người dùng nếu đã đăng nhập -->
                         <div id="ten_nd" class="muc_ten_nd quyen_tv an"></div>
                         <hr class="duong_chia quyen_tv an">
 
-                        <!-- Các mục điều hướng -->
                         <a href="profile.html" class="muc_menu quyen_tv an">Hồ sơ cá nhân</a>
                         <a href="dangnhap.html" class="muc_menu quyen_khach">Đăng nhập</a>
                         <a href="dangki.html" class="muc_menu quyen_khach">Đăng ký</a>
 
-                        <!-- Đường kẻ phân cách và nút Đăng xuất ở dưới cùng -->
                         <hr class="duong_chia quyen_tv an">
                         <button type="button" id="btn_dx" class="muc_menu muc_dang_xuat quyen_tv an">Đăng xuất</button>
                     </div>
@@ -45,12 +42,10 @@
 
     <!-- Phần nội dung chính -->
     <main id="noi_dung_chinh" class="khung_giua">
-        <!-- Khối tiêu đề & nút chuyển đổi biểu đồ -->
-        <section class="the_khoi hang_ngang" style="flex-wrap: wrap; gap: 10px;">
-            <div>
-                <h1><strong>Dashboard & Thống kê Hệ thống StudyHub</strong></h1>
-                <p>Tổng hợp số liệu hoạt động, tương tác thảo luận và chia sẻ học liệu toàn cộng đồng.</p>
-            </div>
+        <!-- Khối tiêu đề -->
+        <section class="the_khoi">
+            <h1><strong>Dashboard & Thống kê Hệ thống StudyHub</strong></h1>
+            <p>Tổng hợp số liệu hoạt động, tương tác thảo luận và chia sẻ học liệu toàn cộng đồng.</p>
         </section>
 
         <!-- Khối 6 thẻ chỉ số tổng quan & Biểu đồ trực quan -->
@@ -58,7 +53,7 @@
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px;">
                 <div style="padding: 14px; border: 1px solid #dee2e6; border-radius: 8px; text-align: center; background: #f8f9fa;">
                     <div style="font-size: 0.9rem; color: #6c757d;">Thành viên</div>
-                    <strong id="db_thanh_vien" style="font-size: 1.6rem; color: #2e7d32;">0</strong>
+                    <strong id="db_thanh_vien" style="font-size: 1.6rem; color: #228be6;">0</strong>
                 </div>
                 <div style="padding: 14px; border: 1px solid #dee2e6; border-radius: 8px; text-align: center; background: #f8f9fa;">
                     <div style="font-size: 0.9rem; color: #6c757d;">Bài thảo luận</div>
@@ -90,7 +85,7 @@
 
         <!-- Khối Top bài thảo luận tương tác nhiều nhất -->
         <section class="the_khoi">
-            <h2 style="margin-top: 0; color: var(--mau_chinh);">Top bài thảo luận nổi bật</h2>
+            <h2 style="margin-top: 0; color: #228be6;">Top bài thảo luận nổi bật</h2>
             <ul id="ds_top_bai_viet" style="list-style: none; padding: 0; margin: 0;"></ul>
         </section>
     </main>

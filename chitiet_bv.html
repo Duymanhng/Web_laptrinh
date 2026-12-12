@@ -25,16 +25,13 @@
                     </button>
 
                     <div id="bang_menu_taikhoan" class="bang_tha_xuong an">
-                        <!-- Hiển thị tên người dùng nếu đã đăng nhập -->
                         <div id="ten_nd" class="muc_ten_nd quyen_tv an"></div>
                         <hr class="duong_chia quyen_tv an">
 
-                        <!-- Các mục điều hướng -->
                         <a href="profile.html" class="muc_menu quyen_tv an">Hồ sơ cá nhân</a>
                         <a href="dangnhap.html" class="muc_menu quyen_khach">Đăng nhập</a>
                         <a href="dangki.html" class="muc_menu quyen_khach">Đăng ký</a>
 
-                        <!-- Đường kẻ phân cách và nút Đăng xuất ở dưới cùng -->
                         <hr class="duong_chia quyen_tv an">
                         <button type="button" id="btn_dx" class="muc_menu muc_dang_xuat quyen_tv an">Đăng xuất</button>
                     </div>
@@ -96,10 +93,11 @@
                         Phạm vi: <span id="bv_pham_vi">Công khai</span>
                     </p>
                 </div>
-                <!-- Nút Sửa (chủ bài viết) & Nút Gỡ bài (Kiểm duyệt viên) -->
-                <div>
+                <!-- Nút Sửa (chủ bài viết), Báo cáo (Thành viên) & Gỡ bài (Kiểm duyệt viên) -->
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                     <button type="button" id="btn_sua_bv" class="nut nut_phu an">Sửa bài</button>
-                    <button type="button" id="btn_go_bv" class="nut nut_phu quyen_mod an">Gỡ bài vi phạm</button>
+                    <button type="button" class="nut nut_phu quyen_tv an" onclick="bao_cao_bai_viet_ct()">Báo cáo</button>
+                    <button type="button" id="btn_go_bv" class="nut nut_chon_do quyen_mod an">Gỡ bài vi phạm</button>
                 </div>
             </div>
 
@@ -113,7 +111,7 @@
 
             <!-- Thanh tương tác Like / Dislike -->
             <div class="hang_ngang" style="border-top: 1px solid #dee2e6; padding-top: 12px; margin-top: 16px;">
-                <div>
+                <div style="display: flex; gap: 8px;">
                     <button type="button" id="btn_like" class="nut nut_phu">Thích (<span id="so_like">0</span>)</button>
                     <button type="button" id="btn_dislike" class="nut nut_phu">Không thích (<span id="so_dislike">0</span>)</button>
                 </div>
@@ -123,12 +121,11 @@
 
         <!-- 4. Khối Bình luận nhiều cấp -->
         <section class="the_khoi">
-            <h3>Bình luận thảo luận</h3>
+            <h2>Bình luận thảo luận</h2>
 
             <!-- Thông báo cho Khách thăm -->
             <p class="quyen_khach" style="margin: 12px 0;">
-                Vui lòng <a href="dangnhap.html" style="color: #2e7d32; font-weight: 600; text-decoration: none;">đăng nhập</a> để tham gia bình luận và tương tác.
-
+                Vui lòng <a href="dangnhap.html" style="color: #228be6; font-weight: 600; text-decoration: none;">đăng nhập</a> để tham gia bình luận và tương tác.
             </p>
 
             <!-- Form gửi bình luận gốc (chỉ Thành viên & Kiểm duyệt thấy) -->
@@ -148,7 +145,7 @@
     <footer id="chan_trang">
         <div class="khung_giua hang_ngang">
             <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
-
+        </div>
     </footer>
 
     <script src="js/navbar.js"></script>
