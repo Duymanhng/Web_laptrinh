@@ -39,10 +39,10 @@ const nhan_pham_vi = {
 function tranh_xss(chuoi) {
     if (!chuoi) return '';
     return String(chuoi)
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 }
 
 // Ô thông báo nổi thay cho alert() mặc định
@@ -161,6 +161,7 @@ function hien_thi_ds_bai_viet() {
 
                 <p style="font-size: 0.9rem; color: #6c757d; margin-bottom: 10px;">
                     Đăng bởi: <strong>${tranh_xss(ten_tg)}</strong>
+                    ${bv.link_media ? ' · <span style="color:#1971c2; font-weight:600;">[Đính kèm ảnh/video]</span>' : ''}
                 </p>
 
                 <p style="margin-bottom: 14px;">${tranh_xss(bv.noi_dung)}</p>
