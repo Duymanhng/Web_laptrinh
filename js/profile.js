@@ -4,7 +4,11 @@ function lay_ten_dn(u) {
 }
 
 function tranh_xss_hs(s) {
-    return String(s || '').replace(/&/g, '&').replace(/</g, '<').replace(/>/g, '>').replace(/"/g, '"');
+    return String(s || '')
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
 }
 
 if (!nd_hien_tai) {
@@ -66,6 +70,8 @@ if (!nd_hien_tai) {
 
     // 2. Thông báo
     function hien_thi_thong_bao() {
+        ds_nd = JSON.parse(localStorage.getItem('ds_nd')) || [];
+        nd_goc = ds_nd.find(u => u.id === nd_hien_tai.id) || nd_goc;
         const tb = nd_goc.thong_bao || [];
         document.getElementById('so_thong_bao').textContent = tb.length;
         document.getElementById('ds_thong_bao').innerHTML = tb.length
