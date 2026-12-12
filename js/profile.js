@@ -5,10 +5,10 @@ function lay_ten_dn(u) {
 
 function tranh_xss_hs(s) {
     return String(s || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
 }
 
 if (!nd_hien_tai) {
@@ -32,7 +32,7 @@ if (!nd_hien_tai) {
         const u = ds_nd.find(x => x.id === id_nhan);
         if (!u) return;
         u.thong_bao = u.thong_bao || [];
-        u.thong_bao.unshift({ noi_dung, thoi_gian: new Date().toLocaleString('vi-VN') });
+        u.thong_bao.unshift({ noi_dung: noi_dung, thoi_gian: new Date().toLocaleString('vi-VN') });
     }
 
     // 1. Hồ sơ cá nhân
@@ -50,17 +50,23 @@ if (!nd_hien_tai) {
         luu_nd();
 
         const ds_bv = JSON.parse(localStorage.getItem('ds_bv')) || [];
-        ds_bv.forEach(bv => {
-            if (bv.ma_tg === nd_goc.id) bv.ten_tg = ten_moi;
-            (bv.binh_luan || []).forEach(bl => {
-                if (bl.ma_tg === nd_goc.id) bl.ten_tg = ten_moi;
-                (bl.phan_hoi || []).forEach(ph => { if (ph.ma_tg === nd_goc.id) ph.ten_tg = ten_moi; });
-            });
-        });
+        for (let i = 0; i < ds_bv.length; i++) {
+            if (ds_bv[i].ma_tg === nd_goc.id) ds_bv[i].ten_tg = ten_moi;
+            const ds_bl = ds_bv[i].binh_luan || [];
+            for (let j = 0; j < ds_bl.length; j++) {
+                if (ds_bl[j].ma_tg === nd_goc.id) ds_bl[j].ten_tg = ten_moi;
+                const ds_ph = ds_bl[j].phan_hoi || [];
+                for (let k = 0; k < ds_ph.length; k++) {
+                    if (ds_ph[k].ma_tg === nd_goc.id) ds_ph[k].ten_tg = ten_moi;
+                }
+            }
+        }
         localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
 
         const ds_tn = JSON.parse(localStorage.getItem('ds_tai_nguyen')) || [];
-        ds_tn.forEach(tn => { if (tn.ma_tg === nd_goc.id) tn.ten_tg = ten_moi; });
+        for (let i = 0; i < ds_tn.length; i++) {
+            if (ds_tn[i].ma_tg === nd_goc.id) ds_tn[i].ten_tg = ten_moi;
+        }
         localStorage.setItem('ds_tai_nguyen', JSON.stringify(ds_tn));
 
         const o_ten = document.getElementById('ten_nd');
@@ -70,53 +76,83 @@ if (!nd_hien_tai) {
 
     // 2. Thông báo
     function hien_thi_thong_bao() {
+        ds_nd = JSON.parse(localStorage.getItem('ds_nd')) || [];
+        nd_goc = ds_nd.find(u => u.id === nd_hien_tai.id) || nd_goc;
         const tb = nd_goc.thong_bao || [];
         document.getElementById('so_thong_bao').textContent = tb.length;
-        document.getElementById('ds_thong_bao').innerHTML = tb.length
-            ? tb.map(x => `<li class="hang_ngang" style="padding:8px 0;border-bottom:1px solid #dee2e6;"><span>${tranh_xss_hs(x.noi_dung)}</span><small style="color:#6c757d;">${x.thoi_gian || ''}</small></li>`).join('')
-            : '<li style="color:#6c757d;">Chưa có thông báo mới nào.</li>';
-    }
-    document.getElementById('btn_xoa_thong_bao').onclick = () => { nd_goc.thong_bao = []; luu_nd(); hien_thi_thong_bao(); };
 
-    // 3. Kết bạn 2 chiều (gửi lời mời -> chờ người nhận chấp nhận)
+        if (tb.length === 0) {
+            document.getElementById('ds_thong_bao').innerHTML = '<li style="color:#6c757d;">Chưa có thông báo mới nào.</li>';
+            return;
+        }
+        let html = '';
+        for (let i = 0; i < tb.length; i++) {
+            html += `<li class="hang_ngang" style="padding:8px 0;border-bottom:1px solid #dee2e6;">
+                        <span>${tranh_xss_hs(tb[i].noi_dung)}</span>
+                        <small style="color:#6c757d;">${tb[i].thoi_gian || ''}</small>
+                     </li>`;
+        }
+        document.getElementById('ds_thong_bao').innerHTML = html;
+    }
+
+    document.getElementById('btn_xoa_thong_bao').onclick = function () {
+        nd_goc.thong_bao = [];
+        luu_nd();
+        hien_thi_thong_bao();
+    };
+
+    // 3. Kết bạn 2 chiều
     function hien_thi_ket_ban() {
         ds_nd = JSON.parse(localStorage.getItem('ds_nd')) || [];
         nd_goc = ds_nd.find(u => u.id === nd_hien_tai.id) || nd_goc;
         nd_goc.ban_be = nd_goc.ban_be || [];
         nd_goc.loi_moi_kb = nd_goc.loi_moi_kb || [];
 
-        const ds_cho = nd_goc.loi_moi_kb.map(id => ds_nd.find(u => u.id === id)).filter(Boolean);
-        document.getElementById('so_loi_moi').textContent = ds_cho.length;
-        document.getElementById('ds_loi_moi_kb').innerHTML = ds_cho.length
-            ? ds_cho.map(u => `
-                <li class="hang_ngang" style="padding:8px 0;border-bottom:1px solid #dee2e6;">
+        // Hiển thị danh sách lời mời đang chờ
+        let html_cho = '';
+        let dem_cho = 0;
+        for (let i = 0; i < nd_goc.loi_moi_kb.length; i++) {
+            const u = ds_nd.find(x => x.id === nd_goc.loi_moi_kb[i]);
+            if (u) {
+                dem_cho++;
+                html_cho += `<li class="hang_ngang" style="padding:8px 0;border-bottom:1px solid #dee2e6;">
                     <span><strong>${tranh_xss_hs(u.ho_ten)}</strong> (@${tranh_xss_hs(lay_ten_dn(u))}) muốn kết bạn</span>
                     <div style="display:flex;gap:6px;">
                         <button type="button" class="nut nut_chinh" onclick="xu_ly_kb('${u.id}','chap_nhan')">Chấp nhận</button>
                         <button type="button" class="nut nut_phu" onclick="xu_ly_kb('${u.id}','tu_choi')">Từ chối</button>
                     </div>
-                </li>`).join('')
-            : '<li style="color:#6c757d;">Không có lời mời kết bạn nào đang chờ.</li>';
-
-        const tk = (document.getElementById('tim_kiem_ban').value || '').trim().toLowerCase();
-        const ds_khac = ds_nd.filter(u => u.id !== nd_goc.id && (!tk || (u.ho_ten || '').toLowerCase().includes(tk) || lay_ten_dn(u).toLowerCase().includes(tk)));
-
-        document.getElementById('ds_ket_ban').innerHTML = ds_khac.length
-            ? ds_khac.map(u => {
-                const la_ban = nd_goc.ban_be.includes(u.id);
-                const da_gui = (u.loi_moi_kb || []).includes(nd_goc.id);
-                const dang_cho = nd_goc.loi_moi_kb.includes(u.id);
-                let nut = `<button type="button" class="nut nut_chinh" onclick="xu_ly_kb('${u.id}','gui')">+ Gửi lời mời</button>`;
-                if (la_ban) nut = `<button type="button" class="nut nut_phu" onclick="xu_ly_kb('${u.id}','huy_ban')">Bạn bè (Hủy)</button>`;
-                else if (da_gui) nut = `<button type="button" class="nut nut_phu" onclick="xu_ly_kb('${u.id}','huy_gui')">Đã gửi lời mời (Hủy)</button>`;
-                else if (dang_cho) nut = `<button type="button" class="nut nut_chinh" onclick="xu_ly_kb('${u.id}','chap_nhan')">Chấp nhận lời mời</button>`;
-
-                return `<li class="hang_ngang" style="padding:10px 0;border-bottom:1px solid #dee2e6;">
-                    <div><strong>${tranh_xss_hs(u.ho_ten)}</strong> <span style="color:#6c757d;">(@${tranh_xss_hs(lay_ten_dn(u))})</span></div>
-                    ${nut}
                 </li>`;
-            }).join('')
-            : '<li style="color:#6c757d;">Không tìm thấy thành viên phù hợp.</li>';
+            }
+        }
+        document.getElementById('so_loi_moi').textContent = dem_cho;
+        document.getElementById('ds_loi_moi_kb').innerHTML = html_cho || '<li style="color:#6c757d;">Không có lời mời kết bạn nào đang chờ.</li>';
+
+        // Hiển thị danh sách thành viên để tìm kiếm & kết bạn
+        const tk = (document.getElementById('tim_kiem_ban').value || '').trim().toLowerCase();
+        let html_ds = '';
+        for (let i = 0; i < ds_nd.length; i++) {
+            const u = ds_nd[i];
+            if (u.id === nd_goc.id) continue;
+
+            const ten = (u.ho_ten || '').toLowerCase();
+            const user = lay_ten_dn(u).toLowerCase();
+            if (tk && !ten.includes(tk) && !user.includes(tk)) continue;
+
+            const la_ban = nd_goc.ban_be.includes(u.id);
+            const da_gui = (u.loi_moi_kb || []).includes(nd_goc.id);
+            const dang_cho = nd_goc.loi_moi_kb.includes(u.id);
+
+            let nut = `<button type="button" class="nut nut_chinh" onclick="xu_ly_kb('${u.id}','gui')">+ Gửi lời mời</button>`;
+            if (la_ban) nut = `<button type="button" class="nut nut_phu" onclick="xu_ly_kb('${u.id}','huy_ban')">Bạn bè (Hủy)</button>`;
+            else if (da_gui) nut = `<button type="button" class="nut nut_phu" onclick="xu_ly_kb('${u.id}','huy_gui')">Đã gửi lời mời (Hủy)</button>`;
+            else if (dang_cho) nut = `<button type="button" class="nut nut_chinh" onclick="xu_ly_kb('${u.id}','chap_nhan')">Chấp nhận lời mời</button>`;
+
+            html_ds += `<li class="hang_ngang" style="padding:10px 0;border-bottom:1px solid #dee2e6;">
+                <div><strong>${tranh_xss_hs(u.ho_ten)}</strong> <span style="color:#6c757d;">(@${tranh_xss_hs(lay_ten_dn(u))})</span></div>
+                ${nut}
+            </li>`;
+        }
+        document.getElementById('ds_ket_ban').innerHTML = html_ds || '<li style="color:#6c757d;">Không tìm thấy thành viên phù hợp.</li>';
     }
 
     window.xu_ly_kb = function (id_u, loai) {
@@ -147,255 +183,97 @@ if (!nd_hien_tai) {
     };
     document.getElementById('tim_kiem_ban').oninput = hien_thi_ket_ban;
 
-    // 4. Thống kê & Biểu đồ trực quan (Canvas HiDPI hỗ trợ Biểu đồ cột / Tròn + Hover Tooltip)
+    // 4. Thống kê & Biểu đồ Canvas cơ bản (Biểu đồ cột / Biểu đồ tròn)
     let kieu_bieu_do = 'cot';
-    let du_lieu_bieu_do = [];
-    let vi_tri_hover = -1;
-    let vung_tuong_tac = [];
-
-    const bang_mau_bd = [
-        { chinh: '#2e7d32', nhat: '#66bb6a' },
-        { chinh: '#0ca678', nhat: '#38d9a9' },
-        { chinh: '#1971c2', nhat: '#4dabf7' },
-        { chinh: '#e67700', nhat: '#ffa94d' },
-        { chinh: '#7048e8', nhat: '#9775fa' },
-        { chinh: '#0b7285', nhat: '#22b8cf' }
-    ];
-
-    function ve_hinh_chu_nhat_bo_tren(ctx, x, y, w, h, r) {
-        if (h <= 0) return;
-        const bk = Math.min(r, w / 2, h);
-        ctx.beginPath();
-        ctx.moveTo(x, y + h);
-        ctx.lineTo(x, y + bk);
-        ctx.quadraticCurveTo(x, y, x + bk, y);
-        ctx.lineTo(x + w - bk, y);
-        ctx.quadraticCurveTo(x + w, y, x + w, y + bk);
-        ctx.lineTo(x + w, y + h);
-        ctx.closePath();
-    }
-
-    function ve_tooltip(ctx, cw, ch, tx, ty, dong1, dong2) {
-        ctx.save();
-        ctx.font = '600 12px "Segoe UI", sans-serif';
-        const w1 = ctx.measureText(dong1).width;
-        ctx.font = '400 11.5px "Segoe UI", sans-serif';
-        const w2 = ctx.measureText(dong2).width;
-        const bw = Math.max(w1, w2) + 22;
-        const bh = 46;
-        let bx = tx - bw / 2;
-        let by = ty - bh - 12;
-        if (bx < 8) bx = 8;
-        if (bx + bw > cw - 8) bx = cw - bw - 8;
-        if (by < 8) by = ty + 14;
-
-        ctx.shadowColor = 'rgba(0, 0, 0, 0.16)';
-        ctx.shadowBlur = 10;
-        ctx.shadowOffsetY = 3;
-        ctx.fillStyle = '#212529';
-        ctx.beginPath();
-        if (ctx.roundRect) {
-            ctx.roundRect(bx, by, bw, bh, 7);
-        } else {
-            ctx.rect(bx, by, bw, bh);
-        }
-        ctx.fill();
-        ctx.restore();
-
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '600 12px "Segoe UI", sans-serif';
-        ctx.fillText(dong1, bx + 11, by + 18);
-        ctx.fillStyle = '#ced4da';
-        ctx.font = '400 11.5px "Segoe UI", sans-serif';
-        ctx.fillText(dong2, bx + 11, by + 35);
-    }
+    let du_lieu_bd = [];
+    const mau_bd = ['#2e7d32', '#0ca678', '#1971c2', '#e67700', '#7048e8', '#0b7285'];
 
     function ve_bieu_do() {
         const c = document.getElementById('bieu_do_hoat_dong');
-        if (!c || du_lieu_bieu_do.length === 0) return;
+        if (!c || du_lieu_bd.length === 0) return;
 
-        const dpr = window.devicePixelRatio || 1;
-        const rect = c.getBoundingClientRect();
-        const cw = Math.max(rect.width || 680, 300);
-        const ch = Math.max(rect.height || 310, 240);
-        c.width = Math.round(cw * dpr);
-        c.height = Math.round(ch * dpr);
-
+        c.width = 680;
+        c.height = 300;
         const ctx = c.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.clearRect(0, 0, cw, ch);
-        vung_tuong_tac = [];
+        ctx.clearRect(0, 0, c.width, c.height);
 
-        const tong = du_lieu_bieu_do.reduce((s, d) => s + d.gia_tri, 0);
+        let tong = 0;
+        for (let i = 0; i < du_lieu_bd.length; i++) tong += du_lieu_bd[i].gia_tri;
 
         if (kieu_bieu_do === 'cot') {
-            const padL = 44, padR = 20, padT = 30, padB = 46;
-            const plotW = cw - padL - padR;
-            const plotH = ch - padT - padB;
-            const maxRaw = Math.max(...du_lieu_bieu_do.map(d => d.gia_tri), 1);
-            const soVach = 4;
-            const buocGiaTri = Math.max(1, Math.ceil(maxRaw / soVach));
-            const maxAxis = buocGiaTri * soVach;
+            // Vẽ trục tọa độ X, Y
+            ctx.strokeStyle = '#adb5bd';
+            ctx.beginPath();
+            ctx.moveTo(45, 25);
+            ctx.lineTo(45, 255);
+            ctx.lineTo(655, 255);
+            ctx.stroke();
 
-            // Lưới ngang + Nhãn trục Y
-            ctx.font = '11.5px "Segoe UI", sans-serif';
-            ctx.textAlign = 'right';
-            ctx.textBaseline = 'middle';
-            for (let k = 0; k <= soVach; k++) {
-                const valTick = k * buocGiaTri;
-                const yTick = padT + plotH - (valTick / maxAxis) * plotH;
-                ctx.save();
-                ctx.strokeStyle = k === 0 ? '#adb5bd' : '#e9ecef';
-                ctx.lineWidth = k === 0 ? 1.2 : 1;
-                if (k > 0) ctx.setLineDash([4, 4]);
-                ctx.beginPath();
-                ctx.moveTo(padL, yTick);
-                ctx.lineTo(cw - padR, yTick);
-                ctx.stroke();
-                ctx.restore();
-
-                ctx.fillStyle = '#6c757d';
-                ctx.fillText(String(valTick), padL - 8, yTick);
+            let max = 5;
+            for (let i = 0; i < du_lieu_bd.length; i++) {
+                if (du_lieu_bd[i].gia_tri > max) max = du_lieu_bd[i].gia_tri;
             }
 
-            const slotW = plotW / du_lieu_bieu_do.length;
-            const barW = Math.min(54, Math.max(22, slotW * 0.54));
+            const buoc = (655 - 45) / du_lieu_bd.length;
+            const rong_cot = 44;
 
-            du_lieu_bieu_do.forEach((item, i) => {
-                const x = padL + i * slotW + (slotW - barW) / 2;
-                const barH = item.gia_tri > 0 ? Math.max(6, (item.gia_tri / maxAxis) * plotH) : 0;
-                const y = padT + plotH - barH;
-                const isHover = i === vi_tri_hover;
+            for (let i = 0; i < du_lieu_bd.length; i++) {
+                const gt = du_lieu_bd[i].gia_tri;
+                const cao = (gt / max) * 200;
+                const x = 45 + i * buoc + (buoc - rong_cot) / 2;
+                const y = 255 - cao;
 
-                // Nền rãnh mờ giúp dễ so sánh tỷ lệ
-                ctx.fillStyle = isHover ? '#edf2f7' : '#f4f6f8';
-                ve_hinh_chu_nhat_bo_tren(ctx, x, padT, barW, plotH, 7);
-                ctx.fill();
+                ctx.fillStyle = mau_bd[i];
+                ctx.fillRect(x, y, rong_cot, cao);
 
-                if (barH > 0) {
-                    ctx.save();
-                    if (isHover) {
-                        ctx.shadowColor = item.mau.chinh + '55';
-                        ctx.shadowBlur = 12;
-                        ctx.shadowOffsetY = 2;
-                    }
-                    const grad = ctx.createLinearGradient(x, y, x, padT + plotH);
-                    grad.addColorStop(0, item.mau.nhat);
-                    grad.addColorStop(1, item.mau.chinh);
-                    ctx.fillStyle = grad;
-                    ve_hinh_chu_nhat_bo_tren(ctx, x, y, barW, barH, 7);
-                    ctx.fill();
-                    ctx.restore();
-                }
-
-                // Giá trị trên đỉnh cột
+                ctx.fillStyle = '#212529';
+                ctx.font = 'bold 13px sans-serif';
                 ctx.textAlign = 'center';
-                ctx.textBaseline = 'bottom';
-                ctx.font = isHover ? '700 13.5px "Segoe UI", sans-serif' : '700 12.5px "Segoe UI", sans-serif';
-                ctx.fillStyle = isHover ? item.mau.chinh : '#212529';
-                ctx.fillText(String(item.gia_tri), x + barW / 2, y - 6);
+                ctx.fillText(gt, x + rong_cot / 2, y - 6);
 
-                // Nhãn dưới trục X
-                ctx.textBaseline = 'top';
-                ctx.font = isHover ? '700 11.5px "Segoe UI", sans-serif' : '600 11.5px "Segoe UI", sans-serif';
-                ctx.fillStyle = isHover ? '#1b5e20' : '#495057';
-                ctx.fillText(cw < 480 ? item.nhan_ngan : item.nhan, x + barW / 2, padT + plotH + 10);
-
-                vung_tuong_tac.push({ kieu: 'cot', idx: i, x: x - 6, y: padT, w: barW + 12, h: plotH + 28, tx: x + barW / 2, ty: y });
-            });
-
-            if (vi_tri_hover >= 0 && vung_tuong_tac[vi_tri_hover]) {
-                const d = du_lieu_bieu_do[vi_tri_hover];
-                const pct = tong > 0 ? Math.round((d.gia_tri / tong) * 100) : 0;
-                const hit = vung_tuong_tac[vi_tri_hover];
-                ve_tooltip(ctx, cw, ch, hit.tx, hit.ty, `${d.nhan}: ${d.gia_tri}`, `Chiếm ${pct}% tổng hoạt động`);
+                ctx.font = '12px sans-serif';
+                ctx.fillText(du_lieu_bd[i].nhan, x + rong_cot / 2, 275);
             }
         } else {
-            // Biểu đồ tròn (Donut) trực quan tỷ trọng đóng góp
-            const cx = cw / 2;
-            const cy = ch / 2;
-            const rNgoai = Math.min(cw, ch) * 0.37;
-            const rTrong = rNgoai * 0.56;
+            // Vẽ biểu đồ tròn
+            const cx = c.width / 2;
+            const cy = c.height / 2;
+            const ban_kinh = 105;
 
             if (tong === 0) {
-                ctx.beginPath();
-                ctx.arc(cx, cy, rNgoai, 0, Math.PI * 2);
-                ctx.arc(cx, cy, rTrong, 0, Math.PI * 2, true);
-                ctx.fillStyle = '#e9ecef';
-                ctx.fill();
-
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
                 ctx.fillStyle = '#6c757d';
-                ctx.font = '600 14px "Segoe UI", sans-serif';
-                ctx.fillText('Chưa có hoạt động nào', cx, cy);
+                ctx.font = '14px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('Chưa có dữ liệu hoạt động để vẽ biểu đồ', cx, cy);
                 return;
             }
 
-            let gocBd = -Math.PI / 2;
-            du_lieu_bieu_do.forEach((item, i) => {
-                if (item.gia_tri <= 0) return;
-                const gocQuet = (item.gia_tri / tong) * Math.PI * 2;
-                const gocGiua = gocBd + gocQuet / 2;
-                const isHover = i === vi_tri_hover;
-                const dich = isHover ? 7 : 0;
-                const dx = Math.cos(gocGiua) * dich;
-                const dy = Math.sin(gocGiua) * dich;
+            let goc_bd = -Math.PI / 2;
+            for (let i = 0; i < du_lieu_bd.length; i++) {
+                const gt = du_lieu_bd[i].gia_tri;
+                if (gt <= 0) continue;
 
-                ctx.save();
+                const goc_quet = (gt / tong) * Math.PI * 2;
                 ctx.beginPath();
-                ctx.arc(cx + dx, cy + dy, rNgoai, gocBd, gocBd + gocQuet);
-                ctx.arc(cx + dx, cy + dy, rTrong, gocBd + gocQuet, gocBd, true);
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, ban_kinh, goc_bd, goc_bd + goc_quet);
                 ctx.closePath();
-                ctx.fillStyle = item.mau.chinh;
-                if (isHover) {
-                    ctx.shadowColor = 'rgba(0,0,0,0.22)';
-                    ctx.shadowBlur = 10;
-                }
+                ctx.fillStyle = mau_bd[i];
                 ctx.fill();
                 ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = 2.5;
+                ctx.lineWidth = 2;
                 ctx.stroke();
-                ctx.restore();
 
-                if (gocQuet >= 0.35) {
-                    const rNhan = (rNgoai + rTrong) / 2;
-                    const nx = cx + dx + Math.cos(gocGiua) * rNhan;
-                    const ny = cy + dy + Math.sin(gocGiua) * rNhan;
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '700 11.5px "Segoe UI", sans-serif';
-                    ctx.fillText(Math.round((item.gia_tri / tong) * 100) + '%', nx, ny);
-                }
+                // Hiển thị phần trăm trên từng miếng bánh
+                const goc_giua = goc_bd + goc_quet / 2;
+                const tx = cx + Math.cos(goc_giua) * (ban_kinh * 0.65);
+                const ty = cy + Math.sin(goc_giua) * (ban_kinh * 0.65);
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 12px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(Math.round((gt / tong) * 100) + '%', tx, ty);
 
-                vung_tuong_tac.push({
-                    kieu: 'tron',
-                    idx: i,
-                    cx, cy, rTrong, rNgoai: rNgoai + 10,
-                    gocBd, gocKt: gocBd + gocQuet,
-                    tx: cx + Math.cos(gocGiua) * (rNgoai + 6),
-                    ty: cy + Math.sin(gocGiua) * (rNgoai + 6)
-                });
-                gocBd += gocQuet;
-            });
-
-            // Chỉ số tổng ở tâm biểu đồ Donut
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillStyle = '#1b5e20';
-            ctx.font = '700 22px "Segoe UI", sans-serif';
-            ctx.fillText(String(tong), cx, cy - 8);
-            ctx.fillStyle = '#6c757d';
-            ctx.font = '600 11.5px "Segoe UI", sans-serif';
-            ctx.fillText('Tổng hoạt động', cx, cy + 12);
-
-            const hitTron = vung_tuong_tac.find(h => h.idx === vi_tri_hover);
-            if (hitTron) {
-                const d = du_lieu_bieu_do[hitTron.idx];
-                const pct = Math.round((d.gia_tri / tong) * 100);
-                ve_tooltip(ctx, cw, ch, hitTron.tx, hitTron.ty, `${d.nhan}: ${d.gia_tri}`, `Chiếm ${pct}% tổng hoạt động`);
+                goc_bd += goc_quet;
             }
         }
     }
@@ -405,13 +283,21 @@ if (!nd_hien_tai) {
         const ds_tn = JSON.parse(localStorage.getItem('ds_tai_nguyen')) || [];
         let so_bv = 0, tong_thich = 0, so_bl = 0;
 
-        ds_bv.forEach(bv => {
-            if (bv.ma_tg === nd_goc.id) { so_bv++; tong_thich += (bv.thich || []).length; }
-            (bv.binh_luan || []).forEach(bl => {
-                if (bl.ma_tg === nd_goc.id) so_bl++;
-                (bl.phan_hoi || []).forEach(ph => { if (ph.ma_tg === nd_goc.id) so_bl++; });
-            });
-        });
+        for (let i = 0; i < ds_bv.length; i++) {
+            const bv = ds_bv[i];
+            if (bv.ma_tg === nd_goc.id) {
+                so_bv++;
+                tong_thich += (bv.thich || []).length;
+            }
+            const ds_bl = bv.binh_luan || [];
+            for (let j = 0; j < ds_bl.length; j++) {
+                if (ds_bl[j].ma_tg === nd_goc.id) so_bl++;
+                const ds_ph = ds_bl[j].phan_hoi || [];
+                for (let k = 0; k < ds_ph.length; k++) {
+                    if (ds_ph[k].ma_tg === nd_goc.id) so_bl++;
+                }
+            }
+        }
 
         const so_tn = ds_tn.filter(t => t.ma_tg === nd_goc.id).length;
         const so_luu = ds_tn.filter(t => (t.luu_boi || []).includes(nd_goc.id)).length;
@@ -424,70 +310,31 @@ if (!nd_hien_tai) {
         document.getElementById('tk_da_luu').textContent = so_luu;
         document.getElementById('tk_ban_be').textContent = so_ban;
 
-        du_lieu_bieu_do = [
-            { nhan: 'Bài viết', nhan_ngan: 'Bài viết', gia_tri: so_bv, mau: bang_mau_bd[0] },
-            { nhan: 'Lượt thích', nhan_ngan: 'Thích', gia_tri: tong_thich, mau: bang_mau_bd[1] },
-            { nhan: 'Bình luận', nhan_ngan: 'B.luận', gia_tri: so_bl, mau: bang_mau_bd[2] },
-            { nhan: 'TN chia sẻ', nhan_ngan: 'Chia sẻ', gia_tri: so_tn, mau: bang_mau_bd[3] },
-            { nhan: 'TN đã lưu', nhan_ngan: 'Đã lưu', gia_tri: so_luu, mau: bang_mau_bd[4] },
-            { nhan: 'Bạn bè', nhan_ngan: 'Bạn bè', gia_tri: so_ban, mau: bang_mau_bd[5] }
+        du_lieu_bd = [
+            { nhan: 'Bài viết', gia_tri: so_bv },
+            { nhan: 'Lượt thích', gia_tri: tong_thich },
+            { nhan: 'Bình luận', gia_tri: so_bl },
+            { nhan: 'TN chia sẻ', gia_tri: so_tn },
+            { nhan: 'TN đã lưu', gia_tri: so_luu },
+            { nhan: 'Bạn bè', gia_tri: so_ban }
         ];
 
-        const tong_hd = du_lieu_bieu_do.reduce((s, d) => s + d.gia_tri, 0);
         const o_tom_tat = document.getElementById('tom_tat_bieu_do');
         if (o_tom_tat) {
-            o_tom_tat.textContent = `Tổng tương tác & đóng góp: ${tong_hd} (di chuột vào biểu đồ để xem chi tiết)`;
+            const tong_hd = so_bv + tong_thich + so_bl + so_tn + so_luu + so_ban;
+            o_tom_tat.textContent = 'Tổng chỉ số hoạt động: ' + tong_hd;
         }
 
         const o_chu_thich = document.getElementById('chu_thich_bieu_do');
         if (o_chu_thich) {
-            o_chu_thich.innerHTML = du_lieu_bieu_do.map(d =>
-                `<span class="muc_chu_thich"><span class="cham_mau" style="background:${d.mau.chinh};"></span>${d.nhan}: <strong>${d.gia_tri}</strong></span>`
-            ).join('');
+            let html_ct = '';
+            for (let i = 0; i < du_lieu_bd.length; i++) {
+                html_ct += `<span class="muc_chu_thich"><span class="cham_mau" style="background:${mau_bd[i]};"></span>${du_lieu_bd[i].nhan}: <strong>${du_lieu_bd[i].gia_tri}</strong></span>`;
+            }
+            o_chu_thich.innerHTML = html_ct;
         }
 
         ve_bieu_do();
-    }
-
-    const canvas_bd = document.getElementById('bieu_do_hoat_dong');
-    if (canvas_bd) {
-        canvas_bd.addEventListener('mousemove', function (e) {
-            const rect = canvas_bd.getBoundingClientRect();
-            const mx = e.clientX - rect.left;
-            const my = e.clientY - rect.top;
-            let tim_thay = -1;
-
-            if (kieu_bieu_do === 'cot') {
-                const hit = vung_tuong_tac.find(v => mx >= v.x && mx <= v.x + v.w && my >= v.y && my <= v.y + v.h);
-                if (hit) tim_thay = hit.idx;
-            } else {
-                const first = vung_tuong_tac[0];
-                if (first) {
-                    const dx = mx - first.cx;
-                    const dy = my - first.cy;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist >= first.rTrong && dist <= first.rNgoai) {
-                        let angle = Math.atan2(dy, dx);
-                        if (angle < -Math.PI / 2) angle += Math.PI * 2;
-                        const hit = vung_tuong_tac.find(v => angle >= v.gocBd && angle <= v.gocKt);
-                        if (hit) tim_thay = hit.idx;
-                    }
-                }
-            }
-            if (tim_thay !== vi_tri_hover) {
-                vi_tri_hover = tim_thay;
-                canvas_bd.style.cursor = tim_thay >= 0 ? 'pointer' : 'default';
-                ve_bieu_do();
-            }
-        });
-
-        canvas_bd.addEventListener('mouseleave', function () {
-            if (vi_tri_hover !== -1) {
-                vi_tri_hover = -1;
-                canvas_bd.style.cursor = 'default';
-                ve_bieu_do();
-            }
-        });
     }
 
     const btn_bd_cot = document.getElementById('btn_bd_cot');
@@ -495,21 +342,17 @@ if (!nd_hien_tai) {
     if (btn_bd_cot && btn_bd_tron) {
         btn_bd_cot.onclick = function () {
             kieu_bieu_do = 'cot';
-            vi_tri_hover = -1;
             btn_bd_cot.classList.add('dang_chon');
             btn_bd_tron.classList.remove('dang_chon');
             ve_bieu_do();
         };
         btn_bd_tron.onclick = function () {
             kieu_bieu_do = 'tron';
-            vi_tri_hover = -1;
             btn_bd_tron.classList.add('dang_chon');
             btn_bd_cot.classList.remove('dang_chon');
             ve_bieu_do();
         };
     }
-
-    window.addEventListener('resize', ve_bieu_do);
 
     hien_thi_thong_bao();
     hien_thi_ket_ban();
