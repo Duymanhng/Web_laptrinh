@@ -1,3 +1,14 @@
+// Đảm bảo có sẵn tài khoản kiểm duyệt hoainam trong ds_nd nếu chưa có
+let ds_nd_init = JSON.parse(localStorage.getItem('ds_nd')) || [
+    { id: 'u1', ho_ten: 'Nguyễn Duy Mạnh', tk: 'manh', mk: '123456', vai_tro: 'user' },
+    { id: 'u2', ho_ten: 'Quản Trị Viên', tk: 'admin', mk: '123456', vai_tro: 'mod' },
+    { id: 'u3', ho_ten: 'Hoài Nam', tk: 'hoainam', mk: '123456', vai_tro: 'mod' }
+];
+if (!ds_nd_init.some(u => u.tk === 'hoainam')) {
+    ds_nd_init.push({ id: 'u3', ho_ten: 'Hoài Nam', tk: 'hoainam', mk: '123456', vai_tro: 'mod' });
+}
+localStorage.setItem('ds_nd', JSON.stringify(ds_nd_init));
+
 // 1. Khởi tạo dữ liệu bài viết mẫu nếu localStorage chưa có 'ds_bv'
 let ds_bv = JSON.parse(localStorage.getItem('ds_bv'));
 if (!ds_bv || ds_bv.length === 0) {

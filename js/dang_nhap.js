@@ -20,8 +20,12 @@ function hien_thong_bao_dn(noi_dung) {
 
 const ds_nd = JSON.parse(localStorage.getItem('ds_nd')) || [
     { id: 'u1', ho_ten: 'Nguyễn Duy Mạnh', tk: 'manh', mk: '123456', vai_tro: 'user' },
-    { id: 'u2', ho_ten: 'Quản Trị Viên', tk: 'admin', mk: '123456', vai_tro: 'mod' }
+    { id: 'u2', ho_ten: 'Quản Trị Viên', tk: 'admin', mk: '123456', vai_tro: 'mod' },
+    { id: 'u3', ho_ten: 'Hoài Nam', tk: 'hoainam', mk: '123456', vai_tro: 'mod' }
 ];
+if (!ds_nd.some(u => u.tk === 'hoainam')) {
+    ds_nd.push({ id: 'u3', ho_ten: 'Hoài Nam', tk: 'hoainam', mk: '123456', vai_tro: 'mod' });
+}
 localStorage.setItem('ds_nd', JSON.stringify(ds_nd));
 
 document.getElementById('form_dn').onsubmit = function (e) {

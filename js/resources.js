@@ -40,6 +40,32 @@ if (!ds_tai_nguyen || ds_tai_nguyen.length === 0) {
             ma_tg: 'u2',
             ten_tg: 'Quản Trị Viên',
             luu_boi: []
+        },
+        {
+            id: 'tn4',
+            tieu_de: 'Hình ảnh minh họa không gian Code & Chia bố cục Web (Mẫu)',
+            mon_hoc: 'HTML & CSS',
+            pham_vi: 'cong_khai',
+            loai: 'anh',
+            mo_ta: 'Tài liệu dạng hình ảnh mẫu — nhấn trực tiếp vào ảnh hoặc nút Xem để phóng to và mở tab mới.',
+            link: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=75',
+            link_media: '',
+            ma_tg: 'u3',
+            ten_tg: 'Hoài Nam',
+            luu_boi: []
+        },
+        {
+            id: 'tn5',
+            tieu_de: 'Video minh họa phát trực tiếp MP4 trên trình duyệt (Mẫu)',
+            mon_hoc: 'Lập trình mạng',
+            pham_vi: 'cong_khai',
+            loai: 'video',
+            mo_ta: 'Tài liệu dạng video MP4 mẫu — phát trực tiếp bằng thẻ <video> HTML5 ngay trên trang và trong hộp thoại xem.',
+            link: 'https://www.w3schools.com/html/mov_bbb.mp4',
+            link_media: '',
+            ma_tg: 'u3',
+            ten_tg: 'Hoài Nam',
+            luu_boi: []
         }
     ];
     localStorage.setItem('ds_tai_nguyen', JSON.stringify(ds_tai_nguyen));
