@@ -49,7 +49,7 @@
         <section class="the_khoi hang_ngang">
             <div>
                 <h1>Kho Tài nguyên học tập</h1>
-                <p>Tìm kiếm, lọc theo môn học, lưu và chia sẻ tài liệu học tập.</p>
+                <p>Tìm kiếm, lọc theo môn học, lưu và chia sẻ tài liệu, ảnh, video học tập.</p>
             </div>
             <div>
                 <button type="button" id="btn_mo_form_tn" class="nut nut_chinh quyen_tv an">+ Chia sẻ tài liệu mới</button>
@@ -75,17 +75,32 @@
                         <option value="Cơ sở dữ liệu">
                     </datalist>
                 </div>
-                <div class="nhom_nhap">
-                    <label for="tn_pham_vi">Phạm vi chia sẻ</label>
-                    <select id="tn_pham_vi">
-                        <option value="cong_khai">Công khai (Tất cả mọi người)</option>
-                        <option value="ban_be">Chỉ bạn bè</option>
-                        <option value="rieng_tu">Riêng tư (Chỉ mình tôi)</option>
-                    </select>
+                <div class="hang_ngang">
+                    <div class="nhom_nhap" style="flex: 1; min-width: 180px;">
+                        <label for="tn_pham_vi">Phạm vi chia sẻ</label>
+                        <select id="tn_pham_vi">
+                            <option value="cong_khai">Công khai (Tất cả mọi người)</option>
+                            <option value="ban_be">Chỉ bạn bè</option>
+                            <option value="rieng_tu">Riêng tư (Chỉ mình tôi)</option>
+                        </select>
+                    </div>
+                    <div class="nhom_nhap" style="flex: 1; min-width: 180px;">
+                        <label for="tn_loai">Loại tài liệu chính</label>
+                        <select id="tn_loai">
+                            <option value="tu_dong">Tự nhận diện theo đường dẫn</option>
+                            <option value="tai_lieu">Trang web / Tài liệu PDF</option>
+                            <option value="anh">Hình ảnh minh họa</option>
+                            <option value="video">Video bài giảng (MP4 / YouTube)</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="nhom_nhap">
-                    <label for="tn_link">Đường dẫn tải / xem tài liệu (URL)</label>
-                    <input type="url" id="tn_link" class="o_nhap" required placeholder="https://...">
+                    <label for="tn_link">Đường dẫn tài liệu / ảnh / video (URL)</label>
+                    <input type="url" id="tn_link" class="o_nhap" required placeholder="https://... (link tài liệu, link ảnh .jpg/.png hoặc video .mp4/YouTube)">
+                </div>
+                <div class="nhom_nhap">
+                    <label for="tn_media">Link ảnh / video đính kèm thêm (tùy chọn)</label>
+                    <input type="url" id="tn_media" class="o_nhap" placeholder="Dán thêm link ảnh hoặc video minh họa nếu có...">
                 </div>
                 <div class="nhom_nhap">
                     <label for="tn_mo_ta">Mô tả ngắn</label>
@@ -110,8 +125,8 @@
                     <select id="loc_mon_hoc">
                         <option value="all">Tất cả môn học</option>
                         <option value="Lập trình mạng">Lập trình mạng</option>
-                        <option value="HTML & CSS">HTML & CSS</option>
-                        <option value="JavaScript & DOM">JavaScript & DOM</option>
+                        <option value="HTML & CSS">HTML &amp; CSS</option>
+                        <option value="JavaScript & DOM">JavaScript &amp; DOM</option>
                         <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
                     </select>
                 </div>
@@ -133,6 +148,12 @@
                     </select>
                 </div>
             </div>
+            <div class="quyen_tv an" style="margin-top: 10px;">
+                <label style="cursor: pointer; font-weight: 600; font-size: 0.92rem;">
+                    <input type="checkbox" id="loc_da_luu" style="margin-right: 6px;">
+                    Chỉ hiển thị tài liệu tôi đã lưu
+                </label>
+            </div>
         </section>
 
         <!-- Danh sách tài nguyên -->
@@ -144,7 +165,7 @@
     <!-- Phần chân trang dùng chung -->
     <footer id="chan_trang">
         <div class="khung_giua hang_ngang">
-            <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
+            <p>Hệ thống Chia sẻ Học liệu &amp; Thảo luận</p>
         </div>
     </footer>
 

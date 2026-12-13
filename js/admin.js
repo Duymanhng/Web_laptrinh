@@ -5,10 +5,10 @@ if (!nd_hien_tai || nd_hien_tai.vai_tro !== 'mod') {
     function tranh_xss_admin(chuoi) {
         if (!chuoi) return '';
         return String(chuoi)
-            .replace(/&/g, '&')
-            .replace(/</g, '<')
-            .replace(/>/g, '>')
-            .replace(/"/g, '"');
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
     }
 
     // Ô thông báo nổi thay cho alert() mặc định
@@ -89,18 +89,29 @@ if (!nd_hien_tai || nd_hien_tai.vai_tro !== 'mod') {
         if (ds_bao_cao.length === 0) {
             bang_bc.innerHTML = '<tr><td colspan="5">Chưa có báo cáo vi phạm nào.</td></tr>';
         } else {
-            bang_bc.innerHTML = ds_bao_cao.map(bc => `
+            bang_bc.innerHTML = ds_bao_cao.map(bc => {
+                let link_xem = 'resources.html';
+                if (bc.loai === 'bai_viet') {
+                    link_xem = `chitiet_bv.html?id=${encodeURIComponent(bc.id_doi_tuong)}`;
+                } else {
+                    const tn_tim = ds_tai_nguyen.find(t => t.id === bc.id_doi_tuong);
+                    if (tn_tim && tn_tim.link) link_xem = tn_tim.link;
+                }
+                const la_link_ngoai = bc.loai !== 'bai_viet' && link_xem !== 'resources.html';
+                return `
                 <tr>
                     <td>${bc.loai === 'bai_viet' ? 'Bài viết' : 'Tài nguyên'}</td>
                     <td>${tranh_xss_admin(bc.tieu_de_doi_tuong)}</td>
                     <td>${tranh_xss_admin(bc.nguoi_bao_cao)}</td>
                     <td>${tranh_xss_admin(bc.ly_do)}</td>
                     <td>
+                        <a href="${tranh_xss_admin(link_xem)}" ${la_link_ngoai ? 'target="_blank" rel="noopener noreferrer"' : ''} class="nut nut_phu">Xem</a>
                         <button type="button" class="nut nut_phu" onclick="bo_qua_bao_cao('${bc.id}')">Bỏ qua</button>
                         <button type="button" class="nut nut_chon_do" onclick="xoa_noi_dung_bao_cao('${bc.id}')">Xóa nội dung</button>
                     </td>
                 </tr>
-            `).join('');
+            `;
+            }).join('');
         }
 
         // 4. Hiển thị bảng bài thảo luận
@@ -147,7 +158,7 @@ if (!nd_hien_tai || nd_hien_tai.vai_tro !== 'mod') {
                 <tr>
                     <td>${tranh_xss_admin(nd.ho_ten)}</td>
                     <td>${tranh_xss_admin(nd.tk || nd.username || '')}</td>
-                    <td>${nd.vai_tro === 'mod' ? 'Kiểm duyệt (mod)' : 'Thành viên (user)'}</td>
+                    <td>${nd.vai_tro === 'mod' ? 'Kiểm duyệt viên' : 'Thành viên'}</td>
                     <td>
                         ${la_chinh_minh
                             ? '<span style="color:#6c757d;">Đang đăng nhập</span>'

@@ -1,5 +1,43 @@
+// Đảm bảo có sẵn tài khoản kiểm duyệt hoainam trong ds_nd nếu chưa có
+let ds_nd_init = JSON.parse(localStorage.getItem('ds_nd')) || [
+    { id: 'u1', ho_ten: 'Nguyễn Duy Mạnh', tk: 'manh', mk: '123456', vai_tro: 'user' },
+    { id: 'u2', ho_ten: 'Quản Trị Viên', tk: 'admin', mk: '123456', vai_tro: 'mod' },
+    { id: 'u3', ho_ten: 'Hoài Nam', tk: 'hoainam', mk: '123456', vai_tro: 'mod' }
+];
+if (!ds_nd_init.some(u => u.tk === 'hoainam')) {
+    ds_nd_init.push({ id: 'u3', ho_ten: 'Hoài Nam', tk: 'hoainam', mk: '123456', vai_tro: 'mod' });
+}
+localStorage.setItem('ds_nd', JSON.stringify(ds_nd_init));
+
 // 1. Khởi tạo dữ liệu bài viết mẫu nếu localStorage chưa có 'ds_bv'
 let ds_bv = JSON.parse(localStorage.getItem('ds_bv'));
+const bv_mau_nam = [
+    {
+        id: 'bv3',
+        ma_tg: 'u3',
+        ten_tg: 'Hoài Nam',
+        tieu_de: 'Chia sẻ hình ảnh mẫu bố cục Grid & Flexbox cho trang Web',
+        noi_dung: 'Bài viết mẫu do tài khoản kiểm duyệt Hoài Nam đăng kèm hình ảnh minh họa code giao diện để kiểm thử hiển thị ảnh trên bảng tin và trang chi tiết.',
+        pham_vi: 'public',
+        link_media: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=70',
+        thich: [],
+        khong_thich: [],
+        binh_luan: []
+    },
+    {
+        id: 'bv4',
+        ma_tg: 'u3',
+        ten_tg: 'Hoài Nam',
+        tieu_de: 'Video MP4 mẫu kiểm thử phát trực tiếp trên bài thảo luận',
+        noi_dung: 'Video MP4 mẫu do tài khoản kiểm duyệt Hoài Nam đăng để kiểm thử trình phát video HTML5 ngay trên bài thảo luận.',
+        pham_vi: 'public',
+        link_media: 'https://www.w3schools.com/html/mov_bbb.mp4',
+        thich: [],
+        khong_thich: [],
+        binh_luan: []
+    }
+];
+
 if (!ds_bv || ds_bv.length === 0) {
     ds_bv = [
         {
@@ -19,15 +57,23 @@ if (!ds_bv || ds_bv.length === 0) {
             ma_tg: 'u1',
             ten_tg: 'Nguyễn Duy Mạnh',
             tieu_de: '[Bạn bè] Lịch họp nhóm rà soát giao diện & localStorage',
-            noi_dung: 'Bài viết này để ở chế độ Bạn bè (friends). Chỉ những tài khoản đã kết bạn với tác giả mới có thể xem được trên bảng tin.',
+            noi_dung: 'Bài viết này để ở chế độ Bạn bè. Chỉ những tài khoản đã kết bạn với tác giả mới có thể xem được trên bảng tin.',
             pham_vi: 'friends',
             link_media: '',
             thich: [],
             khong_thich: [],
             binh_luan: []
-        }
+        },
+        ...bv_mau_nam
     ];
     localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+    localStorage.setItem('da_seed_bv_nam_v1', '1');
+} else if (!localStorage.getItem('da_seed_bv_nam_v1')) {
+    bv_mau_nam.forEach(mau => {
+        if (!ds_bv.some(b => b.id === mau.id)) ds_bv.push(mau);
+    });
+    localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
+    localStorage.setItem('da_seed_bv_nam_v1', '1');
 }
 
 const nhan_pham_vi = {
@@ -39,10 +85,10 @@ const nhan_pham_vi = {
 function tranh_xss(chuoi) {
     if (!chuoi) return '';
     return String(chuoi)
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 }
 
 // Ô thông báo nổi thay cho alert() mặc định
@@ -161,9 +207,16 @@ function hien_thi_ds_bai_viet() {
 
                 <p style="font-size: 0.9rem; color: #6c757d; margin-bottom: 10px;">
                     Đăng bởi: <strong>${tranh_xss(ten_tg)}</strong>
+                    ${bv.link_media ? ' · <span style="color:#1971c2; font-weight:600;">[Đính kèm ảnh/video]</span>' : ''}
                 </p>
 
-                <p style="margin-bottom: 14px;">${tranh_xss(bv.noi_dung)}</p>
+                <p style="margin-bottom: 12px;">${tranh_xss(bv.noi_dung)}</p>
+
+                ${bv.link_media ? (
+                    bv.link_media.match(/\.(mp4|webm|ogg)(\?.*)?$/i)
+                        ? `<div style="margin-bottom: 12px;"><video src="${tranh_xss(bv.link_media)}" controls style="max-width: 100%; max-height: 260px; border-radius: 6px; background: #000;"></video></div>`
+                        : `<div style="margin-bottom: 12px;"><img src="${tranh_xss(bv.link_media)}" alt="${tranh_xss(bv.tieu_de)}" style="max-width: 100%; max-height: 260px; border-radius: 6px; object-fit: cover;"></div>`
+                ) : ''}
 
                 <div class="hang_ngang" style="border-top: 1px solid #dee2e6; padding-top: 10px;">
                     <span style="font-size: 0.9rem; color: #495057;">
