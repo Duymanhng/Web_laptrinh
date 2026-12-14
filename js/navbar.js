@@ -175,3 +175,14 @@ window.mo_khung_xac_nhan = function (tieu_de, noi_dung, ham_dong_y) {
         if (typeof ham_dong_y === 'function') ham_dong_y();
     };
 };
+document.addEventListener('DOMContentLoaded', function () {
+    const ten_trang = window.location.pathname.split('/').pop() || 'index.html';
+    const cac_link = document.querySelectorAll('#menu_chinh > a');
+
+    cac_link.forEach(function (link) {
+        const href = link.getAttribute('href');
+        if (href === ten_trang || (ten_trang === 'chitiet_bv.html' && href === 'index.html')) {
+            link.classList.add('dang_chon');
+        }
+    });
+});
