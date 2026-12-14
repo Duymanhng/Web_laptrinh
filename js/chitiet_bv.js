@@ -15,7 +15,7 @@ let ds_bv = JSON.parse(localStorage.getItem('ds_bv')) || [
 localStorage.setItem('ds_bv', JSON.stringify(ds_bv));
 
 const tham_so_url = new URLSearchParams(window.location.search);
-let id_bv_ht = tham_so_url.get('id') || (ds_bv[0] ? ds_bv[0].id : '');
+let id_bv_ht = tham_so_url.get('id') || localStorage.getItem('id_bv_xem') || (ds_bv[0] ? ds_bv[0].id : '');
 const nhan_pham_vi = { public: 'Công khai', friends: 'Bạn bè', only_me: 'Chỉ mình tôi' };
 let che_do_sua = false;
 
@@ -27,10 +27,10 @@ function lay_ten_tg(ma_tg, ten_mac_dinh) {
 
 function tranh_xss_ct(chuoi) {
     return String(chuoi || '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 }
 
 function luu_ds_bv() {
@@ -180,12 +180,15 @@ function xu_ly_tuong_tac(loai) {
 document.getElementById('btn_like').onclick = () => xu_ly_tuong_tac('thich');
 document.getElementById('btn_dislike').onclick = () => xu_ly_tuong_tac('khong_thich');
 
-document.getElementById('btn_mo_form_bv').onclick = () => {
+function mo_form_tao_moi() {
     che_do_sua = false;
     document.getElementById('tieu_de_form_bv').textContent = 'Đăng bài thảo luận mới';
     document.getElementById('form_bv').reset();
     document.getElementById('khung_form_bv').classList.remove('an');
-};
+    document.getElementById('td_bv').focus();
+}
+
+document.getElementById('btn_mo_form_bv').onclick = mo_form_tao_moi;
 
 document.getElementById('btn_sua_bv').onclick = () => {
     const bv = ds_bv.find(item => item.id === id_bv_ht);
@@ -201,6 +204,9 @@ document.getElementById('btn_sua_bv').onclick = () => {
 
 document.getElementById('btn_huy_bv').onclick = () => {
     document.getElementById('khung_form_bv').classList.add('an');
+    if (tham_so_url.get('tao_moi') === '1' && id_bv_ht) {
+        history.replaceState(null, '', 'chitiet_bv.html?id=' + encodeURIComponent(id_bv_ht));
+    }
 };
 
 document.getElementById('form_bv').onsubmit = function (e) {
@@ -233,6 +239,8 @@ document.getElementById('form_bv').onsubmit = function (e) {
     }
 
     luu_ds_bv();
+    localStorage.setItem('id_bv_xem', id_bv_ht);
+    history.replaceState(null, '', 'chitiet_bv.html?id=' + encodeURIComponent(id_bv_ht));
     document.getElementById('khung_form_bv').classList.add('an');
     hien_thi_bai_viet();
 };
@@ -379,3 +387,10 @@ function xoa_phan_hoi(id_bl, id_ph) {
 }
 
 hien_thi_bai_viet();
+if (tham_so_url.get('tao_moi') === '1') {
+    if (nd_hien_tai) {
+        mo_form_tao_moi();
+    } else {
+        hien_thong_bao_ct('Vui lòng đăng nhập để viết bài thảo luận mới!', true);
+    }
+}
