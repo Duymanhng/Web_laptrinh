@@ -7,74 +7,60 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Phần đầu trang & Thanh điều hướng -->
     <header id="dau_trang">
         <div class="khung_giua hang_ngang">
             <a href="index.html" id="logo">StudyHub</a>
-            
+
             <nav id="menu_chinh">
                 <a href="index.html">Thảo luận</a>
                 <a href="resources.html">Tài nguyên</a>
                 <a href="dashboard.html">Thống kê</a>
-                <a href="admin.html" class="quyen_mod an">Kiểm duyệt</a>
+                <a href="admin.html">Kiểm duyệt</a>
 
-                <!-- Cụm nút 3 gạch ngang mở menu tài khoản -->
                 <div class="hop_menu_taikhoan">
-                    <button type="button" id="btn_menu_3gach" class="nut_3gach" title="Tài khoản">
-                        ☰
-                    </button>
+                    <button type="button" id="btn_menu_3gach" class="nut_3gach" title="Tài khoản">☰</button>
 
-                    <div id="bang_menu_taikhoan" class="bang_tha_xuong an">
-                        <!-- Hiển thị tên người dùng nếu đã đăng nhập -->
-                        <div id="ten_nd" class="muc_ten_nd quyen_tv an"></div>
-                        <hr class="duong_chia quyen_tv an">
-
-                        <!-- Các mục điều hướng -->
-                        <a href="profile.html" class="muc_menu quyen_tv an">Hồ sơ cá nhân</a>
-                        <a href="dangnhap.html" class="muc_menu quyen_khach">Đăng nhập</a>
-                        <a href="dangki.html" class="muc_menu quyen_khach">Đăng ký</a>
-
-                        <!-- Đường kẻ phân cách và nút Đăng xuất ở dưới cùng -->
-                        <hr class="duong_chia quyen_tv an">
-                        <button type="button" id="btn_dx" class="muc_menu muc_dang_xuat quyen_tv an">Đăng xuất</button>
+                    <div id="bang_menu_taikhoan" class="bang_tha_xuong">
+                        <a href="profile.html" class="muc_menu">Hồ sơ cá nhân</a>
+                        <a href="dangnhap.html" class="muc_menu">Đăng nhập</a>
+                        <a href="dangki.html" class="muc_menu">Đăng ký</a>
+                        <hr class="duong_chia">
+                        <button type="button" id="btn_dx" class="muc_menu muc_dang_xuat">Đăng xuất</button>
                     </div>
                 </div>
             </nav>
         </div>
     </header>
 
-    <!-- Phần nội dung chính -->
     <main id="noi_dung_chinh" class="khung_giua">
-        <!-- Khối giới thiệu & nút viết bài mới -->
         <section class="the_khoi hang_ngang">
             <div>
-                <h1><strong>Cộng đồng Chia sẻ Học liệu & Thảo luận StudyHub</strong></h1>
+                <h1>Cộng đồng Chia sẻ Học liệu & Thảo luận StudyHub</h1>
                 <p>Đặt câu hỏi, trao đổi bài tập và chia sẻ tài liệu học tập cùng mọi người.</p>
             </div>
             <div>
-                <a href="chitiet_bv.html?tao_moi=1" class="nut nut_chinh quyen_tv an">+ Viết bài thảo luận mới</a>
-                <a href="dangnhap.html" class="nut nut_chinh quyen_khach">Đăng nhập để tham gia</a>
+                <a href="chitiet_bv.html" class="nut nut_chinh">+ Viết bài thảo luận mới</a>
+                <a href="dangnhap.html" class="nut nut_chinh">Đăng nhập để tham gia</a>
             </div>
         </section>
 
-        <!-- Khối tìm kiếm, lọc theo phạm vi & sắp xếp thảo luận -->
         <section class="the_khoi">
-            <div class="hang_ngang" style="flex-wrap: wrap;">
-                <div style="flex: 2; min-width: 220px;">
-                    <label for="tim_kiem_bv" style="display:block; font-weight:600; margin-bottom:4px;">Tìm kiếm bài thảo luận</label>
+            <div class="hang_ngang">
+                <div>
+                    <label for="tim_kiem_bv">Tìm kiếm bài thảo luận</label>
                     <input type="text" id="tim_kiem_bv" class="o_nhap" placeholder="Nhập tiêu đề bài viết cần tìm...">
                 </div>
-                <div style="flex: 1; min-width: 170px;">
-                    <label for="loc_pham_vi" style="display:block; font-weight:600; margin-bottom:4px;">Phạm vi hiển thị</label>
+                <div>
+                    <label for="loc_pham_vi">Phạm vi hiển thị</label>
                     <select id="loc_pham_vi">
                         <option value="all">Tất cả bài có thể xem</option>
                         <option value="public">Công khai</option>
                         <option value="friends">Bạn bè</option>
-                        <option value="only_me" class="quyen_tv an">Chỉ mình tôi</option>
+                        <option value="only_me">Chỉ mình tôi</option>
                     </select>
                 </div>
-                <div style="flex: 1; min-width: 190px;">
-                    <label for="sap_xep_bv" style="display:block; font-weight:600; margin-bottom:4px;">Sắp xếp thảo luận</label>
+                <div>
+                    <label for="sap_xep_bv">Sắp xếp thảo luận</label>
                     <select id="sap_xep_bv">
                         <option value="moi_nhat">Mới nhất</option>
                         <option value="diem_cao">Điểm cao nhất</option>
@@ -84,20 +70,20 @@
             </div>
         </section>
 
-        <!-- Danh sách các bài thảo luận -->
         <section id="ds_bai_viet">
-            <!-- Render bằng js/index.js -->
+            <article class="the_khoi">
+                <h2><a href="chitiet_bv.html">Tiêu đề bài viết mẫu 1</a></h2>
+                <p>Tác giả: Nguyễn Duy Mạnh · Công khai</p>
+                <p>Nội dung tóm tắt của bài thảo luận để xem trước bố cục HTML và CSS...</p>
+                <a href="chitiet_bv.html" class="nut">Xem chi tiết</a>
+            </article>
         </section>
     </main>
 
-    <!-- Phần chân trang -->
     <footer id="chan_trang">
         <div class="khung_giua hang_ngang">
-            <p>Hệ thống Chia sẻ Học liệu &amp; Thảo luận</p>
+            <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
         </div>
     </footer>
-
-
-
 </body>
 </html>
