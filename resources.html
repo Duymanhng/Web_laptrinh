@@ -57,62 +57,6 @@
             </div>
         </section>
 
-        <!-- Form chia sẻ tài liệu mới (ẩn mặc định, chỉ thành viên mới mở được) -->
-        <section id="khung_form_tn" class="the_khoi an">
-            <h2 style="margin-bottom: 12px;">Chia sẻ tài liệu học tập mới</h2>
-            <form id="form_tn">
-                <div class="nhom_nhap">
-                    <label for="tn_tieu_de">Tiêu đề tài liệu</label>
-                    <input type="text" id="tn_tieu_de" class="o_nhap" required placeholder="VD: Slide HTML5 & Form cơ bản">
-                </div>
-                <div class="nhom_nhap">
-                    <label for="tn_mon_hoc">Môn học / Chủ đề (chọn gợi ý hoặc nhập mới)</label>
-                    <input type="text" id="tn_mon_hoc" class="o_nhap" list="goi_y_mon_hoc" required placeholder="Chọn môn học có sẵn hoặc gõ chủ đề mới...">
-                    <datalist id="goi_y_mon_hoc">
-                        <option value="Lập trình mạng">
-                        <option value="HTML & CSS">
-                        <option value="JavaScript & DOM">
-                        <option value="Cơ sở dữ liệu">
-                    </datalist>
-                </div>
-                <div class="hang_ngang">
-                    <div class="nhom_nhap" style="flex: 1; min-width: 180px;">
-                        <label for="tn_pham_vi">Phạm vi chia sẻ</label>
-                        <select id="tn_pham_vi">
-                            <option value="cong_khai">Công khai (Tất cả mọi người)</option>
-                            <option value="ban_be">Chỉ bạn bè</option>
-                            <option value="rieng_tu">Riêng tư (Chỉ mình tôi)</option>
-                        </select>
-                    </div>
-                    <div class="nhom_nhap" style="flex: 1; min-width: 180px;">
-                        <label for="tn_loai">Loại tài liệu chính</label>
-                        <select id="tn_loai">
-                            <option value="tu_dong">Tự nhận diện theo đường dẫn</option>
-                            <option value="tai_lieu">Trang web / Tài liệu PDF</option>
-                            <option value="anh">Hình ảnh minh họa</option>
-                            <option value="video">Video bài giảng (MP4 / YouTube)</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="nhom_nhap">
-                    <label for="tn_link">Đường dẫn tài liệu / ảnh / video (URL)</label>
-                    <input type="url" id="tn_link" class="o_nhap" required placeholder="https://... (link tài liệu, link ảnh .jpg/.png hoặc video .mp4/YouTube)">
-                </div>
-                <div class="nhom_nhap">
-                    <label for="tn_media">Link ảnh / video đính kèm thêm (tùy chọn)</label>
-                    <input type="url" id="tn_media" class="o_nhap" placeholder="Dán thêm link ảnh hoặc video minh họa nếu có...">
-                </div>
-                <div class="nhom_nhap">
-                    <label for="tn_mo_ta">Mô tả ngắn</label>
-                    <textarea id="tn_mo_ta" rows="3" required placeholder="Tóm tắt nội dung tài liệu..."></textarea>
-                </div>
-                <div class="hang_ngang">
-                    <button type="submit" class="nut nut_chinh">Đăng tài liệu</button>
-                    <button type="button" id="btn_huy_tn" class="nut nut_phu">Hủy bỏ</button>
-                </div>
-            </form>
-        </section>
-
         <!-- Bộ lọc tìm kiếm, môn học, phạm vi & sắp xếp -->
         <section class="the_khoi">
             <div class="hang_ngang">
