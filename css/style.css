@@ -18,3 +18,58 @@
     padding: 0;
 }
 
+/* admin*/
+.an {
+    display: none !important;
+}
+
+.khung_cuon_bang {
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--mau-trang);
+}
+
+th,
+td {
+    padding: 10px 12px;
+    border: 1px solid var(--mau-vien);
+    text-align: left;
+}
+
+th {
+    background: var(--mau-xanh-nhat);
+}
+
+/* Nut bam*/
+.nut {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid var(--mau-vien);
+    border-radius: 6px;
+    background: var(--mau-trang);
+    color: var(--mau-chu);
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nut_chinh {
+    background: var(--mau-chinh);
+    border-color: var(--mau-chinh);
+    color: var(--mau-trang);
+}
+
+.nut_do {
+    background: var(--mau-do);
+    border-color: var(--mau-do);
+    color: var(--mau-trang);
+}
+
+.nut_do:hover {
+    background: var(--mau-do-dam);
+}
