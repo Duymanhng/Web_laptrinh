@@ -83,6 +83,8 @@ function khoiTaoHeader(ndHienTai) {
 }
 
 
+
+
 function capNhatThongKe(dsNd, dsBv, dsTn, dsBc) {
     document.getElementById('tk_tong_nd').textContent = dsNd.length;
     document.getElementById('tk_tong_bv').textContent = dsBv.length;
@@ -265,15 +267,149 @@ document.addEventListener('DOMContentLoaded', function () {
 
     khoiTaoHeader(ndHienTai);
 
-    const thongBaoQuyen = document.getElementById('thong_bao_quyen');
     const khungQuanTri = document.getElementById('khung_quan_tri');
-
-    if (!ndHienTai || ndHienTai.vai_tro !== 'mod') {
-        if (thongBaoQuyen) thongBaoQuyen.classList.remove('an');
-        if (khungQuanTri) khungQuanTri.classList.add('an');
+    if (khungQuanTri) {
+        const thongBaoQuyen = document.getElementById('thong_bao_quyen');
+        if (!ndHienTai || ndHienTai.vai_tro !== 'mod') {
+            if (thongBaoQuyen) thongBaoQuyen.classList.remove('an');
+            khungQuanTri.classList.add('an');
+            return;
+        }
+        renderTatCa(ndHienTai);
+        ganSuKienBang(ndHienTai);
         return;
     }
 
-    renderTatCa(ndHienTai);
-    ganSuKienBang(ndHienTai);
+    if (document.getElementById('form_ho_so')) {
+        khoiTaoProfile(ndHienTai);
+    }
 });
+
+
+
+function layChuCaiDau(hoTen) {
+    const tu = String(hoTen || 'U').trim().split(/\s+/);
+    return tu[tu.length - 1].charAt(0).toUpperCase();
+}
+
+function tenVaiTro(vaiTro) {
+    return vaiTro === 'mod' ? 'Quản trị viên' : 'Thành viên';
+}
+
+function khoiTaoProfile(phien) {
+    if (!phien) {
+        alert('Vui lòng đăng nhập để xem hồ sơ cá nhân!');
+        window.location.href = 'dangnhap.html';
+        return;
+    }
+
+    let dsNd = docDuLieu('ds_nd');
+    let idxHienTai = dsNd.findIndex(nd => nd.id === phien.id || nd.tk === phien.tk);
+    if (idxHienTai === -1) {
+        dsNd.push({ ...phien, gioi_thieu: phien.gioi_thieu || '', ban_be: phien.ban_be || [] });
+        idxHienTai = dsNd.length - 1;
+        luuDuLieu('ds_nd', dsNd);
+    }
+
+    function dongBoPhien() {
+        const banThan = dsNd[idxHienTai];
+        luuDuLieu('nd_hien_tai', banThan);
+        khoiTaoHeader(banThan);
+    }
+
+    function renderTomTatVaForm() {
+        const banThan = dsNd[idxHienTai];
+        const dsBan = Array.isArray(banThan.ban_be) ? banThan.ban_be : [];
+
+        document.getElementById('avatar_chu_cai').textContent = layChuCaiDau(banThan.ho_ten);
+        document.getElementById('hs_hien_ten').textContent = banThan.ho_ten;
+        document.getElementById('hs_hien_tk').textContent = `@${banThan.tk} · ${tenVaiTro(banThan.vai_tro)}`;
+        document.getElementById('hs_hien_gioi_thieu').textContent = banThan.gioi_thieu || 'Chưa có giới thiệu.';
+        document.getElementById('so_ban_be').textContent = dsBan.length;
+
+        document.getElementById('hs_tk').value = banThan.tk;
+        document.getElementById('hs_ho_ten').value = banThan.ho_ten || '';
+        document.getElementById('hs_gioi_thieu').value = banThan.gioi_thieu || '';
+    }
+
+    function renderDanhSachKetBan() {
+        const banThan = dsNd[idxHienTai];
+        const dsBan = Array.isArray(banThan.ban_be) ? banThan.ban_be : [];
+        const tuKhoa = document.getElementById('tim_kiem_ban').value.trim().toLowerCase();
+        const ul = document.getElementById('ds_ket_ban');
+
+        const danhSach = dsNd.filter(nd => {
+            if (nd.id === banThan.id) return false;
+            if (!tuKhoa) return true;
+            return nd.ho_ten.toLowerCase().includes(tuKhoa) || nd.tk.toLowerCase().includes(tuKhoa);
+        });
+
+        if (danhSach.length === 0) {
+            ul.innerHTML = '<li class="chu_phu">Không tìm thấy thành viên phù hợp.</li>';
+            return;
+        }
+
+        ul.innerHTML = danhSach.map(nd => {
+            const daKetBan = dsBan.includes(nd.id);
+            const gioiThieu = nd.gioi_thieu ? `<div class="chu_phu">${escapeHTML(nd.gioi_thieu)}</div>` : '';
+            return `
+                <li class="dong_thanh_vien">
+                    <div>
+                        <strong>${escapeHTML(nd.ho_ten)}</strong>
+                        <span class="chu_phu">@${escapeHTML(nd.tk)}</span>
+                        ${daKetBan ? '<span class="nhan_ban_be">Bạn bè</span>' : ''}
+                        ${gioiThieu}
+                    </div>
+                    <button type="button" class="nut ${daKetBan ? 'nut_do' : 'nut_chinh'}" data-id="${escapeHTML(nd.id)}">
+                        ${daKetBan ? 'Hủy kết bạn' : 'Kết bạn'}
+                    </button>
+                </li>
+            `;
+        }).join('');
+    }
+
+    document.getElementById('form_ho_so').onsubmit = function (e) {
+        e.preventDefault();
+        const hoTenMoi = document.getElementById('hs_ho_ten').value.trim();
+        const gioiThieuMoi = document.getElementById('hs_gioi_thieu').value.trim();
+
+        if (!hoTenMoi) {
+            alert('Họ và tên không được để trống!');
+            return;
+        }
+
+        dsNd[idxHienTai].ho_ten = hoTenMoi;
+        dsNd[idxHienTai].gioi_thieu = gioiThieuMoi;
+        luuDuLieu('ds_nd', dsNd);
+        dongBoPhien();
+        renderTomTatVaForm();
+        alert('Đã lưu thông tin cá nhân!');
+    };
+
+    document.getElementById('tim_kiem_ban').oninput = renderDanhSachKetBan;
+
+    document.getElementById('ds_ket_ban').onclick = function (e) {
+        const btn = e.target.closest('button[data-id]');
+        if (!btn) return;
+        const targetId = btn.dataset.id;
+        const banThan = dsNd[idxHienTai];
+        if (!Array.isArray(banThan.ban_be)) banThan.ban_be = [];
+
+        const viTri = banThan.ban_be.indexOf(targetId);
+        if (viTri === -1) {
+            banThan.ban_be.push(targetId);
+        } else {
+            banThan.ban_be.splice(viTri, 1);
+        }
+
+        luuDuLieu('ds_nd', dsNd);
+        dongBoPhien();
+        renderTomTatVaForm();
+        renderDanhSachKetBan();
+    };
+
+    dongBoPhien();
+    renderTomTatVaForm();
+    renderDanhSachKetBan();
+}
+

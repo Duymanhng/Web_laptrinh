@@ -73,3 +73,49 @@ th {
 .nut_do:hover {
     background: var(--mau-do-dam);
 }
+
+/*profile */
+.ho_so_tom_tat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.avatar_tron {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--mau-chinh);
+    color: var(--mau-trang);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.ds_thanh_vien {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.dong_thanh_vien {
+    padding: 10px 0;
+    border-top: 1px solid var(--mau-vien);
+}
+
+.dong_thanh_vien:first-child {
+    border-top: 0;
+}
+
+.nhan_ban_be {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--mau-xanh-nhat);
+    color: var(--mau-chinh-dam);
+    font-size: 12px;
+    font-weight: 600;
+}
