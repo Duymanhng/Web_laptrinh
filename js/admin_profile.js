@@ -2,7 +2,7 @@ const DU_LIEU_MAC_DINH = {
     ds_nd: [
         { id: 'u1', ho_ten: 'Nguyễn Duy Mạnh', tk: 'manh', mk: '123456', vai_tro: 'user' },
         { id: 'u2', ho_ten: 'Phạm Hoài Nam', tk: 'nam', mk: '123456', vai_tro: 'user' },
-        { id: 'u3', ho_ten: 'Quản Trị Viên', tk: 'admin', mk: '123456', vai_tro: 'mod' }
+        { id: 'u3', ho_ten: 'Quản Trị Viên', tk: 'admin', mk: '123456', vai_tro: 'admin' }
     ],
     ds_bai_viet: [
         { id: 'bv1', tieu_de: 'Hỏi về cách dùng localStorage trong JS', tac_gia: 'Nguyễn Duy Mạnh', pham_vi: 'Công khai' },
@@ -42,48 +42,22 @@ function luuDuLieu(key, data) {
 
 function escapeHTML(str) {
     return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"');
 }
 
+function capNhatHeader(ndHienTai) {
+    document.querySelectorAll('.chi_khach').forEach(el => el.classList.toggle('an', Boolean(ndHienTai)));
+    document.querySelectorAll('.chi_tv').forEach(el => el.classList.toggle('an', !ndHienTai));
+    document.querySelectorAll('.chi_admin').forEach(el => el.classList.toggle('an', !(ndHienTai && ndHienTai.vai_tro === 'admin')));
 
-function khoiTaoHeader(ndHienTai) {
-    const btnMenu = document.getElementById('btn_menu_3gach');
-    const bangMenu = document.getElementById('bang_menu_taikhoan');
-    const btnDx = document.getElementById('btn_dx');
     const tenNd = document.getElementById('ten_nd');
-
-    if (btnMenu && bangMenu) {
-        btnMenu.onclick = function () {
-            bangMenu.classList.toggle('an');
-        };
-        document.addEventListener('click', function (e) {
-            if (!btnMenu.contains(e.target) && !bangMenu.contains(e.target)) {
-                bangMenu.classList.add('an');
-            }
-        });
-    }
-
-    document.querySelectorAll('.quyen_khach').forEach(el => el.classList.toggle('an', Boolean(ndHienTai)));
-    document.querySelectorAll('.quyen_tv').forEach(el => el.classList.toggle('an', !ndHienTai));
-    document.querySelectorAll('.quyen_mod').forEach(el => el.classList.toggle('an', !(ndHienTai && ndHienTai.vai_tro === 'mod')));
-
     if (tenNd && ndHienTai) {
         tenNd.textContent = `${ndHienTai.ho_ten} (${ndHienTai.vai_tro})`;
     }
-
-    if (btnDx) {
-        btnDx.onclick = function () {
-            localStorage.removeItem('nd_hien_tai');
-            window.location.href = 'dangnhap.html';
-        };
-    }
 }
-
-
-
 
 function capNhatThongKe(dsNd, dsBv, dsTn, dsBc) {
     document.getElementById('tk_tong_nd').textContent = dsNd.length;
@@ -132,7 +106,6 @@ function renderBaiViet(dsBv) {
     `).join('');
 }
 
-
 function renderTaiNguyen(dsTn) {
     const tbody = document.getElementById('bang_tai_nguyen');
     if (dsTn.length === 0) {
@@ -161,12 +134,12 @@ function renderThanhVien(dsNd, ndHienTai) {
 
     tbody.innerHTML = dsNd.map(nd => {
         const laChinhMinh = ndHienTai && nd.id === ndHienTai.id;
-        const nhanVaiTro = nd.vai_tro === 'mod' ? 'Quản trị viên (mod)' : 'Thành viên (user)';
+        const nhanVaiTro = nd.vai_tro === 'admin' ? 'Quản trị viên (admin)' : 'Thành viên (user)';
         const nutThaoTac = laChinhMinh
             ? '<span>Đang đăng nhập</span>'
             : `
                 <button type="button" class="nut" data-action="doi-vai-tro" data-id="${escapeHTML(nd.id)}">
-                    ${nd.vai_tro === 'mod' ? 'Hạ xuống user' : 'Nâng lên mod'}
+                    ${nd.vai_tro === 'admin' ? 'Hạ xuống user' : 'Nâng lên admin'}
                 </button>
                 <button type="button" class="nut nut_do" data-action="xoa-nd" data-id="${escapeHTML(nd.id)}">Xóa</button>
             `;
@@ -194,7 +167,6 @@ function renderTatCa(ndHienTai) {
     renderTaiNguyen(dsTn);
     renderThanhVien(dsNd, ndHienTai);
 }
-
 
 function ganSuKienBang(ndHienTai) {
     const khungQuanTri = document.getElementById('khung_quan_tri');
@@ -241,7 +213,7 @@ function ganSuKienBang(ndHienTai) {
         if (action === 'doi-vai-tro') {
             const dsNd = docDuLieu('ds_nd').map(nd => {
                 if (nd.id !== id) return nd;
-                return { ...nd, vai_tro: nd.vai_tro === 'mod' ? 'user' : 'mod' };
+                return { ...nd, vai_tro: nd.vai_tro === 'admin' ? 'user' : 'admin' };
             });
             luuDuLieu('ds_nd', dsNd);
         }
@@ -256,7 +228,6 @@ function ganSuKienBang(ndHienTai) {
     });
 }
 
-
 document.addEventListener('DOMContentLoaded', function () {
     let ndHienTai = null;
     try {
@@ -265,12 +236,12 @@ document.addEventListener('DOMContentLoaded', function () {
         ndHienTai = null;
     }
 
-    khoiTaoHeader(ndHienTai);
+    capNhatHeader(ndHienTai);
 
     const khungQuanTri = document.getElementById('khung_quan_tri');
     if (khungQuanTri) {
         const thongBaoQuyen = document.getElementById('thong_bao_quyen');
-        if (!ndHienTai || ndHienTai.vai_tro !== 'mod') {
+        if (!ndHienTai || ndHienTai.vai_tro !== 'admin') {
             if (thongBaoQuyen) thongBaoQuyen.classList.remove('an');
             khungQuanTri.classList.add('an');
             return;
@@ -285,15 +256,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
-
-
 function layChuCaiDau(hoTen) {
     const tu = String(hoTen || 'U').trim().split(/\s+/);
     return tu[tu.length - 1].charAt(0).toUpperCase();
 }
 
 function tenVaiTro(vaiTro) {
-    return vaiTro === 'mod' ? 'Quản trị viên' : 'Thành viên';
+    return vaiTro === 'admin' ? 'Quản trị viên' : 'Thành viên';
 }
 
 function khoiTaoProfile(phien) {
@@ -314,7 +283,7 @@ function khoiTaoProfile(phien) {
     function dongBoPhien() {
         const banThan = dsNd[idxHienTai];
         luuDuLieu('nd_hien_tai', banThan);
-        khoiTaoHeader(banThan);
+        capNhatHeader(banThan);
     }
 
     function renderTomTatVaForm() {
@@ -412,4 +381,3 @@ function khoiTaoProfile(phien) {
     renderTomTatVaForm();
     renderDanhSachKetBan();
 }
-
