@@ -10,7 +10,7 @@ document.getElementById('form_dn').onsubmit = function (e) {
 
     const ds_nd = JSON.parse(localStorage.getItem('ds_nd')) || [
         { id: 'u1', ho_ten: 'Nguyễn Duy Mạnh', tk: 'manh', mk: '123456', vai_tro: 'user' },
-        { id: 'u2', ho_ten: 'Quản Trị Viên', tk: 'admin', mk: '123456', vai_tro: 'mod' }
+        { id: 'u2', ho_ten: 'Quản Trị Viên', tk: 'admin', mk: '123456', vai_tro: 'admin' }
     ];
 
     const nd = ds_nd.find(item => item.tk === tk && item.mk === mk);

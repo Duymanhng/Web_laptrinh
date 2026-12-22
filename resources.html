@@ -7,57 +7,43 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Phần đầu trang & Thanh điều hướng dùng chung -->
-    <header id="dau_trang">
-        <div class="khung_giua hang_ngang">
+    <header>
+        <div id="logo_box">
             <a href="index.html" id="logo">StudyHub</a>
-
-            <nav id="menu_chinh">
-                <a href="index.html">Thảo luận</a>
-                <a href="resources.html">Tài nguyên</a>
-                <a href="dashboard.html">Thống kê</a>
-                <a href="admin.html" class="quyen_mod an">Kiểm duyệt</a>
-
-                <!-- Cụm nút 3 gạch ngang mở menu tài khoản -->
-                <div class="hop_menu_taikhoan">
-                    <button type="button" id="btn_menu_3gach" class="nut_3gach" title="Tài khoản">
-                        ☰
-                    </button>
-
-                    <div id="bang_menu_taikhoan" class="bang_tha_xuong an">
-                        <!-- Hiển thị tên người dùng nếu đã đăng nhập -->
-                        <div id="ten_nd" class="muc_ten_nd quyen_tv an"></div>
-                        <hr class="duong_chia quyen_tv an">
-
-                        <!-- Các mục điều hướng -->
-                        <a href="profile.html" class="muc_menu quyen_tv an">Hồ sơ cá nhân</a>
-                        <a href="dangnhap.html" class="muc_menu quyen_khach">Đăng nhập</a>
-                        <a href="dangki.html" class="muc_menu quyen_khach">Đăng ký</a>
-
-                        <!-- Đường kẻ phân cách và nút Đăng xuất ở dưới cùng -->
-                        <hr class="duong_chia quyen_tv an">
-                        <button type="button" id="btn_dx" class="muc_menu muc_dang_xuat quyen_tv an">Đăng xuất</button>
-                    </div>
-                </div>
-            </nav>
         </div>
+
+        <nav id="menu_chinh">
+            <a href="index.html" class="menu">Thảo luận</a>
+            <a href="resources.html" class="menu">Tài nguyên</a>
+            <a href="dashboard.html" class="menu">Thống kê</a>
+            <a href="admin.html" class="menu chi_admin an">Kiểm duyệt</a>
+
+            <details class="hop_tk">
+                <summary class="nut_menu" title="Tài khoản">☰</summary>
+                <div class="menu_con">
+                    <a href="dangnhap.html" class="muc chi_khach">Đăng nhập</a> 
+                    <a href="dangki.html" class="muc chi_khach">Đăng ký</a>
+
+                    <div id="ten_nd" class="ten_nd chi_tv an"></div> 
+                    <a href="profile.html" class="muc chi_tv an">Hồ sơ cá nhân</a> 
+                    <button type="button" id="btn_dx" class="muc dang_xuat chi_tv an">Đăng xuất</button>
+                </div>
+            </details>
+        </nav>
     </header>
 
-    <!-- Nội dung chính trang Tài nguyên -->
-    <main id="noi_dung_chinh" class="khung_giua">
-        <!-- Khối tiêu đề & nút mở form chia sẻ -->
+    <main>
         <section class="the_khoi hang_ngang">
             <div>
                 <h1>Kho Tài nguyên học tập</h1>
                 <p>Tìm kiếm, lọc theo môn học, lưu và chia sẻ tài liệu, ảnh, video học tập.</p>
             </div>
             <div>
-                <button type="button" id="btn_mo_form_tn" class="nut nut_chinh quyen_tv an">+ Chia sẻ tài liệu mới</button>
-                <a href="dangnhap.html" class="nut nut_chinh quyen_khach">Đăng nhập để chia sẻ tài liệu</a>
+                <button type="button" id="btn_mo_form_tn" class="nut nut_chinh chi_tv an">+ Chia sẻ tài liệu mới</button>
+                <a href="dangnhap.html" class="nut nut_chinh chi_khach">Đăng nhập để chia sẻ tài liệu</a>
             </div>
         </section>
 
-        <!-- Bộ lọc tìm kiếm, môn học, phạm vi & sắp xếp -->
         <section class="the_khoi">
             <div class="hang_ngang">
                 <div style="flex: 2; min-width: 200px;">
@@ -69,8 +55,8 @@
                     <select id="loc_mon_hoc">
                         <option value="all">Tất cả môn học</option>
                         <option value="Lập trình mạng">Lập trình mạng</option>
-                        <option value="HTML & CSS">HTML &amp; CSS</option>
-                        <option value="JavaScript & DOM">JavaScript &amp; DOM</option>
+                        <option value="HTML & CSS">HTML & CSS</option>
+                        <option value="JavaScript & DOM">JavaScript & DOM</option>
                         <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
                     </select>
                 </div>
@@ -92,7 +78,7 @@
                     </select>
                 </div>
             </div>
-            <div class="quyen_tv an" style="margin-top: 10px;">
+            <div class="chi_tv an" style="margin-top: 10px;">
                 <label style="cursor: pointer; font-weight: 600; font-size: 0.92rem;">
                     <input type="checkbox" id="loc_da_luu" style="margin-right: 6px;">
                     Chỉ hiển thị tài liệu tôi đã lưu
@@ -100,20 +86,13 @@
             </div>
         </section>
 
-        <!-- Danh sách tài nguyên -->
-        <section id="ds_tai_nguyen_khung">
-    
-        </section>
+        <section id="ds_tai_nguyen_khung"></section>
     </main>
 
-    <!-- Phần chân trang dùng chung -->
-    <footer id="chan_trang">
-        <div class="khung_giua hang_ngang">
-            <p>Hệ thống Chia sẻ Học liệu &amp; Thảo luận</p>
-        </div>
+    <footer>
+        <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
     </footer>
 
-
-
+    <script src="js/menu.js"></script>
 </body>
 </html>

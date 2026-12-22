@@ -1,22 +1,131 @@
-/* 1. THIẾT LẬP CHUNG, BẢNG MÀU & BỐ CỤC */
 :root {
     --mau-chinh: #1971c2;
-    --mau-chinh-dam: #1864ab;
-    --mau-xanh-nhat: #e7f5ff;
-    --mau-nhan: #0ca678;
     --mau-do: #dc3545;
-    --mau-do-dam: #b02a37;
-    --mau-nen: #f4f6f8;
+    --mau-nen: #ffffff;
     --mau-trang: #ffffff;
     --mau-chu: #212529;
     --mau-vien: #dee2e6;
 }
-
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
+.an {
+    display: none !important;   
+}
+header {
+    background-color: var(--mau-chinh);
+    color: var(--mau-trang);
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+a {text-decoration: none;
+    color: var(--mau-chinh);
+
+}
+#logo, .menu {color: var(--mau-trang);}
+#logo {
+    font-size: 40px;
+    font-weight: 800;
+    font-style: italic;
+}
+#menu_chinh {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.menu {
+    font-size: 20px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.hop_tk { position: relative; }
+.nut_menu{
+    cursor: pointer;
+    font-size: 20px;
+    line-height: 1;
+    padding: 6px 10px;
+    color:var(--mau-trang);
+    border: 1px solid var(--mau-trang);
+    border-radius: 6px;
+}
+.menu_con {
+    position: absolute;
+    right: 0;
+    min-width: 180px;
+    background-color: var(--mau-trang);
+    border: 1px solid var(--mau-vien);
+    border-radius: 8px;
+    padding: 6px;
+    z-index: 200;
+}
+.muc {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--mau-chinh);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.muc:hover {
+    background-color: #6ea3d8;
+}
+.muc:not(:last-child) {
+    border-bottom: 1px solid var(--mau-vien);
+}
+.ten_nd {
+    font-weight: 700;
+    color: var(--mau-chu);
+    padding: 8px 10px;
+    margin-bottom: 4px;
+    border-bottom: 1px solid var(--mau-vien);
+}
+.dang_xuat {
+    color: var(--mau-do);
+}
+
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: var(--mau-nen);
+    color: var(--mau-chu);
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 16px;
+}
+
+
+footer {
+    background-color: var(--mau-chinh);
+    color: var(--mau-trang);
+    text-align: center;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 12px 16px;
+}
+
+
 
 /* admin*/
 .an {
