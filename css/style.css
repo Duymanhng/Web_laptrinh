@@ -211,19 +211,44 @@ select {
     background-color: var(--mau-trang);
 }
 
+
 /* Chi tiết bài viết (chitiet_bv.html) */
+#chi_tiet_bv,
+main > .the_khoi {
+    border-left: 4px solid var(--mau-chinh);
+    transition: 0.2s ease;
+}
+#chi_tiet_bv:hover,
+main > .the_khoi:hover {
+    box-shadow: 0 8px 20px rgba(25, 113, 194, 0.15);
+    border-color: var(--mau-chinh);
+}
+#chi_tiet_bv h1,
+#chi_tiet_bv h2,
+main > .the_khoi h1,
+main > .the_khoi h2 {
+    color: var(--mau-chinh);
+}
 .thong_tin_bv {
     color: #6c757d;
     font-size: 14px;
     margin: 6px 0 12px;
 }
-
 .cum_tuong_tac {
     display: flex;
     gap: 10px;
     margin-top: 14px;
 }
-
+.cum_tuong_tac .nut,
+main > a.nut {
+    transition: 0.2s ease;
+}
+.cum_tuong_tac .nut:hover,
+main > a.nut:hover {
+    background-color: var(--mau-chinh);
+    color: var(--mau-trang);
+    border-color: var(--mau-chinh);
+}
 #thong_bao_tt {
     margin-top: 10px;
     padding: 8px 12px;
