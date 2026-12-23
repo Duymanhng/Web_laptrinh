@@ -233,37 +233,44 @@ select {
     font-size: 14px;
 }
 
-/* Danh sách bài viết (index.html) */
-#ds_bai_viet .the_khoi {
+/* Danh sách bài viết (index.html) & Tài nguyên (resources.html) */
+#ds_bai_viet .the_khoi,
+#ds_tai_nguyen_khung .the_khoi {
     border-left: 4px solid var(--mau-chinh);
     transition: 0.2s ease;
 }
 
-#ds_bai_viet .the_khoi:hover {
+#ds_bai_viet .the_khoi:hover,
+#ds_tai_nguyen_khung .the_khoi:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 20px rgba(25, 113, 194, 0.15);
     border-color: var(--mau-chinh);
 }
 
-#ds_bai_viet .nut {
+#ds_bai_viet .nut,
+#ds_tai_nguyen_khung .nut {
     transition: 0.2s ease;
 }
 
-#ds_bai_viet .nut:hover {
+#ds_bai_viet .nut:hover,
+#ds_tai_nguyen_khung .nut:hover {
     background-color: var(--mau-chinh);
     color: var(--mau-trang);
     border-color: var(--mau-chinh);
 }
 
-#ds_bai_viet .the_khoi:nth-child(2) {
+#ds_bai_viet .the_khoi:nth-child(4n+2),
+#ds_tai_nguyen_khung .the_khoi:nth-child(4n+2) {
     border-left-color: #2f9e44;
 }
 
-#ds_bai_viet .the_khoi:nth-child(3) {
+#ds_bai_viet .the_khoi:nth-child(4n+3),
+#ds_tai_nguyen_khung .the_khoi:nth-child(4n+3) {
     border-left-color: #f08c00;
 }
 
-#ds_bai_viet .the_khoi:nth-child(4) {
+#ds_bai_viet .the_khoi:nth-child(4n+4),
+#ds_tai_nguyen_khung .the_khoi:nth-child(4n+4) {
     border-left-color: #7048e8;
 }
 
