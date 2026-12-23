@@ -39,42 +39,42 @@
         </section>
 
         <section class="the_khoi">
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 20px;">
-                <div style="padding: 14px; border: 1px solid #dee2e6; border-radius: 8px; text-align: center; background: #f8f9fa;">
-                    <div style="font-size: 0.9rem; color: #6c757d;">Thành viên</div>
-                    <strong id="db_thanh_vien" style="font-size: 1.6rem; color: #228be6;">0</strong>
+            <div class="luoi_tk">
+                <div class="o_tk">
+                    <div>Thành viên</div>
+                    <strong id="db_thanh_vien" style="color: #228be6;">0</strong>
                 </div>
-                <div style="padding: 14px; border: 1px solid #dee2e6; border-radius: 8px; text-align: center; background: #f8f9fa;">
-                    <div style="font-size: 0.9rem; color: #6c757d;">Bài thảo luận</div>
-                    <strong id="db_bai_viet" style="font-size: 1.6rem; color: #0ca678;">0</strong>
+                <div class="o_tk">
+                    <div>Bài thảo luận</div>
+                    <strong id="db_bai_viet" style="color: #0ca678;">0</strong>
                 </div>
-                <div style="padding: 14px; border: 1px solid #dee2e6; border-radius: 8px; text-align: center; background: #f8f9fa;">
-                    <div style="font-size: 0.9rem; color: #6c757d;">Lượt thích</div>
-                    <strong id="db_luot_thich" style="font-size: 1.6rem; color: #1971c2;">0</strong>
+                <div class="o_tk">
+                    <div>Lượt thích</div>
+                    <strong id="db_luot_thich" style="color: #1971c2;">0</strong>
                 </div>
-                <div style="padding: 14px; border: 1px solid #dee2e6; border-radius: 8px; text-align: center; background: #f8f9fa;">
-                    <div style="font-size: 0.9rem; color: #6c757d;">Bình luận & Phản hồi</div>
-                    <strong id="db_binh_luan" style="font-size: 1.6rem; color: #e67700;">0</strong>
+                <div class="o_tk">
+                    <div>Bình luận & Phản hồi</div>
+                    <strong id="db_binh_luan" style="color: #e67700;">0</strong>
                 </div>
-                <div style="padding: 14px; border: 1px solid #dee2e6; border-radius: 8px; text-align: center; background: #f8f9fa;">
-                    <div style="font-size: 0.9rem; color: #6c757d;">Tài nguyên chia sẻ</div>
-                    <strong id="db_tai_nguyen" style="font-size: 1.6rem; color: #7048e8;">0</strong>
+                <div class="o_tk">
+                    <div>Tài nguyên chia sẻ</div>
+                    <strong id="db_tai_nguyen" style="color: #7048e8;">0</strong>
                 </div>
-                <div style="padding: 14px; border: 1px solid #dee2e6; border-radius: 8px; text-align: center; background: #f8f9fa;">
-                    <div style="font-size: 0.9rem; color: #6c757d;">Lượt lưu tài liệu</div>
-                    <strong id="db_luot_luu" style="font-size: 1.6rem; color: #0b7285;">0</strong>
+                <div class="o_tk">
+                    <div>Lượt lưu tài liệu</div>
+                    <strong id="db_luot_luu" style="color: #0b7285;">0</strong>
                 </div>
             </div>
 
-            <div style="text-align: center; overflow-x: auto;">
-                <canvas id="canvas_dashboard" style="max-width: 100%; border: 1px solid #e9ecef; border-radius: 8px; background: #ffffff;"></canvas>
-                <div id="chu_thich_dashboard" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 12px; font-size: 0.9rem;"></div>
+            <div class="khung_bieu_do">
+                <canvas id="canvas_dashboard"></canvas>
+                <div id="chu_thich_dashboard"></div>
             </div>
         </section>
 
         <section class="the_khoi">
             <h2 style="margin-top: 0; color: #228be6;">Top bài thảo luận nổi bật</h2>
-            <ul id="ds_top_bai_viet" style="list-style: none; padding: 0; margin: 0;"></ul>
+            <ul id="ds_top_bai_viet" class="ds_thanh_vien"></ul>
         </section>
     </main>
 
