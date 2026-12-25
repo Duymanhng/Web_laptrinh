@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cổng Học Liệu StudyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div id="logo_box">
+            <a href="index.html" id="logo">StudyHub</a>
+        </div>
+
+        <nav id="menu_chinh">
+            <a href="index.html" class="menu">Thảo luận</a>
+            <a href="resources.html" class="menu">Tài nguyên</a>
+            <a href="dashboard.html" class="menu chi_tv an">Thống kê</a>
+            <a href="admin.html" class="menu chi_admin an">Kiểm duyệt</a>
+
+            <details class="hop_tk">
+                <summary class="nut_menu" title="Tài khoản">☰</summary>
+                <div class="menu_con">
+                    <a href="dangnhap.html" class="muc chi_khach">Đăng nhập</a> 
+                    <a href="dangki.html" class="muc chi_khach">Đăng ký</a>
+
+                    <div id="ten_nd" class="ten_nd chi_tv an"></div> 
+                    <a href="profile.html" class="muc chi_tv an">Hồ sơ cá nhân</a> 
+                    <button type="button" id="btn_dx" class="muc dang_xuat chi_tv an">Đăng xuất</button>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main>
+        <section class="the_khoi">
+            <div>
+                <h1>Cộng đồng Chia sẻ Học liệu & Thảo luận StudyHub</h1>
+                <p>Đặt câu hỏi, trao đổi bài tập và chia sẻ tài liệu học tập cùng mọi người.</p>
+            </div>
+            <div class="khung_nut_gioi_thieu">
+                <a href="dangnhap.html" class="nut chi_khach">Đăng nhập để tham gia</a>
+            </div>
+        </section>
+
+        <section id="ds_bai_viet">
+            <article class="the_khoi">
+                <h2><a href="chitiet_bv.html?id=1">Hỏi về cách dùng localStorage để lưu dữ liệu trong JavaScript</a></h2>
+                <p class="thong_tin_bv">Tác giả: Nguyễn Duy Mạnh · Công khai · 20/12/2026</p>
+                <p>Mọi người cho mình hỏi khi lưu mảng object bằng localStorage.setItem thì cần dùng JSON.stringify như thế nào để đọc lại không bị lỗi undefined ạ?</p>
+                <a href="chitiet_bv.html?id=1" class="nut">Xem chi tiết</a>
+            </article>
+
+            <article class="the_khoi">
+                <h2><a href="chitiet_bv.html?id=2">Tổng hợp đề cương ôn tập môn Lập trình mạng cuối kỳ</a></h2>
+                <p class="thong_tin_bv">Tác giả: Quản Trị Viên · Công khai · 21/12/2026</p>
+                <p>Mình chia sẻ nhanh các phần trọng tâm về giao thức TCP/UDP, mô hình Client-Server và bài tập Socket để cả lớp cùng ôn thi.</p>
+                <a href="chitiet_bv.html?id=2" class="nut">Xem chi tiết</a>
+            </article>
+
+            <article class="the_khoi">
+                <h2><a href="chitiet_bv.html?id=3">Kinh nghiệm căn chỉnh Flexbox và Grid trong CSS thuần</a></h2>
+                <p class="thong_tin_bv">Tác giả: Phạm Hoài Nam · Công khai · 22/12/2026</p>
+                <p>Khi làm giao diện web tĩnh không dùng Bootstrap, mọi người thường dùng Flexbox cho header/card và Grid cho lưới thống kê như thế nào cho gọn?</p>
+                <a href="chitiet_bv.html?id=3" class="nut">Xem chi tiết</a>
+            </article>
+
+            <article class="the_khoi">
+                <h2><a href="chitiet_bv.html?id=4">Cách xử lý conflict khi làm việc nhóm bằng GitHub</a></h2>
+                <p class="thong_tin_bv">Tác giả: Nguyễn Duy Mạnh · Công khai · 22/12/2026</p>
+                <p>Chia sẻ vài lưu ý khi dùng branch, git pull và git add từng file riêng để tránh ghi đè code HTML/CSS của nhau trong nhóm.</p>
+                <a href="chitiet_bv.html?id=4" class="nut">Xem chi tiết</a>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
+    </footer>
+
+    <script src="js/menu.js"></script>
+</body>
+</html>

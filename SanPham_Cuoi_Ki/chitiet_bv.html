@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết bài thảo luận - StudyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div id="logo_box">
+            <a href="index.html" id="logo">StudyHub</a>
+        </div>
+
+        <nav id="menu_chinh">
+            <a href="index.html" class="menu">Thảo luận</a>
+            <a href="resources.html" class="menu">Tài nguyên</a>
+            <a href="dashboard.html" class="menu chi_tv an">Thống kê</a>
+            <a href="admin.html" class="menu chi_admin an">Kiểm duyệt</a>
+
+            <details class="hop_tk">
+                <summary class="nut_menu" title="Tài khoản">☰</summary>
+                <div class="menu_con">
+                    <a href="dangnhap.html" class="muc chi_khach">Đăng nhập</a> 
+                    <a href="dangki.html" class="muc chi_khach">Đăng ký</a>
+
+                    <div id="ten_nd" class="ten_nd chi_tv an"></div> 
+                    <a href="profile.html" class="muc chi_tv an">Hồ sơ cá nhân</a> 
+                    <button type="button" id="btn_dx" class="muc dang_xuat chi_tv an">Đăng xuất</button>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main>
+        <p><a href="index.html" class="nut">← Quay lại danh sách</a></p>
+
+        <article class="the_khoi">
+            <h1 id="tieu_de_bv">Tiêu đề bài viết mẫu</h1>
+            <p class="thong_tin_bv">
+                Đăng bởi: <strong id="tac_gia_bv">Nguyễn Duy Mạnh</strong> |
+                Phạm vi: <span id="pham_vi_bv">Công khai</span>
+            </p>
+            <div id="noi_dung_bv">
+                <p>Nội dung chi tiết của bài thảo luận sẽ hiển thị tại đây.</p>
+            </div>
+
+            <div class="cum_tuong_tac">
+                <button type="button" id="btn_thich" class="nut">Thích (<span id="so_thich">0</span>)</button>
+                <button type="button" id="btn_khong_thich" class="nut">Không thích (<span id="so_khong_thich">0</span>)</button>
+                <button type="button" id="btn_bao_cao" class="nut">Báo cáo</button>
+            </div>
+            <p id="thong_bao_tt" class="an"></p>
+        </article>
+    </main>
+
+    <footer>
+        <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
+    </footer>
+
+    <script src="js/menu.js"></script>
+    <script src="js/chitiet_bv.js"></script>
+</body>
+</html>

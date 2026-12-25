@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thống kê hệ thống - StudyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div id="logo_box">
+            <a href="index.html" id="logo">StudyHub</a>
+        </div>
+
+        <nav id="menu_chinh">
+            <a href="index.html" class="menu">Thảo luận</a>
+            <a href="resources.html" class="menu">Tài nguyên</a>
+            <a href="dashboard.html" class="menu chi_tv an">Thống kê</a>
+            <a href="admin.html" class="menu chi_admin an">Kiểm duyệt</a>
+
+            <details class="hop_tk">
+                <summary class="nut_menu" title="Tài khoản">☰</summary>
+                <div class="menu_con">
+                    <a href="dangnhap.html" class="muc chi_khach">Đăng nhập</a> 
+                    <a href="dangki.html" class="muc chi_khach">Đăng ký</a>
+
+                    <div id="ten_nd" class="ten_nd chi_tv an"></div> 
+                    <a href="profile.html" class="muc chi_tv an">Hồ sơ cá nhân</a> 
+                    <button type="button" id="btn_dx" class="muc dang_xuat chi_tv an">Đăng xuất</button>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main>
+        <section class="the_khoi">
+            <h1><strong>Dashboard & Thống kê Hệ thống StudyHub</strong></h1>
+            <p>Tổng hợp số liệu hoạt động, tương tác thảo luận và chia sẻ học liệu toàn cộng đồng.</p>
+        </section>
+
+        <section class="the_khoi">
+            <div class="luoi_tk">
+                <div class="o_tk">
+                    <div>Thành viên</div>
+                    <strong id="db_thanh_vien" style="color: #228be6;">0</strong>
+                </div>
+                <div class="o_tk">
+                    <div>Bài thảo luận</div>
+                    <strong id="db_bai_viet" style="color: #0ca678;">0</strong>
+                </div>
+                <div class="o_tk">
+                    <div>Lượt thích</div>
+                    <strong id="db_luot_thich" style="color: #1971c2;">0</strong>
+                </div>
+                <div class="o_tk">
+                    <div>Bình luận & Phản hồi</div>
+                    <strong id="db_binh_luan" style="color: #e67700;">0</strong>
+                </div>
+                <div class="o_tk">
+                    <div>Tài nguyên chia sẻ</div>
+                    <strong id="db_tai_nguyen" style="color: #7048e8;">0</strong>
+                </div>
+                <div class="o_tk">
+                    <div>Lượt lưu tài liệu</div>
+                    <strong id="db_luot_luu" style="color: #0b7285;">0</strong>
+                </div>
+            </div>
+
+            <div class="khung_bieu_do">
+                <canvas id="canvas_dashboard"></canvas>
+                <div id="chu_thich_dashboard"></div>
+            </div>
+        </section>
+
+        <section class="the_khoi">
+            <h2 style="margin-top: 0; color: #228be6;">Top bài thảo luận nổi bật</h2>
+            <ul id="ds_top_bai_viet" class="ds_thanh_vien"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
+    </footer>
+
+    <script src="js/menu.js"></script>
+    <script src="js/resources_dashboard.js"></script>
+</body>
+</html>

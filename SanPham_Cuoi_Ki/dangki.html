@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký - StudyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <div id="logo_box">
+            <a href="index.html" id="logo">StudyHub</a>
+        </div>
+
+        <nav id="menu_chinh">
+            <a href="index.html" class="menu">Thảo luận</a>
+            <a href="resources.html" class="menu">Tài nguyên</a>
+            <a href="dashboard.html" class="menu chi_tv an">Thống kê</a>
+            <a href="admin.html" class="menu chi_admin an">Kiểm duyệt</a>
+
+            <details class="hop_tk">
+                <summary class="nut_menu" title="Tài khoản">☰</summary>
+                <div class="menu_con">
+                    <a href="dangnhap.html" class="muc chi_khach">Đăng nhập</a>
+                    <a href="dangki.html" class="muc chi_khach">Đăng ký</a>
+
+                    <div id="ten_nd" class="ten_nd chi_tv an"></div> 
+                    <a href="profile.html" class="muc chi_tv an">Hồ sơ cá nhân</a> 
+                    <button type="button" id="btn_dx" class="muc dang_xuat chi_tv an">Đăng xuất</button>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main>
+        <section class="the_khoi khung_nho">
+            <h2>Đăng ký thành viên mới</h2>
+            <form id="form_dk">
+                <div class="nhom_nhap">
+                    <label for="ho_ten_dk">Họ và tên</label>
+                    <input type="text" id="ho_ten_dk" class="o_nhap" placeholder="Nguyễn Duy Mạnh" required>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="tk_dk">Tên đăng nhập</label>
+                    <input type="text" id="tk_dk" class="o_nhap" placeholder="4-20 ký tự, viết liền không dấu" required>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="mk_dk">Mật khẩu</label>
+                    <input type="password" id="mk_dk" class="o_nhap" placeholder="Tối thiểu 6 ký tự" required>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="nhap_lai_mk">Nhập lại mật khẩu</label>
+                    <input type="password" id="nhap_lai_mk" class="o_nhap" required>
+                </div>
+                <button type="submit" class="nut nut_chinh" style="width: 100%;">Tạo tài khoản</button>
+            </form>
+            <p style="margin-top: 14px; text-align: center;">
+                Đã có tài khoản?
+                <a href="dangnhap.html" >Đăng nhập tại đây</a>
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
+    </footer>
+
+    <script src="js/menu.js"></script>
+    <script src="js/dang_ki.js"></script>
+</body>
+</html>

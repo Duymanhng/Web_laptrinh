@@ -69,3 +69,30 @@ function xu_ly_tt(loai) {
 document.getElementById('btn_thich').onclick = () => xu_ly_tt('thich');
 document.getElementById('btn_khong_thich').onclick = () => xu_ly_tt('khong_thich');
 cap_nhat_so();
+
+document.getElementById('btn_bao_cao').onclick = function () {
+    const nd = JSON.parse(localStorage.getItem('nd_hien_tai'));
+    const tb = document.getElementById('thong_bao_tt');
+    if (!nd) {
+        tb.innerHTML = 'Vui lòng <a href="dangnhap.html">đăng nhập</a> để báo cáo bài viết.';
+        tb.classList.remove('an');
+        return;
+    }
+
+    const ly_do = prompt('Nhập lý do báo cáo bài viết này:');
+    if (!ly_do || !ly_do.trim()) return;
+
+    const ds_bc = JSON.parse(localStorage.getItem('ds_bao_cao')) || [];
+    ds_bc.push({
+        id: 'bc' + Date.now(),
+        loai: 'bai_viet',
+        doi_tuong_id: 'bv' + id_bv,
+        noi_dung: bai.tieu_de,
+        nguoi_bao_cao: nd.tk || nd.ten_dn || nd.ho_ten,
+        ly_do: ly_do.trim()
+    });
+    localStorage.setItem('ds_bao_cao', JSON.stringify(ds_bc));
+
+    tb.textContent = 'Đã gửi báo cáo bài viết tới quản trị viên.';
+    tb.classList.remove('an');
+};

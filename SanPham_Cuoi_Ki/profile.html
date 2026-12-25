@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ cá nhân - StudyHub</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div id="logo_box">
+            <a href="index.html" id="logo">StudyHub</a>
+        </div>
+
+        <nav id="menu_chinh">
+            <a href="index.html" class="menu">Thảo luận</a>
+            <a href="resources.html" class="menu">Tài nguyên</a>
+            <a href="dashboard.html" class="menu chi_tv an">Thống kê</a>
+            <a href="admin.html" class="menu chi_admin an">Kiểm duyệt</a>
+
+            <details class="hop_tk">
+                <summary class="nut_menu" title="Tài khoản">☰</summary>
+                <div class="menu_con">
+                    <a href="dangnhap.html" class="muc chi_khach">Đăng nhập</a>
+                    <a href="dangki.html" class="muc chi_khach">Đăng ký</a>
+
+                    <div id="ten_nd" class="ten_nd chi_tv an"></div>
+                    <a href="profile.html" class="muc chi_tv an">Hồ sơ cá nhân</a>
+                    <button type="button" id="btn_dx" class="muc dang_xuat chi_tv an">Đăng xuất</button>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main>
+        <section class="the_khoi ho_so_tom_tat">
+            <div id="avatar_chu_cai" class="avatar_tron">U</div>
+            <div>
+                <h1 id="hs_hien_ten">Người dùng</h1>
+                <p id="hs_hien_tk" class="chu_phu">@username · Thành viên</p>
+                <p id="hs_hien_gioi_thieu" class="chu_phu"></p>
+                <p class="chi_so_ban">Bạn bè đã kết nối: <strong id="so_ban_be">0</strong></p>
+            </div>
+        </section>
+
+        <section class="the_khoi">
+            <h2>Thông tin cá nhân</h2>
+            <form id="form_ho_so">
+                <div class="nhom_nhap">
+                    <label for="hs_tk">Tên đăng nhập (không thể thay đổi)</label>
+                    <input type="text" id="hs_tk" class="o_nhap" disabled>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="hs_ho_ten">Họ và tên hiển thị</label>
+                    <input type="text" id="hs_ho_ten" class="o_nhap" required>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="hs_gioi_thieu">Giới thiệu bản thân / Chuyên ngành</label>
+                    <input type="text" id="hs_gioi_thieu" class="o_nhap"
+                        placeholder="Ví dụ: Sinh viên năm 3 - Sư phạm Tin học">
+                </div>
+                <button type="submit" class="nut nut_chinh">Lưu thay đổi</button>
+            </form>
+        </section>
+
+        <section class="the_khoi">
+            <div class="hang_ngang" style="margin-bottom: 10px;">
+                <h2>Thành viên & Kết bạn</h2>
+                <input type="text" id="tim_kiem_ban" class="o_nhap" style="max-width: 260px;"
+                    placeholder="Tìm theo tên hoặc tài khoản...">
+            </div>
+            <ul id="ds_ket_ban" class="ds_thanh_vien"></ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>Hệ thống Chia sẻ Học liệu & Thảo luận</p>
+    </footer>
+
+    <script src="js/menu.js"></script>
+    <script src="js/admin_profile.js"></script>
+</body>
+
+</html>
