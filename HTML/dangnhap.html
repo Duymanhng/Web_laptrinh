@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chi tiết bài thảo luận - StudyHub</title>
+    <title>Đăng nhập - StudyHub</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -15,7 +15,7 @@
         <nav id="menu_chinh">
             <a href="index.html" class="menu">Thảo luận</a>
             <a href="resources.html" class="menu">Tài nguyên</a>
-            <a href="dashboard.html" class="menu">Thống kê</a>
+            <a href="dashboard.html" class="menu chi_tv an">Thống kê</a>
             <a href="admin.html" class="menu chi_admin an">Kiểm duyệt</a>
 
             <details class="hop_tk">
@@ -33,28 +33,24 @@
     </header>
 
     <main>
-        <p><a href="index.html" class="nut">← Quay lại danh sách</a></p>
-
-        <article class="the_khoi">
-            <h1 id="tieu_de_bv">Tiêu đề bài viết mẫu</h1>
-            <p class="thong_tin_bv">
-                Đăng bởi: <strong id="tac_gia_bv">Nguyễn Duy Mạnh</strong> |
-                Phạm vi: <span id="pham_vi_bv">Công khai</span>
+        <section class="the_khoi khung_nho">
+            <h2>Đăng nhập hệ thống</h2>
+            <form id="form_dn">
+                <div class="nhom_nhap">
+                    <label for="tk_dn">Tên đăng nhập</label>
+                    <input type="text" id="tk_dn" class="o_nhap" required>
+                </div>
+                <div class="nhom_nhap">
+                    <label for="mk_dn">Mật khẩu</label>
+                    <input type="password" id="mk_dn" class="o_nhap" required>
+                </div>
+                <button type="submit" class="nut nut_chinh" style="width: 100%;">Đăng nhập</button>
+            </form>
+            <p style="margin-top: 14px; text-align: center;">
+                Chưa có tài khoản?
+                <a href="dangki.html" >Đăng ký ngay</a>
             </p>
-            <div id="noi_dung_bv">
-                <p>Nội dung chi tiết của bài thảo luận sẽ hiển thị tại đây.</p>
-            </div>
-
-            <div class="cum_tuong_tac">
-                <button type="button" id="btn_thich" class="nut">
-                    Thích (<span id="so_thich">0</span>)
-                </button>
-                <button type="button" id="btn_khong_thich" class="nut">
-                    Không thích (<span id="so_khong_thich">0</span>)
-                </button>
-            </div>
-            <p id="thong_bao_tt" class="an"></p>
-        </article>
+        </section>
     </main>
 
     <footer>
@@ -62,6 +58,6 @@
     </footer>
 
     <script src="js/menu.js"></script>
-    <script src="js/chitiet_bv.js"></script>
+    <script src="js/dang_nhap.js"></script>
 </body>
 </html>
